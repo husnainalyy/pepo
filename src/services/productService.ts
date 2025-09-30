@@ -2,17 +2,32 @@ import { ProductNormalizationService } from './normalization';
 import { OpenAIIntegration } from './integrations/openai';
 import { SerpApiIntegration } from './integrations/serpapi';
 import { RainforestApiIntegration } from './integrations/rainforest';
+import { EbayApiIntegration } from './integrations/ebay';
+import { PoshmarkApiIntegration } from './integrations/poshmark';
+import { FarfetchApiIntegration } from './integrations/farfetch';
+import { TargetApiIntegration } from './integrations/target';
+import { SephoraApiIntegration } from './integrations/sephora';
 import { Product, SearchParams, ApiResponse } from '@/types/product';
 
 export class ProductService {
   public openai: OpenAIIntegration;
   public serpapi: SerpApiIntegration;
   public rainforest: RainforestApiIntegration;
+  public ebay: EbayApiIntegration;
+  public poshmark: PoshmarkApiIntegration;
+  public farfetch: FarfetchApiIntegration;
+  public target: TargetApiIntegration;
+  public sephora: SephoraApiIntegration;
 
   constructor() {
     this.openai = new OpenAIIntegration();
     this.serpapi = new SerpApiIntegration();
     this.rainforest = new RainforestApiIntegration();
+    this.ebay = new EbayApiIntegration();
+    this.poshmark = new PoshmarkApiIntegration();
+    this.farfetch = new FarfetchApiIntegration();
+    this.target = new TargetApiIntegration();
+    this.sephora = new SephoraApiIntegration();
   }
 
   /**

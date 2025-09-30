@@ -110,8 +110,6 @@ Return exactly ${limit} products. NO markdown, NO explanations, ONLY JSON array.
             productsArray = arrays.length > 0 ? arrays[0] : null;
           }
         } catch (parseError) {
-          console.error('JSON parse error:', parseError);
-          console.error('Content:', cleanContent.substring(0, 500));
           throw new Error('Could not parse JSON response');
         }
 
@@ -180,15 +178,15 @@ Return exactly ${limit} products. NO markdown, NO explanations, ONLY JSON array.
           };
         }
 
+        console.log(
+          `✅ OpenAI: Sending ${validatedProducts.length} products to frontend`
+        );
         return {
           success: true,
           data: validatedProducts,
           source: this.source,
         };
       } catch (parseError) {
-        console.error('JSON parsing error:', parseError);
-        console.error('Raw content:', content);
-
         return {
           success: false,
           error: `Failed to parse products: ${parseError instanceof Error ? parseError.message : 'Unknown error'}`,
@@ -196,7 +194,6 @@ Return exactly ${limit} products. NO markdown, NO explanations, ONLY JSON array.
         };
       }
     } catch (error) {
-      console.error('OpenAI API error:', error);
       return {
         success: false,
         error: `OpenAI API error: ${error instanceof Error ? error.message : 'Unknown error'}`,
@@ -560,8 +557,6 @@ Return exactly ${limit} products. NO markdown, NO explanations, ONLY JSON array.
           source: this.source,
         };
       } catch (error) {
-        console.error('Search terms processing error:', error);
-
         // Simple fallback
         const fallbackTerms = [
           query,
@@ -577,7 +572,6 @@ Return exactly ${limit} products. NO markdown, NO explanations, ONLY JSON array.
         };
       }
     } catch (error) {
-      console.error('OpenAI API error in generateSearchTerms:', error);
       return {
         success: false,
         error: `Failed to generate search terms: ${error instanceof Error ? error.message : 'Unknown error'}`,

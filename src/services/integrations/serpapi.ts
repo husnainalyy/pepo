@@ -30,39 +30,36 @@ export class SerpApiIntegration extends BaseApiIntegration {
         api_key: this.apiKey,
       });
 
-      console.log(
-        `🔎 Fetching immersive product for: ${productTitle.substring(0, 40)}...`
-      );
+      // console.log(
+      //   `🔎 Fetching immersive product for: ${productTitle.substring(0, 40)}...`
+      // );
 
       const response = await this.makeRequest(
         `/search.json?${searchParams.toString()}`
       );
 
       if (!response.success) {
-        console.error(`❌ Failed to fetch immersive product:`, response.error);
         return null;
       }
 
       return response.data;
     } catch (error) {
-      console.error(`❌ Error fetching immersive product:`, error);
       return null;
     }
   }
 
   async searchProducts(query: string, limit = 15): Promise<ApiResponse<any[]>> {
     try {
-      console.log(
-        `🔍 SerpAPI: Starting TWO-STEP search for "${query}" with limit ${limit}`
-      );
-      console.log(
-        `⚠️  This will make ${limit + 1} API calls (1 shopping + ${limit} immersive products)`
-      );
+      // console.log(
+      //   `🔍 SerpAPI: Starting TWO-STEP search for "${query}" with limit ${limit}`
+      // );
+      // console.log(
+      //   `⚠️  This will make ${limit + 1} API calls (1 shopping + ${limit} immersive products)`
+      // );
 
       if (!this.apiKey || this.apiKey === 'your_serpapi_key_here') {
         const errorMsg =
           'SerpAPI key not configured. Please add SERPAPI_API_KEY to .env.local';
-        console.error('❌ SerpAPI Error:', errorMsg);
         return {
           success: false,
           error: errorMsg,
@@ -81,7 +78,7 @@ export class SerpApiIntegration extends BaseApiIntegration {
         location: 'Austin, Texas, United States',
       });
 
-      console.log(`📡 STEP 1: Making shopping search request...`);
+      // console.log(`📡 STEP 1: Making shopping search request...`);
 
       const response = await this.makeRequest(
         `/search.json?${searchParams.toString()}`
@@ -89,7 +86,6 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
       if (!response.success) {
         const errorMsg = `SerpAPI request failed: ${response.error}`;
-        console.error('❌ SerpAPI Error:', errorMsg);
         return {
           success: false,
           error: errorMsg,
@@ -100,13 +96,12 @@ export class SerpApiIntegration extends BaseApiIntegration {
       const data = response.data as any;
       const shoppingResults = data.shopping_results || [];
 
-      console.log(
-        `🔍 SerpAPI: Shopping results found: ${shoppingResults.length}`
-      );
+      // console.log(
+      //   `🔍 SerpAPI: Shopping results found: ${shoppingResults.length}`
+      // );
 
       if (!Array.isArray(shoppingResults)) {
         const errorMsg = `Expected shopping_results to be an array, got ${typeof shoppingResults}`;
-        console.error('❌ SerpAPI Error:', errorMsg);
         return {
           success: false,
           error: errorMsg,
@@ -117,7 +112,6 @@ export class SerpApiIntegration extends BaseApiIntegration {
       if (shoppingResults.length === 0) {
         const errorMsg =
           'No shopping results found. This could mean: 1) No products match your query, 2) SerpAPI quota exceeded, 3) Invalid API key, or 4) Query blocked by Google';
-        console.warn('⚠️ SerpAPI Warning:', errorMsg);
         return {
           success: false,
           error: errorMsg,
@@ -134,9 +128,9 @@ export class SerpApiIntegration extends BaseApiIntegration {
         (item: any) => !item.immersive_product_page_token
       );
 
-      console.log(
-        `📊 Found ${productsWithToken.length} products with immersive tokens, ${productsWithoutToken.length} without`
-      );
+      // console.log(
+      //   `📊 Found ${productsWithToken.length} products with immersive tokens, ${productsWithoutToken.length} without`
+      // );
 
       // Prioritize products with tokens, then fill with others if needed
       const prioritizedProducts = [
@@ -145,9 +139,9 @@ export class SerpApiIntegration extends BaseApiIntegration {
       ];
       const productsToFetch = prioritizedProducts.slice(0, limit);
 
-      console.log(
-        `📡 STEP 2: Fetching immersive product data for ${productsToFetch.length} products...`
-      );
+      // console.log(
+      //   `📡 STEP 2: Fetching immersive product data for ${productsToFetch.length} products...`
+      // );
       const productDetailsPromises = productsToFetch.map((item: any) =>
         item.immersive_product_page_token
           ? this.fetchProductDetails(
@@ -159,25 +153,17 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
       const productDetails = await Promise.all(productDetailsPromises);
 
-      console.log(
-        `✅ Fetched ${productDetails.filter((d) => d !== null).length}/${productsToFetch.length} product details`
-      );
+      // console.log(
+      //   `✅ Fetched ${productDetails.filter((d) => d !== null).length}/${productsToFetch.length} product details`
+      // );
 
       // STEP 3: Combine shopping results with detailed product data
       const products = productsToFetch.map((item: any, index: number) => {
         const details = productDetails[index];
 
-        console.log(
-          `🔍 Processing product ${index + 1}: ${item.title?.substring(0, 50)}`
-        );
-
-        // DEBUG: Log product details structure for first product
-        if (index === 0 && details) {
-          console.log(
-            '📦 PRODUCT API RESPONSE (first product):',
-            JSON.stringify(details, null, 2)
-          );
-        }
+        // console.log(
+        //   `🔍 Processing product ${index + 1}: ${item.title?.substring(0, 50)}`
+        // );
 
         // Extract direct retailer links from immersive product data
         let productLink = '';
@@ -192,23 +178,25 @@ export class SerpApiIntegration extends BaseApiIntegration {
           details?.product_results?.stores &&
           Array.isArray(details.product_results.stores)
         ) {
-          console.log(
-            `📋 Found ${details.product_results.stores.length} stores for "${item.title?.substring(0, 40)}"`
-          );
+          // console.log(
+          //   `📋 Found ${details.product_results.stores.length} stores for "${item.title?.substring(0, 40)}"`
+          // );
 
           // Log all sellers for debugging
           details.product_results.stores.forEach((seller: any, idx: number) => {
             const isValid = seller.link
               ? this.isValidRetailerLink(seller.link)
               : false;
-            console.log(
-              `   Store ${idx + 1}: ${seller.name} | Valid: ${isValid} | ${seller.link?.substring(0, 80)}...`
-            );
+            // console.log(
+            //   `   Store ${idx + 1}: ${seller.name} | Valid: ${isValid} | ${seller.link?.substring(0, 80)}...`
+            // );
           });
 
           const validSellers = details.product_results.stores.filter(
             (seller: any) =>
-              seller.link && this.isValidRetailerLink(seller.link)
+              seller.link &&
+              this.isValidRetailerLink(seller.link) &&
+              !this.isExcludedRetailer(seller.link)
           );
 
           if (validSellers.length > 0) {
@@ -230,9 +218,9 @@ export class SerpApiIntegration extends BaseApiIntegration {
               this.parsePrice(bestSeller.price) ||
               bestPrice;
             retailerName = bestSeller.name || retailerName;
-            console.log(
-              `✅ Direct link from ${bestSeller.name}: $${bestPrice} | ${productLink.substring(0, 60)}...`
-            );
+            // console.log(
+            //   `✅ Direct link from ${bestSeller.name}: $${bestPrice} | ${productLink.substring(0, 60)}...`
+            // );
           }
         }
 
@@ -240,13 +228,13 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
         // If no valid direct link found after fetching immersive details, skip this product
         if (!productLink) {
-          console.log(
-            `❌ No direct link found for "${item.title?.substring(0, 50)}..." even after Immersive API call - SKIPPED`
-          );
+          // console.log(
+          //   `❌ No direct link found for "${item.title?.substring(0, 50)}..." even after Immersive API call - SKIPPED`
+          // );
           return null;
         }
 
-        console.log(`🔗 Using link from: ${linkSource}`);
+        // console.log(`🔗 Using link from: ${linkSource}`);
 
         // Extract image
         const productImage = item.thumbnail || item.image || '';
@@ -294,30 +282,8 @@ export class SerpApiIntegration extends BaseApiIntegration {
         })
         .slice(0, limit);
 
-      // Summary of two-step process
-      const apiCallsMade = 1 + productsToFetch.length;
-      const successRate =
-        products.length > 0
-          ? ((validProducts.length / products.length) * 100).toFixed(1)
-          : '0';
-      console.log(`\n📊 TWO-STEP SEARCH SUMMARY (Immersive Product API):`);
       console.log(
-        `   Shopping Results: ${shoppingResults.length} initial products`
-      );
-      console.log(
-        `   Products with Immersive Tokens: ${productsWithToken.length}`
-      );
-      console.log(
-        `   API Calls Made: ${apiCallsMade} (1 shopping + ${productsToFetch.length} immersive)`
-      );
-      console.log(
-        `   Valid Products with Direct Links: ${validProducts.length}`
-      );
-      console.log(
-        `   Success Rate: ${successRate}% (${validProducts.length}/${productsToFetch.length} attempted)`
-      );
-      console.log(
-        `   Estimated Cost: ~$${(apiCallsMade * 0.005).toFixed(3)} (at $0.005/call)\n`
+        `✅ SerpAPI: Sending ${validProducts.length} products to frontend`
       );
 
       if (validProducts.length === 0) {
@@ -336,7 +302,6 @@ export class SerpApiIntegration extends BaseApiIntegration {
       };
     } catch (error) {
       const errorMsg = `SerpAPI error: ${error instanceof Error ? error.message : 'Unknown error'}`;
-      console.error('❌ SerpAPI Error:', errorMsg);
       return {
         success: false,
         error: errorMsg,
@@ -501,6 +466,41 @@ export class SerpApiIntegration extends BaseApiIntegration {
       // If URL parsing fails, do a simple string check
       const lowerLink = link.toLowerCase();
       return retailerDomains.some((domain) => lowerLink.includes(domain));
+    }
+  }
+
+  /**
+   * Check if retailer should be excluded (Amazon, eBay, Etsy)
+   * These are integrated separately, so we don't want duplicates from SerpAPI
+   */
+  private isExcludedRetailer(link: string): boolean {
+    if (!link) return false;
+
+    const excludedDomains = [
+      'amazon.com',
+      'amazon.co.uk',
+      'amazon.ca',
+      'amazon.de',
+      'amazon.fr',
+      'amzn.to',
+      'ebay.com',
+      'ebay.co.uk',
+      'ebay.ca',
+      'ebay.de',
+      'etsy.com',
+    ];
+
+    try {
+      const url = new URL(link);
+      const hostname = url.hostname.toLowerCase();
+
+      return excludedDomains.some(
+        (domain) => hostname.includes(domain) || hostname.endsWith('.' + domain)
+      );
+    } catch {
+      // If URL parsing fails, do a simple string check
+      const lowerLink = link.toLowerCase();
+      return excludedDomains.some((domain) => lowerLink.includes(domain));
     }
   }
 

@@ -42,10 +42,6 @@ export abstract class BaseApiIntegration {
     this.client.interceptors.response.use(
       (response) => response,
       (error) => {
-        console.error(
-          `API Error from ${this.source}:`,
-          error.response?.data || error.message
-        );
         return Promise.reject(error);
       }
     );
@@ -58,20 +54,20 @@ export abstract class BaseApiIntegration {
     config: AxiosRequestConfig = {}
   ): Promise<ApiResponse<T>> {
     try {
-      console.log(`🌐 ${this.source}: Making request to ${endpoint}`);
+      // console.log(`🌐 ${this.source}: Making request to ${endpoint}`);
 
       const response = await this.client.request<T>({
         url: endpoint,
         ...config,
       });
 
-      console.log(
-        `✅ ${this.source}: Request successful - Status: ${response.status}`
-      );
-      console.log(
-        `📊 ${this.source}: Response data type:`,
-        typeof response.data
-      );
+      // console.log(
+      //   `✅ ${this.source}: Request successful - Status: ${response.status}`
+      // );
+      // console.log(
+      //   `📊 ${this.source}: Response data type:`,
+      //   typeof response.data
+      // );
 
       return {
         success: true,
@@ -79,15 +75,6 @@ export abstract class BaseApiIntegration {
         source: this.source,
       };
     } catch (error: any) {
-      console.error(`❌ ${this.source}: Request failed:`, {
-        message: error.message,
-        status: error.response?.status,
-        statusText: error.response?.statusText,
-        data: error.response?.data,
-        url: error.config?.url,
-        method: error.config?.method,
-      });
-
       let errorMessage = 'Unknown error';
 
       if (error.response) {
@@ -128,7 +115,6 @@ export abstract class BaseApiIntegration {
   }
 
   protected handleError(error: any, context: string): ApiResponse<never> {
-    console.error(`Error in ${this.source} ${context}:`, error);
     return {
       success: false,
       error: error.message || 'Unknown error occurred',

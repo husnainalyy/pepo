@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Search,
   Filter,
@@ -8,6 +8,8 @@ import {
   ExternalLink,
   Star,
   ShoppingCart,
+  LogOut,
+  User,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,8 +21,17 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Product } from '@/types/product';
+import AuthForm from '@/components/AuthForm';
+
+interface UserData {
+  id: string;
+  name: string;
+  email: string;
+}
 
 export default function Home() {
+  const [user, setUser] = useState<UserData | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);
@@ -32,6 +43,36 @@ export default function Home() {
     maxPrice: '',
     sortBy: 'relevance',
   });
+
+  // Check authentication status on mount
+  useEffect(() => {
+    checkAuth();
+  }, []);
+
+  const checkAuth = async () => {
+    try {
+      const response = await fetch('/api/auth/me');
+      if (response.ok) {
+        const data = await response.json();
+        setUser(data.user);
+      }
+    } catch (err) {
+      console.error('Auth check failed:', err);
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      setUser(null);
+      setProducts([]);
+      setQuery('');
+    } catch (err) {
+      console.error('Logout failed:', err);
+    }
+  };
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,6 +192,23 @@ export default function Home() {
     );
   };
 
+  // Show loading spinner while checking authentication
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <Loader2 className="w-12 h-12 animate-spin text-green-600 mx-auto mb-4" />
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show auth form if not authenticated
+  if (!user) {
+    return <AuthForm onSuccess={checkAuth} />;
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -167,17 +225,33 @@ export default function Home() {
                 </h1>
               </div>
               <p className="text-gray-600 text-lg">
-                Discover amazing products from Google Shopping & Amazon
+                Discover amazing products from multiple sources
               </p>
             </div>
-            <Button
-              variant="outline"
-              onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 px-6 py-3 border-2 border-gray-200 hover:border-green-500 hover:text-green-600 transition-colors duration-200"
-            >
-              <Filter className="w-4 h-4" />
-              {showFilters ? 'Hide Filters' : 'Show Filters'}
-            </Button>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 px-4 py-2 bg-gray-50 rounded-lg">
+                <User className="w-4 h-4 text-gray-600" />
+                <span className="text-sm font-medium text-gray-700">
+                  {user.name}
+                </span>
+              </div>
+              <Button
+                variant="outline"
+                onClick={() => setShowFilters(!showFilters)}
+                className="flex items-center gap-2 px-4 py-2 border-2 border-gray-200 hover:border-green-500 hover:text-green-600 transition-colors duration-200"
+              >
+                <Filter className="w-4 h-4" />
+                {showFilters ? 'Hide Filters' : 'Show Filters'}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleLogout}
+                className="flex items-center gap-2 px-4 py-2 border-2 border-red-200 hover:border-red-500 hover:text-red-600 transition-colors duration-200"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
+              </Button>
+            </div>
           </div>
         </div>
       </header>
@@ -291,134 +365,295 @@ export default function Home() {
               <h2 className="text-2xl font-semibold text-gray-900">
                 Found {products.length} products
               </h2>
-              <div className="text-sm text-gray-500">
-                Powered by Google Shopping & Amazon
+              <div className="flex items-center gap-3 flex-wrap">
+                {/* Source breakdown */}
+                {(() => {
+                  const sources = products.reduce((acc: any, p) => {
+                    acc[p.source] = (acc[p.source] || 0) + 1;
+                    return acc;
+                  }, {});
+
+                  const sourceConfig: any = {
+                    serpapi: {
+                      label: 'Google',
+                      emoji: '🛒',
+                      color: 'bg-green-100 text-green-700 border-green-300',
+                    },
+                    rainforest: {
+                      label: 'Amazon',
+                      emoji: '📦',
+                      color: 'bg-orange-100 text-orange-700 border-orange-300',
+                    },
+                    ebay: {
+                      label: 'eBay',
+                      emoji: '🏪',
+                      color: 'bg-blue-100 text-blue-700 border-blue-300',
+                    },
+                    poshmark: {
+                      label: 'Poshmark',
+                      emoji: '👗',
+                      color: 'bg-pink-100 text-pink-700 border-pink-300',
+                    },
+                    farfetch: {
+                      label: 'Farfetch',
+                      emoji: '✨',
+                      color: 'bg-purple-100 text-purple-700 border-purple-300',
+                    },
+                    target: {
+                      label: 'Target',
+                      emoji: '🎯',
+                      color: 'bg-red-100 text-red-700 border-red-300',
+                    },
+                    sephora: {
+                      label: 'Sephora',
+                      emoji: '💄',
+                      color: 'bg-gray-900 text-white border-gray-900',
+                    },
+                  };
+
+                  return Object.entries(sources).map(([source, count]) => (
+                    <span
+                      key={source}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${sourceConfig[source]?.color || 'bg-gray-100 text-gray-700'}`}
+                    >
+                      <span>{sourceConfig[source]?.emoji}</span>
+                      <span>
+                        {sourceConfig[source]?.label}: {count}
+                      </span>
+                    </span>
+                  ));
+                })()}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {products.map((product, index) => (
-                <Card
-                  key={`${product.name}-${index}`}
-                  className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md bg-white"
-                >
-                  {/* Image Container */}
-                  <div className="relative aspect-square bg-gray-100 overflow-hidden">
-                    {product.image && !imageErrors.has(index) ? (
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                        onError={() => {
-                          setImageErrors((prev) => new Set(prev).add(index));
-                        }}
-                        onLoad={() => {
-                          setImageErrors((prev) => {
-                            const newSet = new Set(prev);
-                            newSet.delete(index);
-                            return newSet;
-                          });
-                        }}
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-                        <div className="text-center">
-                          <div className="w-16 h-16 mx-auto mb-3 bg-gray-300 rounded-full flex items-center justify-center">
-                            <ShoppingCart className="w-8 h-8 text-gray-400" />
-                          </div>
-                          <p className="text-sm text-gray-500 font-medium">
-                            No Image Available
-                          </p>
-                        </div>
-                      </div>
-                    )}
+            {/* Group products by source */}
+            {(() => {
+              const sourceConfig: any = {
+                serpapi: {
+                  label: 'Google Shopping',
+                  emoji: '🛒',
+                  color: 'text-green-600',
+                  borderColor: 'border-green-200',
+                },
+                rainforest: {
+                  label: 'Amazon',
+                  emoji: '📦',
+                  color: 'text-orange-600',
+                  borderColor: 'border-orange-200',
+                },
+                ebay: {
+                  label: 'eBay',
+                  emoji: '🏪',
+                  color: 'text-blue-600',
+                  borderColor: 'border-blue-200',
+                },
+                poshmark: {
+                  label: 'Poshmark',
+                  emoji: '👗',
+                  color: 'text-pink-600',
+                  borderColor: 'border-pink-200',
+                },
+                farfetch: {
+                  label: 'Farfetch',
+                  emoji: '✨',
+                  color: 'text-purple-600',
+                  borderColor: 'border-purple-200',
+                },
+                target: {
+                  label: 'Target',
+                  emoji: '🎯',
+                  color: 'text-red-600',
+                  borderColor: 'border-red-200',
+                },
+                sephora: {
+                  label: 'Sephora',
+                  emoji: '💄',
+                  color: 'text-black',
+                  borderColor: 'border-black',
+                },
+              };
 
-                    {/* Source Badge */}
-                    <div className="absolute top-3 right-3">
-                      <span
-                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-white/90 backdrop-blur-sm border ${
-                          product.source === 'rainforest'
-                            ? 'text-orange-600 border-orange-200'
-                            : 'text-green-600 border-green-200'
-                        }`}
+              // Group products by source
+              const groupedProducts = products.reduce((acc: any, product) => {
+                if (!acc[product.source]) {
+                  acc[product.source] = [];
+                }
+                acc[product.source].push(product);
+                return acc;
+              }, {});
+
+              return Object.entries(groupedProducts).map(
+                ([source, sourceProducts]: [string, any]) => (
+                  <div key={source} className="mb-12">
+                    {/* Source Header */}
+                    <div
+                      className={`flex items-center gap-3 mb-6 pb-3 border-b-2 ${sourceConfig[source]?.borderColor || 'border-gray-200'}`}
+                    >
+                      <span className="text-3xl">
+                        {sourceConfig[source]?.emoji}
+                      </span>
+                      <h3
+                        className={`text-2xl font-bold ${sourceConfig[source]?.color || 'text-gray-900'}`}
                       >
-                        {product.source === 'rainforest'
-                          ? '📦 Amazon'
-                          : '🛒 Google'}
+                        {sourceConfig[source]?.label || source}
+                      </h3>
+                      <span className="text-lg text-gray-500">
+                        ({sourceProducts.length}{' '}
+                        {sourceProducts.length === 1 ? 'product' : 'products'})
                       </span>
                     </div>
-                  </div>
 
-                  {/* Card Content */}
-                  <CardContent className="p-5 flex flex-col h-full">
-                    {/* Product Title */}
-                    <div className="mb-3">
-                      <h3 className="font-semibold text-gray-900 text-base leading-tight line-clamp-2 mb-2">
-                        {product.name}
-                      </h3>
-
-                      {product.description && (
-                        <p className="text-sm text-gray-600 line-clamp-2 leading-relaxed">
-                          {product.description}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Price and Rating */}
-                    <div className="mt-auto space-y-3">
-                      {/* Price */}
-                      <div className="flex items-center justify-between">
-                        <span className="text-xl font-bold text-green-600">
-                          {formatPrice(product.price)}
-                        </span>
-                        {product.brand && product.brand !== 'Unknown' && (
-                          <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
-                            {product.brand}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Rating */}
-                      {product.rating && product.rating > 0 && (
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-1">
-                            {renderStars(product.rating)}
-                            <span className="text-sm text-gray-600 ml-1">
-                              {product.rating.toFixed(1)}
-                            </span>
-                          </div>
-                          {product.reviews && product.reviews > 0 && (
-                            <span className="text-sm text-gray-500">
-                              {product.reviews.toLocaleString()} reviews
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Action Button */}
-                      <div>
-                        <Button
-                          asChild
-                          className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 transition-colors duration-200"
-                          size="sm"
+                    {/* Products Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                      {sourceProducts.map((product: any, index: number) => (
+                        <Card
+                          key={`${product.name}-${index}`}
+                          className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md bg-white"
                         >
-                          <a
-                            href={product.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-2"
-                          >
-                            <ShoppingCart className="w-4 h-4" />
-                            View Product
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        </Button>
-                      </div>
+                          {/* Image Container */}
+                          <div className="relative aspect-square bg-gray-100 overflow-hidden">
+                            {product.image && !imageErrors.has(index) ? (
+                              <img
+                                src={product.image}
+                                alt={product.name}
+                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                                onError={() => {
+                                  setImageErrors((prev) =>
+                                    new Set(prev).add(index)
+                                  );
+                                }}
+                                onLoad={() => {
+                                  setImageErrors((prev) => {
+                                    const newSet = new Set(prev);
+                                    newSet.delete(index);
+                                    return newSet;
+                                  });
+                                }}
+                              />
+                            ) : (
+                              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
+                                <div className="text-center">
+                                  <div className="w-16 h-16 mx-auto mb-3 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <ShoppingCart className="w-8 h-8 text-gray-400" />
+                                  </div>
+                                  <p className="text-sm text-gray-500 font-medium">
+                                    No Image Available
+                                  </p>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Source Badge */}
+                            <div className="absolute top-3 right-3">
+                              <span
+                                className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-white/90 backdrop-blur-sm border ${
+                                  product.source === 'rainforest'
+                                    ? 'text-orange-600 border-orange-200'
+                                    : product.source === 'ebay'
+                                      ? 'text-blue-600 border-blue-200'
+                                      : product.source === 'poshmark'
+                                        ? 'text-pink-600 border-pink-200'
+                                        : product.source === 'farfetch'
+                                          ? 'text-purple-600 border-purple-200'
+                                          : product.source === 'target'
+                                            ? 'text-red-600 border-red-200'
+                                            : product.source === 'sephora'
+                                              ? 'text-black border-black'
+                                              : 'text-green-600 border-green-200'
+                                }`}
+                              >
+                                {product.source === 'rainforest'
+                                  ? '📦 Amazon'
+                                  : product.source === 'ebay'
+                                    ? '🏪 eBay'
+                                    : product.source === 'poshmark'
+                                      ? '👗 Poshmark'
+                                      : product.source === 'farfetch'
+                                        ? '✨ Farfetch'
+                                        : product.source === 'target'
+                                          ? '🎯 Target'
+                                          : product.source === 'sephora'
+                                            ? '💄 Sephora'
+                                            : '🛒 Google'}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Card Content */}
+                          <CardContent className="p-5 flex flex-col h-full">
+                            {/* Product Title */}
+                            <div className="mb-3">
+                              <h3 className="font-semibold text-gray-900 text-base leading-tight line-clamp-2 mb-2">
+                                {product.name}
+                              </h3>
+
+                              {product.description && (
+                                <p className="text-sm text-gray-600 line-clamp-2 leading-relaxed">
+                                  {product.description}
+                                </p>
+                              )}
+                            </div>
+
+                            {/* Price and Rating */}
+                            <div className="mt-auto space-y-3">
+                              {/* Price */}
+                              <div className="flex items-center justify-between">
+                                <span className="text-xl font-bold text-green-600">
+                                  {formatPrice(product.price)}
+                                </span>
+                                {product.brand &&
+                                  product.brand !== 'Unknown' && (
+                                    <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+                                      {product.brand}
+                                    </span>
+                                  )}
+                              </div>
+
+                              {/* Rating */}
+                              {product.rating && product.rating > 0 && (
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center gap-1">
+                                    {renderStars(product.rating)}
+                                    <span className="text-sm text-gray-600 ml-1">
+                                      {product.rating.toFixed(1)}
+                                    </span>
+                                  </div>
+                                  {product.reviews && product.reviews > 0 && (
+                                    <span className="text-sm text-gray-500">
+                                      {product.reviews.toLocaleString()} reviews
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+
+                              {/* Action Button */}
+                              <div>
+                                <Button
+                                  asChild
+                                  className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 transition-colors duration-200"
+                                  size="sm"
+                                >
+                                  <a
+                                    href={product.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center justify-center gap-2"
+                                  >
+                                    <ShoppingCart className="w-4 h-4" />
+                                    View Product
+                                    <ExternalLink className="w-3 h-3" />
+                                  </a>
+                                </Button>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+                  </div>
+                )
+              );
+            })()}
           </div>
         )}
 
@@ -472,8 +707,9 @@ export default function Home() {
                 Discover Amazing Products
               </h3>
               <p className="text-lg text-gray-600 mb-8 max-w-lg mx-auto">
-                Search through millions of products from Google Shopping and
-                Amazon to find exactly what you&apos;re looking for.
+                Search through millions of products from Google Shopping,
+                Amazon, eBay, Poshmark, and Farfetch to find exactly what
+                you&apos;re looking for.
               </p>
 
               <div className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-xl p-6 mb-8">
@@ -501,7 +737,8 @@ export default function Home() {
               </div>
 
               <div className="text-sm text-gray-500">
-                Powered by Google Shopping & Amazon • Real-time product data
+                Powered by Google Shopping, Amazon, eBay, Poshmark & Farfetch •
+                Real-time product data
               </div>
             </div>
           </div>

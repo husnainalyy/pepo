@@ -18,14 +18,13 @@ export class RainforestApiIntegration extends BaseApiIntegration {
 
   async searchProducts(query: string, limit = 25): Promise<ApiResponse<any[]>> {
     try {
-      console.log(
-        `🔍 Rainforest API: Starting Amazon search for "${query}" with limit ${limit}`
-      );
+      // console.log(
+      //   `🔍 Rainforest API: Starting Amazon search for "${query}" with limit ${limit}`
+      // );
 
       if (!this.apiKey || this.apiKey === 'your_rainforest_key_here') {
         const errorMsg =
           'Rainforest API key not configured. Please add RAINFOREST_API_KEY to .env.local';
-        console.error('❌ Rainforest API Error:', errorMsg);
         return {
           success: false,
           error: errorMsg,
@@ -42,9 +41,9 @@ export class RainforestApiIntegration extends BaseApiIntegration {
         page: '1',
       });
 
-      console.log(
-        `📡 Rainforest API: Making request to /request?${searchParams.toString()}`
-      );
+      // console.log(
+      //   `📡 Rainforest API: Making request to /request?${searchParams.toString()}`
+      // );
 
       const response = await this.makeRequest(
         `/request?${searchParams.toString()}`
@@ -52,7 +51,6 @@ export class RainforestApiIntegration extends BaseApiIntegration {
 
       if (!response.success) {
         const errorMsg = `Rainforest API request failed: ${response.error}`;
-        console.error('❌ Rainforest API Error:', errorMsg);
         return {
           success: false,
           error: errorMsg,
@@ -63,13 +61,12 @@ export class RainforestApiIntegration extends BaseApiIntegration {
       const data = response.data as any;
       const amazonProducts = data.search_results || [];
 
-      console.log(
-        `🔍 Rainforest API: Amazon products found: ${amazonProducts.length}`
-      );
+      // console.log(
+      //   `🔍 Rainforest API: Amazon products found: ${amazonProducts.length}`
+      // );
 
       if (!Array.isArray(amazonProducts)) {
         const errorMsg = `Expected search_results to be an array, got ${typeof amazonProducts}`;
-        console.error('❌ Rainforest API Error:', errorMsg);
         return {
           success: false,
           error: errorMsg,
@@ -79,7 +76,6 @@ export class RainforestApiIntegration extends BaseApiIntegration {
 
       if (amazonProducts.length === 0) {
         const errorMsg = 'No Amazon products found for this query';
-        console.warn('⚠️ Rainforest API Warning:', errorMsg);
         return {
           success: false,
           error: errorMsg,
@@ -91,9 +87,9 @@ export class RainforestApiIntegration extends BaseApiIntegration {
       const products = amazonProducts
         .slice(0, limit)
         .map((item: any, index: number) => {
-          console.log(
-            `🔍 Rainforest API: Processing product ${index + 1}: ${item.title?.substring(0, 50)}...`
-          );
+          // console.log(
+          //   `🔍 Rainforest API: Processing product ${index + 1}: ${item.title?.substring(0, 50)}...`
+          // );
 
           // Amazon product link
           const productLink =
@@ -146,14 +142,9 @@ export class RainforestApiIntegration extends BaseApiIntegration {
         return hasImage && hasValidLink;
       });
 
-      console.log(`\n📊 RAINFOREST API SUMMARY:`);
-      console.log(`   Amazon Search Results: ${amazonProducts.length}`);
-      console.log(`   Products Processed: ${products.length}`);
-      console.log(`   Valid Products: ${validProducts.length}`);
       console.log(
-        `   Success Rate: ${products.length > 0 ? ((validProducts.length / products.length) * 100).toFixed(1) : '0'}%`
+        `✅ Rainforest: Sending ${validProducts.length} products to frontend`
       );
-      console.log(`   Estimated Cost: ~$0.005 (1 API call)\n`);
 
       if (validProducts.length === 0) {
         return {
@@ -170,7 +161,6 @@ export class RainforestApiIntegration extends BaseApiIntegration {
       };
     } catch (error) {
       const errorMsg = `Rainforest API error: ${error instanceof Error ? error.message : 'Unknown error'}`;
-      console.error('❌ Rainforest API Error:', errorMsg);
       return {
         success: false,
         error: errorMsg,

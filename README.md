@@ -18,19 +18,22 @@ Frontend (Next.js) ──> Actions (API Routes) ──> Services ──> MongoDB
 
 ## 🚀 Features
 
-- **Multi-Platform Search**: Search across Google Shopping and Amazon simultaneously
+- **User Authentication**: Secure JWT-based authentication with email and password
+- **User Search History**: All searches are automatically saved and linked to users
+- **Multi-Platform Search**: Search across Google Shopping, Amazon, eBay, Poshmark, and Farfetch simultaneously
 - **Streaming Results**: Real-time product streaming from multiple sources
 - **Direct Retailer Links**: All products link directly to retailer websites (no Google redirects)
 - **Smart Normalization**: Standardizes product data from different APIs
-- **Beautiful UI**: Modern interface with source badges (Google Shopping vs Amazon)
+- **Beautiful UI**: Modern interface with source badges (Google Shopping, Amazon, eBay, Poshmark, Farfetch)
 - **Filtering**: Price range, category, rating, and sorting options
 - **Real-time Search**: Fast, responsive search with streaming updates
-- **Modern UI**: Beautiful interface built with shadcn/ui and Tailwind CSS
+- **Session Management**: Secure HTTP-only cookies with 7-day sessions
 
 ## 🛠️ Tech Stack
 
 - **Frontend**: Next.js 15 (App Router), TypeScript, React 19
 - **Backend**: Next.js API Routes, MongoDB with Mongoose
+- **Authentication**: JWT with jose, bcryptjs for password hashing
 - **UI**: shadcn/ui, Tailwind CSS, Lucide React icons
 - **APIs**: OpenAI, Perplexity, SerpApi, Rainforest, Etsy, eBay, Poshmark
 - **Database**: MongoDB Atlas
@@ -56,23 +59,38 @@ Frontend (Next.js) ──> Actions (API Routes) ──> Services ──> MongoDB
 
    ```env
    # ========================================
-   # REQUIRED API KEYS
+   # REQUIRED
    # ========================================
+
+   # MongoDB - For user data and search history
+   MONGODB_URI=your_mongodb_connection_string_here
+
+   # JWT Secret - Change this to a random string in production!
+   JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
 
    # SerpAPI - For Google Shopping product searches
    # Get your free API key at: https://serpapi.com/
    SERPAPI_API_KEY=your_serpapi_key_here
 
+   # ========================================
+   # OPTIONAL API KEYS
+   # ========================================
+
    # Rainforest API - For Amazon product searches
    # Get your free API key at: https://www.rainforestapi.com/
    RAINFOREST_API_KEY=your_rainforest_key_here
 
-   # ========================================
-   # OPTIONAL (For future features)
-   # ========================================
+   # eBay Finding API - For eBay product searches
+   # Get your App ID at: https://developer.ebay.com/
+   EBAY_APP_ID=your_ebay_app_id_here
 
-   # MongoDB - For search history and analytics
-   MONGODB_URI=your_mongodb_connection_string_here
+   # Poshmark API via RapidAPI - For fashion/apparel searches
+   # Get your API key at: https://rapidapi.com/apidojo/api/poshmark
+   POSHMARK_RAPIDAPI_KEY=your_poshmark_rapidapi_key_here
+
+   # Farfetch API via RapidAPI - For luxury fashion searches
+   # Get your API key at: https://rapidapi.com/datascraper/api/farfetch-data
+   FARFETCH_RAPIDAPI_KEY=your_farfetch_rapidapi_key_here
 
    # OpenAI - For AI-powered features
    OPENAI_API_KEY=your_openai_api_key_here
@@ -89,28 +107,29 @@ Frontend (Next.js) ──> Actions (API Routes) ──> Services ──> MongoDB
 
 ## 🔧 API Endpoints
 
-### Search Products
+### Authentication
 
-- **GET/POST** `/api/products/search`
-- **Query Parameters:**
-  - `q` (required): Search query
+- **POST** `/api/auth/signup` - Create new user account
+  - Body: `{ name, email, password }`
+- **POST** `/api/auth/login` - Login existing user
+  - Body: `{ email, password }`
+- **POST** `/api/auth/logout` - Logout current user
+- **GET** `/api/auth/me` - Get current authenticated user
+
+### Search Products (Protected)
+
+- **POST** `/api/products/search-stream` - Stream product search results
+- **Body Parameters:**
+  - `query` (required): Search query
   - `limit`: Number of results (default: 50, max: 100)
   - `minPrice`: Minimum price filter
   - `maxPrice`: Maximum price filter
   - `sortBy`: Sort order (relevance, price, rating, newest)
 
-### Product Insights
+### User Data (Protected)
 
-- **GET/POST** `/api/products/insights`
-- **Query Parameters:**
-  - `q` (required): Search query for insights
-
-### Search History
-
-- **GET** `/api/products/history`
-- **Query Parameters:**
-  - `userId`: Optional user ID
-  - `limit`: Number of history items (default: 10)
+- **GET** `/api/user/search-history` - Get user's search history
+- Returns the last 20 searches with metadata
 
 ## 🏛️ Project Structure
 
@@ -118,29 +137,37 @@ Frontend (Next.js) ──> Actions (API Routes) ──> Services ──> MongoDB
 src/
 ├── app/
 │   ├── api/
-│   │   └── products/
-│   │       ├── search/route.ts      # Product search endpoint
-│   │       ├── insights/route.ts    # AI insights endpoint
-│   │       └── history/route.ts     # Search history endpoint
+│   │   ├── auth/
+│   │   │   ├── signup/route.ts      # User registration
+│   │   │   ├── login/route.ts       # User login
+│   │   │   ├── logout/route.ts      # User logout
+│   │   │   └── me/route.ts          # Get current user
+│   │   ├── products/
+│   │   │   ├── search-stream/       # Product search endpoint (streaming)
+│   │   │   ├── insights/            # AI insights endpoint
+│   │   │   └── history/             # Search history endpoint
+│   │   └── user/
+│   │       └── search-history/      # User's search history
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx                     # Main frontend interface
 ├── components/
-│   └── ui/                          # shadcn/ui components
+│   ├── ui/                          # shadcn/ui components
+│   └── AuthForm.tsx                 # Login/Signup component
 ├── lib/
 │   ├── mongodb.ts                   # Database connection
+│   ├── auth.ts                      # JWT utilities
 │   └── utils.ts
 ├── models/
+│   ├── User.ts                      # User MongoDB schema
 │   ├── Product.ts                   # Product MongoDB schema
 │   └── SearchHistory.ts             # Search history schema
 ├── services/
 │   ├── integrations/                # External API integrations
 │   │   ├── base.ts                  # Base integration class
 │   │   ├── openai.ts               # OpenAI integration
-│   │   ├── perplexity.ts           # Perplexity integration
 │   │   ├── serpapi.ts              # SerpApi integration
 │   │   ├── rainforest.ts           # Rainforest (Amazon) integration
-│   │   ├── etsy.ts                 # Etsy integration
 │   │   ├── ebay.ts                 # eBay integration
 │   │   └── poshmark.ts             # Poshmark integration
 │   ├── normalization.ts            # Product data normalization
@@ -151,14 +178,38 @@ src/
 
 ## 🔍 How It Works
 
-1. **User Input**: User enters a product search query
-2. **AI Enhancement**: OpenAI generates additional search terms
-3. **Parallel Search**: All APIs are queried simultaneously
-4. **Data Normalization**: Products are standardized to a common format
-5. **Deduplication**: Similar products are removed
-6. **Relevance Scoring**: Products are ranked by relevance
-7. **Caching**: Results are saved to MongoDB for future searches
-8. **Display**: Results are shown in a beautiful grid interface
+1. **User Authentication**: User signs up or logs in with email and password
+2. **Session Creation**: JWT token is created and stored in HTTP-only cookie
+3. **User Input**: Authenticated user enters a product search query
+4. **Parallel Search**: All APIs (SerpAPI, Rainforest, eBay, Poshmark, Farfetch) are queried simultaneously
+5. **Data Normalization**: Products are standardized to a common format
+6. **Streaming Results**: Products appear in real-time as they're found
+7. **Database Storage**: Products and search history are saved to MongoDB
+8. **User Tracking**: Each search is linked to the authenticated user
+9. **Display**: Results are shown in a beautiful grid interface
+
+## 🔐 Authentication System
+
+The application includes a complete authentication system:
+
+### Features
+
+- **User Registration**: Create account with name, email, and password
+- **Secure Login**: JWT-based authentication with HTTP-only cookies
+- **Session Management**: 7-day sessions with automatic renewal
+- **Password Security**: Bcrypt hashing with 10 salt rounds
+- **Protected Routes**: All search functionality requires authentication
+- **User-Specific Data**: Search history is linked to each user
+
+### Security Measures
+
+- HTTP-only cookies (prevents XSS attacks)
+- Secure cookies in production
+- Password minimum length (6 characters)
+- Email format validation
+- JWT token expiration (7 days)
+
+For detailed documentation, see [AUTHENTICATION.md](./AUTHENTICATION.md)
 
 ## 🎯 Active APIs
 
@@ -166,13 +217,18 @@ src/
 
 - **SerpAPI (Google Shopping)**: Direct links to retailers like Nike, Dick's Sporting Goods, Lids, official brand stores, etc.
 - **Rainforest API (Amazon)**: Real-time Amazon product data with direct Amazon links
+- **eBay Finding API**: Real-time eBay listings with direct eBay links (FREE API)
+- **Poshmark**: Fashion and apparel listings
+- **Farfetch**: Luxury fashion from designers like Gucci, Prada, Balenciaga, etc.
 
 ### How It Works
 
-1. **Parallel Search**: Both APIs are called simultaneously
-2. **Stream Results**: Products appear in real-time as they're found
-3. **Direct Links**: All products link directly to retailer websites (no redirects)
-4. **Source Badges**: UI shows whether products are from Google Shopping (🛒) or Amazon (📦)
+1. **User Authentication**: Users must be logged in to search
+2. **Parallel Search**: All APIs are called simultaneously
+3. **Stream Results**: Products appear in real-time as they're found
+4. **Direct Links**: All products link directly to retailer websites (no redirects)
+5. **Source Badges**: UI shows whether products are from Google Shopping (🛒), Amazon (📦), eBay (🏪), Poshmark (👗), or Farfetch (✨)
+6. **History Tracking**: Each search is saved to the user's search history
 
 ## 🚀 Usage Examples
 
