@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ProductService } from '@/services/productService';
+import { SearchCategorizationService } from '@/services/searchCategorization';
 import { SearchParams } from '@/types/product';
 import { getUserFromRequest } from '@/lib/auth';
 import connectDB from '@/lib/mongodb';
@@ -41,9 +42,10 @@ export async function POST(request: NextRequest) {
     };
 
     const productService = new ProductService();
+    const categorizationService = new SearchCategorizationService();
 
     // Variables to track search results for history
-    let allProducts: any[] = [];
+    const allProducts: any[] = [];
     const searchStartTime = Date.now();
 
     // Create a readable stream
@@ -56,301 +58,149 @@ export async function POST(request: NextRequest) {
           )
         );
 
-        // Call both SerpAPI and Rainforest API in parallel
+        // Use intelligent categorization to determine search strategy
         const searchProducts = async () => {
           try {
-            const limit = Math.min(searchParams.limit || 50, 100);
-
-            // Start all searches in parallel - maximized for quality results
-            console.log(
-              '🔍 Starting parallel search: SerpAPI (required) + Rainforest API (optional) + eBay API (optional) + Poshmark (optional) + Farfetch (optional) + Target (optional) + Sephora (optional)'
-            );
-            console.log(
-              `📊 Targeting: ${limit} total products (30 Google Shopping + 20 Amazon + 20 eBay + 15 Poshmark + 20 Farfetch + 25 Target + 30 Sephora)`
+            // Get intelligent search strategy
+            console.log(`🧠 Analyzing search query: "${searchParams.query}"`);
+            const searchStrategy = await categorizationService.categorizeSearch(
+              searchParams.query
             );
 
-            const serpapiPromise = productService.serpapi.searchProducts(
-              searchParams.query,
-              30
-            );
-            const rainforestPromise = productService.rainforest.searchProducts(
-              searchParams.query,
-              20
-            );
-            const ebayPromise = productService.ebay.searchProducts(
-              searchParams.query,
-              20
-            );
-            const poshmarkPromise = productService.poshmark.searchProducts(
-              searchParams.query,
-              15
-            );
-            const farfetchPromise = productService.farfetch.searchProducts(
-              searchParams.query,
-              20
-            );
-            const targetPromise = productService.target.searchProducts(
-              searchParams.query,
-              25
-            );
-            const sephoraPromise = productService.sephora.searchProducts(
-              searchParams.query,
-              30
+            console.log(`🎯 Search Strategy:`, {
+              category: searchStrategy.category.category,
+              totalProducts: searchStrategy.totalProducts,
+              enabledApis: searchStrategy.apiRecommendations
+                .filter((rec) => rec.enabled)
+                .map((rec) => `${rec.api}(${rec.productCount})`)
+                .join(', '),
+            });
+
+            // Send categorization info to frontend
+            controller.enqueue(
+              new TextEncoder().encode(
+                `data: ${JSON.stringify({
+                  type: 'categorization',
+                  category: searchStrategy.category.category,
+                  strategy: searchStrategy.searchStrategy,
+                  totalProducts: searchStrategy.totalProducts,
+                  enabledApis: searchStrategy.apiRecommendations.filter(
+                    (rec) => rec.enabled
+                  ).length,
+                })}\n\n`
+              )
             );
 
-            // Process SerpAPI results when ready (Google Shopping)
-            serpapiPromise
-              .then(async (serpapiResult) => {
-                if (serpapiResult.success && serpapiResult.data) {
-                  const normalizedProducts = productService.normalizeProducts(
-                    serpapiResult.data,
-                    'serpapi'
-                  );
-                  allProducts.push(...normalizedProducts);
-                  controller.enqueue(
-                    new TextEncoder().encode(
-                      `data: ${JSON.stringify({
-                        type: 'products',
-                        source: 'serpapi',
-                        products: normalizedProducts,
-                        count: normalizedProducts.length,
-                      })}\n\n`
-                    )
-                  );
-                  console.log(
-                    `✅ Streamed ${normalizedProducts.length} Google Shopping products`
-                  );
-                } else {
-                  console.error('SerpAPI error:', serpapiResult.error);
-                  controller.enqueue(
-                    new TextEncoder().encode(
-                      `data: ${JSON.stringify({ type: 'error', source: 'serpapi', error: serpapiResult.error })}\n\n`
-                    )
-                  );
+            // Create API promises based on categorization
+            const apiPromises: { [key: string]: Promise<unknown> } = {};
+
+            for (const recommendation of searchStrategy.apiRecommendations) {
+              if (recommendation.enabled && recommendation.productCount > 0) {
+                switch (recommendation.api) {
+                  case 'serpapi':
+                    apiPromises.serpapi = productService.serpapi.searchProducts(
+                      searchParams.query,
+                      recommendation.productCount
+                    );
+                    break;
+                  case 'rainforest':
+                    apiPromises.rainforest =
+                      productService.rainforest.searchProducts(
+                        searchParams.query,
+                        recommendation.productCount
+                      );
+                    break;
+                  case 'ebay':
+                    apiPromises.ebay = productService.ebay.searchProducts(
+                      searchParams.query,
+                      recommendation.productCount
+                    );
+                    break;
+                  case 'poshmark':
+                    apiPromises.poshmark =
+                      productService.poshmark.searchProducts(
+                        searchParams.query,
+                        recommendation.productCount
+                      );
+                    break;
+                  case 'farfetch':
+                    apiPromises.farfetch =
+                      productService.farfetch.searchProducts(
+                        searchParams.query,
+                        recommendation.productCount
+                      );
+                    break;
+                  case 'target':
+                    apiPromises.target = productService.target.searchProducts(
+                      searchParams.query,
+                      recommendation.productCount
+                    );
+                    break;
+                  case 'sephora':
+                    apiPromises.sephora = productService.sephora.searchProducts(
+                      searchParams.query,
+                      recommendation.productCount
+                    );
+                    break;
                 }
-              })
-              .catch((error) => {
-                console.error('SerpAPI exception:', error);
-                controller.enqueue(
-                  new TextEncoder().encode(
-                    `data: ${JSON.stringify({ type: 'error', source: 'serpapi', error: error.message })}\n\n`
-                  )
-                );
-              });
+              }
+            }
 
-            // Process Rainforest API results when ready (Amazon)
-            rainforestPromise
-              .then(async (rainforestResult) => {
-                if (rainforestResult.success && rainforestResult.data) {
-                  const normalizedProducts = productService.normalizeProducts(
-                    rainforestResult.data,
-                    'rainforest'
-                  );
-                  allProducts.push(...normalizedProducts);
+            // Process API results dynamically based on categorization
+            const processApiResult = (
+              apiName: string,
+              promise: Promise<unknown>
+            ) => {
+              return promise
+                .then(async (result) => {
+                  if (result.success && result.data) {
+                    const normalizedProducts = productService.normalizeProducts(
+                      result.data,
+                      apiName
+                    );
+                    allProducts.push(...normalizedProducts);
+                    controller.enqueue(
+                      new TextEncoder().encode(
+                        `data: ${JSON.stringify({
+                          type: 'products',
+                          source: apiName,
+                          products: normalizedProducts,
+                          count: normalizedProducts.length,
+                        })}\n\n`
+                      )
+                    );
+                    console.log(
+                      `✅ Streamed ${normalizedProducts.length} ${apiName} products`
+                    );
+                  } else {
+                    console.warn(
+                      `⚠️ ${apiName} API unavailable:`,
+                      result.error
+                    );
+                    controller.enqueue(
+                      new TextEncoder().encode(
+                        `data: ${JSON.stringify({ type: 'error', source: apiName, error: result.error })}\n\n`
+                      )
+                    );
+                  }
+                })
+                .catch((error) => {
+                  console.warn(`⚠️ ${apiName} API exception:`, error.message);
                   controller.enqueue(
                     new TextEncoder().encode(
-                      `data: ${JSON.stringify({
-                        type: 'products',
-                        source: 'rainforest',
-                        products: normalizedProducts,
-                        count: normalizedProducts.length,
-                      })}\n\n`
+                      `data: ${JSON.stringify({ type: 'error', source: apiName, error: error.message })}\n\n`
                     )
                   );
-                  console.log(
-                    `✅ Streamed ${normalizedProducts.length} Amazon products (Rainforest API)`
-                  );
-                } else {
-                  // Log error but don't send to frontend (Rainforest is optional)
-                  console.warn(
-                    '⚠️ Rainforest API unavailable:',
-                    rainforestResult.error
-                  );
-                }
-              })
-              .catch((error) => {
-                // Log error but don't send to frontend (Rainforest is optional)
-                console.warn('⚠️ Rainforest API exception:', error.message);
-              });
+                });
+            };
 
-            // Process eBay API results when ready
-            ebayPromise
-              .then(async (ebayResult) => {
-                if (ebayResult.success && ebayResult.data) {
-                  const normalizedProducts = productService.normalizeProducts(
-                    ebayResult.data,
-                    'ebay'
-                  );
-                  allProducts.push(...normalizedProducts);
-                  controller.enqueue(
-                    new TextEncoder().encode(
-                      `data: ${JSON.stringify({
-                        type: 'products',
-                        source: 'ebay',
-                        products: normalizedProducts,
-                        count: normalizedProducts.length,
-                      })}\n\n`
-                    )
-                  );
-                  console.log(
-                    `✅ Streamed ${normalizedProducts.length} eBay products`
-                  );
-                } else {
-                  // Log error but don't send to frontend (eBay is optional)
-                  console.warn('⚠️ eBay API unavailable:', ebayResult.error);
-                }
-              })
-              .catch((error) => {
-                // Log error but don't send to frontend (eBay is optional)
-                console.warn('⚠️ eBay API exception:', error.message);
-              });
+            // Process all enabled APIs
+            const processingPromises = Object.entries(apiPromises).map(
+              ([apiName, promise]) => processApiResult(apiName, promise)
+            );
 
-            // Process Poshmark API results when ready
-            poshmarkPromise
-              .then(async (poshmarkResult) => {
-                if (poshmarkResult.success && poshmarkResult.data) {
-                  const normalizedProducts = productService.normalizeProducts(
-                    poshmarkResult.data,
-                    'poshmark'
-                  );
-                  allProducts.push(...normalizedProducts);
-                  controller.enqueue(
-                    new TextEncoder().encode(
-                      `data: ${JSON.stringify({
-                        type: 'products',
-                        source: 'poshmark',
-                        products: normalizedProducts,
-                        count: normalizedProducts.length,
-                      })}\n\n`
-                    )
-                  );
-                  console.log(
-                    `✅ Streamed ${normalizedProducts.length} Poshmark products`
-                  );
-                } else {
-                  // Log error but don't send to frontend (Poshmark is optional)
-                  console.warn(
-                    '⚠️ Poshmark API unavailable:',
-                    poshmarkResult.error
-                  );
-                }
-              })
-              .catch((error) => {
-                // Log error but don't send to frontend (Poshmark is optional)
-                console.warn('⚠️ Poshmark API exception:', error.message);
-              });
-
-            // Process Farfetch API results when ready
-            farfetchPromise
-              .then(async (farfetchResult) => {
-                if (farfetchResult.success && farfetchResult.data) {
-                  const normalizedProducts = productService.normalizeProducts(
-                    farfetchResult.data,
-                    'farfetch'
-                  );
-                  allProducts.push(...normalizedProducts);
-                  controller.enqueue(
-                    new TextEncoder().encode(
-                      `data: ${JSON.stringify({
-                        type: 'products',
-                        source: 'farfetch',
-                        products: normalizedProducts,
-                        count: normalizedProducts.length,
-                      })}\n\n`
-                    )
-                  );
-                  console.log(
-                    `✅ Streamed ${normalizedProducts.length} Farfetch products`
-                  );
-                } else {
-                  // Log error but don't send to frontend (Farfetch is optional)
-                  console.warn(
-                    '⚠️ Farfetch API unavailable:',
-                    farfetchResult.error
-                  );
-                }
-              })
-              .catch((error) => {
-                // Log error but don't send to frontend (Farfetch is optional)
-                console.warn('⚠️ Farfetch API exception:', error.message);
-              });
-
-            // Process Target API results when ready
-            targetPromise
-              .then(async (targetResult) => {
-                if (targetResult.success && targetResult.data) {
-                  const normalizedProducts = productService.normalizeProducts(
-                    targetResult.data,
-                    'target'
-                  );
-                  allProducts.push(...normalizedProducts);
-                  controller.enqueue(
-                    new TextEncoder().encode(
-                      `data: ${JSON.stringify({
-                        type: 'products',
-                        source: 'target',
-                        products: normalizedProducts,
-                        count: normalizedProducts.length,
-                      })}\n\n`
-                    )
-                  );
-                  console.log(
-                    `✅ Streamed ${normalizedProducts.length} Target products`
-                  );
-                } else {
-                  console.warn(
-                    '⚠️ Target API unavailable:',
-                    targetResult.error
-                  );
-                }
-              })
-              .catch((error) => {
-                console.warn('⚠️ Target API exception:', error.message);
-              });
-
-            // Process Sephora API results when ready
-            sephoraPromise
-              .then(async (sephoraResult) => {
-                if (sephoraResult.success && sephoraResult.data) {
-                  const normalizedProducts = productService.normalizeProducts(
-                    sephoraResult.data,
-                    'sephora'
-                  );
-                  allProducts.push(...normalizedProducts);
-                  controller.enqueue(
-                    new TextEncoder().encode(
-                      `data: ${JSON.stringify({
-                        type: 'products',
-                        source: 'sephora',
-                        products: normalizedProducts,
-                        count: normalizedProducts.length,
-                      })}\n\n`
-                    )
-                  );
-                  console.log(
-                    `✅ Streamed ${normalizedProducts.length} Sephora products`
-                  );
-                } else {
-                  console.warn(
-                    '⚠️ Sephora API unavailable:',
-                    sephoraResult.error
-                  );
-                }
-              })
-              .catch((error) => {
-                console.warn('⚠️ Sephora API exception:', error.message);
-              });
-
-            // Wait for all to complete
-            await Promise.allSettled([
-              serpapiPromise,
-              rainforestPromise,
-              ebayPromise,
-              poshmarkPromise,
-              farfetchPromise,
-              targetPromise,
-              sephoraPromise,
-            ]);
+            // Wait for all enabled APIs to complete
+            await Promise.allSettled(processingPromises);
 
             // Save search history to database
             try {
