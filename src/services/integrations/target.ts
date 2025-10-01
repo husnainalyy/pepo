@@ -5,7 +5,7 @@ export class TargetApiIntegration extends BaseApiIntegration {
   private rapidApiHost: string;
 
   constructor() {
-    const apiKey = process.env.TARGET_RAPIDAPI_KEY || 'no-key-configured';
+    const apiKey = process.env.RAPIDAPI_KEY || 'no-key-configured';
 
     // RapidAPI Target endpoint
     super(

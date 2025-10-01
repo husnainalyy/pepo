@@ -5,7 +5,7 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
   private rapidApiHost: string;
 
   constructor() {
-    const apiKey = process.env.FARFETCH_RAPIDAPI_KEY || 'no-key-configured';
+    const apiKey = process.env.RAPIDAPI_KEY || 'no-key-configured';
 
     // RapidAPI Farfetch endpoint
     super('https://farfetch-data.p.rapidapi.com', apiKey, 'farfetch', 30000);

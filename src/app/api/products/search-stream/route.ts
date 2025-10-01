@@ -97,6 +97,152 @@ export async function POST(request: NextRequest) {
             for (const recommendation of searchStrategy.apiRecommendations) {
               if (recommendation.enabled && recommendation.productCount > 0) {
                 switch (recommendation.api) {
+                  case 'perplexity':
+                    // Special handling for Perplexity + ScrapingBee - stream results in batches
+                    apiPromises.perplexity = (async () => {
+                      try {
+                        // Get categorized URLs from Perplexity
+                        const urlsResponse =
+                          await productService.perplexity.getCategorizedProductUrls(
+                            searchParams.query
+                          );
+
+                        if (!urlsResponse.success || !urlsResponse.data) {
+                          return {
+                            success: false,
+                            error:
+                              urlsResponse.error ||
+                              'Failed to get URLs from Perplexity',
+                            source: 'perplexity',
+                          };
+                        }
+
+                        const urls = urlsResponse.data;
+
+                        // Prepare URLs for scraping
+                        const urlsToScrape = [
+                          ...urls.luxury.map((u) => ({
+                            ...u,
+                            priceCategory: 'luxury' as const,
+                          })),
+                          ...urls.normal.map((u) => ({
+                            ...u,
+                            priceCategory: 'normal' as const,
+                          })),
+                          ...urls.cheap.map((u) => ({
+                            ...u,
+                            priceCategory: 'cheap' as const,
+                          })),
+                        ];
+
+                        if (urlsToScrape.length === 0) {
+                          return {
+                            success: false,
+                            error: 'No valid product URLs found',
+                            source: 'perplexity',
+                          };
+                        }
+
+                        console.log(
+                          `   → Scraping ${urlsToScrape.length} URLs in batches of 5...`
+                        );
+
+                        const allProducts: any[] = [];
+                        const batchSize = 5; // Scrape 5 products at a time
+
+                        // Scrape in batches and stream each batch
+                        for (
+                          let i = 0;
+                          i < urlsToScrape.length;
+                          i += batchSize
+                        ) {
+                          const batch = urlsToScrape.slice(i, i + batchSize);
+
+                          const batchResponse =
+                            await productService.scrapingbee.scrapeMultipleUrls(
+                              batch,
+                              batchSize // All at once in this batch
+                            );
+
+                          if (
+                            batchResponse.success &&
+                            batchResponse.data &&
+                            batchResponse.data.length > 0
+                          ) {
+                            // Format products
+                            const formattedProducts = batchResponse.data.map(
+                              (product: any) => ({
+                                name: product.title,
+                                description: product.description || '',
+                                category: 'Fashion',
+                                price: product.price || 0,
+                                brand: product.brand || 'Unknown',
+                                link: product.link,
+                                image: product.image || '',
+                                rating: product.rating || 0,
+                                reviews: product.reviewCount || 0,
+                                source: 'perplexity',
+                                rawData: {
+                                  priceCategory:
+                                    product.priceCategory || 'normal',
+                                  linkSource: 'perplexity_scraped',
+                                  isDirectRetailerLink: true,
+                                  retailerName:
+                                    product.brand || 'Fashion Retailer',
+                                },
+                              })
+                            );
+
+                            allProducts.push(...formattedProducts);
+
+                            // Stream this batch immediately to frontend
+                            controller.enqueue(
+                              new TextEncoder().encode(
+                                `data: ${JSON.stringify({
+                                  type: 'products',
+                                  source: 'perplexity',
+                                  products: formattedProducts,
+                                  count: formattedProducts.length,
+                                  batch: Math.floor(i / batchSize) + 1,
+                                  totalBatches: Math.ceil(
+                                    urlsToScrape.length / batchSize
+                                  ),
+                                })}\n\n`
+                              )
+                            );
+                          }
+
+                          // Small delay between batches to avoid overwhelming ScrapingBee
+                          if (i + batchSize < urlsToScrape.length) {
+                            await new Promise((resolve) =>
+                              setTimeout(resolve, 500)
+                            );
+                          }
+                        }
+
+                        console.log(
+                          `   ✓ Scraped ${allProducts.length} products`
+                        );
+
+                        return {
+                          success: true,
+                          data: allProducts,
+                          source: 'perplexity',
+                        };
+                      } catch (error: any) {
+                        console.error(
+                          '❌ Perplexity+ScrapingBee error:',
+                          error
+                        );
+                        return {
+                          success: false,
+                          error:
+                            error.message || 'Perplexity+ScrapingBee failed',
+                          source: 'perplexity',
+                        };
+                      }
+                    })();
+                    break;
                   case 'serpapi':
                     apiPromises.serpapi = productService.serpapi.searchProducts(
                       searchParams.query,
@@ -117,11 +263,121 @@ export async function POST(request: NextRequest) {
                     );
                     break;
                   case 'poshmark':
-                    apiPromises.poshmark =
-                      productService.poshmark.searchProducts(
-                        searchParams.query,
-                        recommendation.productCount
-                      );
+                    // Special handling for Poshmark - stream results as they're scraped
+                    apiPromises.poshmark = (async () => {
+                      try {
+                        console.log(`\n👗 POSHMARK: Fetching listings...`);
+
+                        // Get URLs from Poshmark API
+                        const urlsResponse =
+                          await productService.poshmark.getPoshmarkUrls(
+                            searchParams.query,
+                            recommendation.productCount
+                          );
+
+                        if (!urlsResponse.success || !urlsResponse.data) {
+                          return {
+                            success: false,
+                            error:
+                              urlsResponse.error ||
+                              'Failed to get Poshmark URLs',
+                            source: 'poshmark',
+                          };
+                        }
+
+                        const urls = urlsResponse.data;
+                        const allProducts: any[] = [];
+                        const batchSize = 3;
+
+                        console.log(
+                          `   → Scraping ${urls.length} URLs in batches of ${batchSize}...`
+                        );
+
+                        // Scrape in batches and stream each batch
+                        for (let i = 0; i < urls.length; i += batchSize) {
+                          const batch = urls.slice(i, i + batchSize);
+
+                          const batchResponse =
+                            await productService.scrapingbee.scrapeMultipleUrls(
+                              batch,
+                              batchSize // All at once in this batch
+                            );
+
+                          if (
+                            batchResponse.success &&
+                            batchResponse.data &&
+                            batchResponse.data.length > 0
+                          ) {
+                            // Format products
+                            const formattedProducts = batchResponse.data.map(
+                              (product: any) => ({
+                                name: product.title,
+                                description: product.description || '',
+                                category: 'Fashion',
+                                price: product.price,
+                                brand: product.brand || 'Poshmark',
+                                link: product.link,
+                                image: product.image,
+                                rating: product.rating || 0,
+                                reviews: product.reviewCount || 0,
+                                source: 'poshmark',
+                                rawData: {
+                                  seller: 'Poshmark Seller',
+                                  linkSource: 'poshmark_scraped',
+                                  isDirectRetailerLink: true,
+                                  retailerName: 'Poshmark',
+                                },
+                              })
+                            );
+
+                            allProducts.push(...formattedProducts);
+
+                            // Stream this batch immediately to frontend
+                            controller.enqueue(
+                              new TextEncoder().encode(
+                                `data: ${JSON.stringify({
+                                  type: 'products',
+                                  source: 'poshmark',
+                                  products: formattedProducts,
+                                  count: formattedProducts.length,
+                                  batch: Math.floor(i / batchSize) + 1,
+                                  totalBatches: Math.ceil(
+                                    urls.length / batchSize
+                                  ),
+                                })}\n\n`
+                              )
+                            );
+                          }
+
+                          // Small delay between batches to avoid overwhelming ScrapingBee
+                          if (i + batchSize < urls.length) {
+                            await new Promise((resolve) =>
+                              setTimeout(resolve, 500)
+                            );
+                          }
+                        }
+
+                        console.log(
+                          `   ✓ Scraped ${allProducts.length} products`
+                        );
+
+                        return {
+                          success: true,
+                          data: allProducts,
+                          source: 'poshmark',
+                        };
+                      } catch (error: any) {
+                        console.error(
+                          '❌ Poshmark progressive scraping error:',
+                          error
+                        );
+                        return {
+                          success: false,
+                          error: error.message || 'Poshmark scraping failed',
+                          source: 'poshmark',
+                        };
+                      }
+                    })();
                     break;
                   case 'farfetch':
                     apiPromises.farfetch =
@@ -153,9 +409,10 @@ export async function POST(request: NextRequest) {
             ) => {
               return promise
                 .then(async (result) => {
-                  if (result.success && result.data) {
+                  const apiResult = result as any;
+                  if (apiResult.success && apiResult.data) {
                     const normalizedProducts = productService.normalizeProducts(
-                      result.data,
+                      apiResult.data,
                       apiName
                     );
                     allProducts.push(...normalizedProducts);
@@ -169,17 +426,11 @@ export async function POST(request: NextRequest) {
                         })}\n\n`
                       )
                     );
-                    console.log(
-                      `✅ Streamed ${normalizedProducts.length} ${apiName} products`
-                    );
                   } else {
-                    console.warn(
-                      `⚠️ ${apiName} API unavailable:`,
-                      result.error
-                    );
+                    console.log(`   ⚠️  ${apiName}: ${apiResult.error}`);
                     controller.enqueue(
                       new TextEncoder().encode(
-                        `data: ${JSON.stringify({ type: 'error', source: apiName, error: result.error })}\n\n`
+                        `data: ${JSON.stringify({ type: 'error', source: apiName, error: apiResult.error })}\n\n`
                       )
                     );
                   }
@@ -201,6 +452,11 @@ export async function POST(request: NextRequest) {
 
             // Wait for all enabled APIs to complete
             await Promise.allSettled(processingPromises);
+
+            // Final summary
+            console.log(
+              `\n✅ COMPLETE: Found ${allProducts.length} total products\n`
+            );
 
             // Save search history to database
             try {
@@ -226,10 +482,6 @@ export async function POST(request: NextRequest) {
                 searchTime,
                 userId: user.userId,
               });
-
-              console.log(
-                `💾 Saved search history for user ${user.email}: ${allProducts.length} products`
-              );
             } catch (dbError) {
               console.error('Error saving search history:', dbError);
             }

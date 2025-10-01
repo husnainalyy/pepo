@@ -2,6 +2,46 @@ import { BaseApiIntegration } from './base';
 import { ApiResponse } from '@/types/product';
 
 export class SerpApiIntegration extends BaseApiIntegration {
+  // Fashion brand tiers for targeted searching
+  private fashionBrands = {
+    luxury: [
+      'Gucci',
+      'Prada',
+      'Louis Vuitton',
+      'Chanel',
+      'Dior',
+      'Versace',
+      'Burberry',
+      'Saint Laurent',
+      'Givenchy',
+      'Balenciaga',
+    ],
+    normal: [
+      'Zara',
+      'H&M',
+      'Mango',
+      'Gap',
+      'Banana Republic',
+      'J.Crew',
+      'Uniqlo',
+      'COS',
+      'Massimo Dutti',
+      'Express',
+    ],
+    cheap: [
+      'Forever 21',
+      'Old Navy',
+      'Primark',
+      'SHEIN',
+      'Fashion Nova',
+      'Boohoo',
+      'Missguided',
+      'PrettyLittleThing',
+      'Charlotte Russe',
+      'Wet Seal',
+    ],
+  };
+
   constructor() {
     const apiKey = process.env.SERPAPI_API_KEY;
     if (!apiKey) {
@@ -13,6 +53,53 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
   protected addAuthentication(_config: any): void {
     // SerpAPI uses query parameters for authentication
+  }
+
+  /**
+   * Detect if query is fashion-related
+   */
+  private isFashionQuery(query: string): boolean {
+    const fashionKeywords = [
+      'jacket',
+      'coat',
+      'dress',
+      'shirt',
+      'blouse',
+      'sweater',
+      'cardigan',
+      'pants',
+      'jeans',
+      'trousers',
+      'skirt',
+      'shorts',
+      'shoes',
+      'boots',
+      'sneakers',
+      'heels',
+      'sandals',
+      'bag',
+      'purse',
+      'handbag',
+      'backpack',
+      'wallet',
+      'suit',
+      'blazer',
+      'tuxedo',
+      'gown',
+      'leather',
+      'denim',
+      'silk',
+      'cotton',
+      'wool',
+      'clothing',
+      'apparel',
+      'fashion',
+      'outfit',
+      'style',
+    ];
+
+    const lowerQuery = query.toLowerCase();
+    return fashionKeywords.some((keyword) => lowerQuery.includes(keyword));
   }
 
   /**
@@ -50,13 +137,6 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
   async searchProducts(query: string, limit = 15): Promise<ApiResponse<any[]>> {
     try {
-      // console.log(
-      //   `🔍 SerpAPI: Starting TWO-STEP search for "${query}" with limit ${limit}`
-      // );
-      // console.log(
-      //   `⚠️  This will make ${limit + 1} API calls (1 shopping + ${limit} immersive products)`
-      // );
-
       if (!this.apiKey || this.apiKey === 'your_serpapi_key_here') {
         const errorMsg =
           'SerpAPI key not configured. Please add SERPAPI_API_KEY to .env.local';
@@ -67,6 +147,132 @@ export class SerpApiIntegration extends BaseApiIntegration {
         };
       }
 
+      // Check if this is a fashion query
+      const isFashion = this.isFashionQuery(query);
+      console.log(
+        `\n🛍️ SERPAPI: ${isFashion ? 'Brand-specific fashion search' : 'General search'}`
+      );
+
+      if (isFashion) {
+        return this.searchFashionBrands(query, limit);
+      } else {
+        return this.searchNormal(query, limit);
+      }
+    } catch (error) {
+      const errorMsg = `SerpAPI error: ${error instanceof Error ? error.message : 'Unknown error'}`;
+      return {
+        success: false,
+        error: errorMsg,
+        source: this.source,
+      };
+    }
+  }
+
+  /**
+   * Search for fashion items from specific brand tiers
+   */
+  private async searchFashionBrands(
+    query: string,
+    limit = 15
+  ): Promise<ApiResponse<any[]>> {
+    try {
+      const allProducts: any[] = [];
+      const productsPerTier = Math.ceil(limit / 3); // Divide equally among tiers
+
+      // Search luxury brands
+      const luxuryBrands = this.fashionBrands.luxury.slice(0, 3); // Pick 3 luxury brands
+      for (const brand of luxuryBrands) {
+        const brandQuery = `${query} ${brand}`;
+        const products = await this.searchSingleQuery(
+          brandQuery,
+          Math.ceil(productsPerTier / 3)
+        );
+        if (products.length > 0) {
+          allProducts.push(
+            ...products.map((p) => ({ ...p, priceCategory: 'luxury' }))
+          );
+        }
+        if (allProducts.length >= productsPerTier) break;
+      }
+
+      // Search normal brands
+      const normalBrands = this.fashionBrands.normal.slice(0, 3);
+      for (const brand of normalBrands) {
+        const brandQuery = `${query} ${brand}`;
+        const products = await this.searchSingleQuery(
+          brandQuery,
+          Math.ceil(productsPerTier / 3)
+        );
+        if (products.length > 0) {
+          allProducts.push(
+            ...products.map((p) => ({ ...p, priceCategory: 'normal' }))
+          );
+        }
+        if (allProducts.length >= productsPerTier * 2) break;
+      }
+
+      // Search cheap brands
+      const cheapBrands = this.fashionBrands.cheap.slice(0, 3);
+      for (const brand of cheapBrands) {
+        const brandQuery = `${query} ${brand}`;
+        const products = await this.searchSingleQuery(
+          brandQuery,
+          Math.ceil(productsPerTier / 3)
+        );
+        if (products.length > 0) {
+          allProducts.push(
+            ...products.map((p) => ({ ...p, priceCategory: 'cheap' }))
+          );
+        }
+        if (allProducts.length >= limit) break;
+      }
+
+      console.log(
+        `   → ${allProducts.length} products from luxury/mid-range/budget brands`
+      );
+
+      return {
+        success: true,
+        data: allProducts.slice(0, limit),
+        source: this.source,
+      };
+    } catch (error) {
+      console.error('❌ SerpAPI fashion search error:', error);
+      // Fallback to normal search if brand search fails
+      return this.searchNormal(query, limit);
+    }
+  }
+
+  /**
+   * Normal search for non-fashion items
+   */
+  private async searchNormal(
+    query: string,
+    limit = 15
+  ): Promise<ApiResponse<any[]>> {
+    try {
+      const products = await this.searchSingleQuery(query, limit);
+
+      return {
+        success: true,
+        data: products,
+        source: this.source,
+      };
+    } catch (error) {
+      const errorMsg = `SerpAPI normal search error: ${error instanceof Error ? error.message : 'Unknown error'}`;
+      return {
+        success: false,
+        error: errorMsg,
+        source: this.source,
+      };
+    }
+  }
+
+  /**
+   * Single query search (used by both fashion and normal search)
+   */
+  private async searchSingleQuery(query: string, limit = 15): Promise<any[]> {
+    try {
       // Use Google Shopping API - request more initial results to account for filtering
       const searchParams = new URLSearchParams({
         q: query,
@@ -78,45 +284,31 @@ export class SerpApiIntegration extends BaseApiIntegration {
         location: 'Austin, Texas, United States',
       });
 
-      // console.log(`📡 STEP 1: Making shopping search request...`);
-
       const response = await this.makeRequest(
         `/search.json?${searchParams.toString()}`
       );
 
       if (!response.success) {
-        const errorMsg = `SerpAPI request failed: ${response.error}`;
-        return {
-          success: false,
-          error: errorMsg,
-          source: this.source,
-        };
+        console.warn(
+          `⚠️ SerpAPI request failed for "${query}":`,
+          response.error
+        );
+        return [];
       }
 
       const data = response.data as any;
       const shoppingResults = data.shopping_results || [];
 
-      // console.log(
-      //   `🔍 SerpAPI: Shopping results found: ${shoppingResults.length}`
-      // );
-
       if (!Array.isArray(shoppingResults)) {
-        const errorMsg = `Expected shopping_results to be an array, got ${typeof shoppingResults}`;
-        return {
-          success: false,
-          error: errorMsg,
-          source: this.source,
-        };
+        console.warn(
+          `⚠️ Expected shopping_results to be an array for "${query}"`
+        );
+        return [];
       }
 
       if (shoppingResults.length === 0) {
-        const errorMsg =
-          'No shopping results found. This could mean: 1) No products match your query, 2) SerpAPI quota exceeded, 3) Invalid API key, or 4) Query blocked by Google';
-        return {
-          success: false,
-          error: errorMsg,
-          source: this.source,
-        };
+        console.warn(`⚠️ No shopping results found for "${query}"`);
+        return [];
       }
 
       // STEP 2: Fetch detailed product information for each item (parallel calls)
@@ -226,12 +418,28 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
         // No other fallbacks needed - stores field is the correct one
 
-        // If no valid direct link found after fetching immersive details, skip this product
+        // If no valid direct link found, try using the product_link from shopping results as fallback
         if (!productLink) {
-          // console.log(
-          //   `❌ No direct link found for "${item.title?.substring(0, 50)}..." even after Immersive API call - SKIPPED`
-          // );
-          return null;
+          // Try to use the direct link from shopping results
+          if (
+            item.product_link &&
+            this.isValidRetailerLink(item.product_link)
+          ) {
+            productLink = item.product_link;
+            linkSource = 'shopping_product_link';
+            isDirectRetailerLink = true;
+            // console.log(`🔄 Using shopping product_link: ${productLink.substring(0, 60)}...`);
+          } else if (item.link && this.isValidRetailerLink(item.link)) {
+            productLink = item.link;
+            linkSource = 'shopping_link';
+            isDirectRetailerLink = true;
+            // console.log(`🔄 Using shopping link: ${productLink.substring(0, 60)}...`);
+          } else {
+            // console.log(
+            //   `❌ No valid link found for "${item.title?.substring(0, 50)}..." - SKIPPED`
+            // );
+            return null;
+          }
         }
 
         // console.log(`🔗 Using link from: ${linkSource}`);
@@ -272,41 +480,35 @@ export class SerpApiIntegration extends BaseApiIntegration {
       });
 
       // Filter out null products (no valid link) and products without images
+      // Relaxed filtering - only require image and link, don't strictly require direct retailer link
       const validProducts = products
         .filter((product): product is NonNullable<typeof product> => {
           if (!product) return false; // Skip products that returned null
           const hasImage = product.image && product.image.trim() !== '';
           const hasLink = product.link && product.link.trim() !== '';
-          const hasDirectLink = product.rawData?.isDirectRetailerLink === true;
-          return hasImage && hasLink && hasDirectLink;
+
+          if (!hasImage) {
+            console.log(
+              `❌ Filtered out: No image - ${product.name?.substring(0, 40)}`
+            );
+          } else if (!hasLink) {
+            console.log(
+              `❌ Filtered out: No link - ${product.name?.substring(0, 40)}`
+            );
+          }
+
+          return hasImage && hasLink; // Removed strict direct link requirement
         })
         .slice(0, limit);
 
-      console.log(
-        `✅ SerpAPI: Sending ${validProducts.length} products to frontend`
-      );
-
       if (validProducts.length === 0) {
-        return {
-          success: false,
-          error:
-            'No products found with direct retailer links and images. Try a different search query.',
-          source: this.source,
-        };
+        return [];
       }
 
-      return {
-        success: true,
-        data: validProducts,
-        source: this.source,
-      };
+      return validProducts;
     } catch (error) {
-      const errorMsg = `SerpAPI error: ${error instanceof Error ? error.message : 'Unknown error'}`;
-      return {
-        success: false,
-        error: errorMsg,
-        source: this.source,
-      };
+      console.error(`❌ SerpAPI single query error for "${query}":`, error);
+      return [];
     }
   }
 

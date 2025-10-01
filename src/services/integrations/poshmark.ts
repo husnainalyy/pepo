@@ -1,15 +1,18 @@
 import { BaseApiIntegration } from './base';
 import { ApiResponse } from '@/types/product';
+import { ScrapingBeeIntegration } from './scrapingbee';
 
 export class PoshmarkApiIntegration extends BaseApiIntegration {
   private rapidApiHost: string;
+  private scrapingbee: ScrapingBeeIntegration;
 
   constructor() {
-    const apiKey = process.env.POSHMARK_RAPIDAPI_KEY || 'no-key-configured';
+    const apiKey = process.env.RAPIDAPI_KEY || 'no-key-configured';
 
-    // RapidAPI Poshmark endpoint
-    super('https://poshmark.p.rapidapi.com', apiKey, 'poshmark', 30000);
-    this.rapidApiHost = 'poshmark.p.rapidapi.com';
+    // RapidAPI Poshmark endpoint - CORRECT hostname
+    super('https://poshmark-api.p.rapidapi.com', apiKey, 'poshmark', 30000);
+    this.rapidApiHost = 'poshmark-api.p.rapidapi.com';
+    this.scrapingbee = new ScrapingBeeIntegration();
   }
 
   protected addAuthentication(config: any): void {
@@ -18,8 +21,94 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
       ...config.headers,
       'x-rapidapi-key': this.apiKey,
       'x-rapidapi-host': this.rapidApiHost,
-      'Accept-Encoding': 'gzip, deflate',
     };
+  }
+
+  /**
+   * Get just the URLs from Poshmark API (for progressive scraping)
+   */
+  async getPoshmarkUrls(
+    query: string,
+    limit = 30
+  ): Promise<ApiResponse<Array<{ url: string }>>> {
+    try {
+      if (
+        !this.apiKey ||
+        this.apiKey === 'your_poshmark_rapidapi_key_here' ||
+        this.apiKey === 'no-key-configured'
+      ) {
+        const errorMsg =
+          'Poshmark RapidAPI key not configured or inactive. Skipping Poshmark search.';
+        console.warn('⚠️ Poshmark API:', errorMsg);
+        return {
+          success: false,
+          error: errorMsg,
+          source: this.source,
+        };
+      }
+
+      // RapidAPI Poshmark search endpoint
+      const searchParams = new URLSearchParams({
+        query: query,
+        sort_by: 'relevance_v2', // Relevance sorting for best results
+      });
+
+      const response = await this.makeRequest(
+        `/search?${searchParams.toString()}`
+      );
+
+      if (!response.success) {
+        const errorMsg = `Poshmark API request failed: ${response.error}`;
+        console.warn('⚠️ Poshmark API:', errorMsg);
+        return {
+          success: false,
+          error: errorMsg,
+          source: this.source,
+        };
+      }
+
+      const data = response.data as any;
+      const poshmarkItems = Array.isArray(data)
+        ? data
+        : data.data || data.items || [];
+
+      if (!Array.isArray(poshmarkItems)) {
+        const errorMsg = `Expected items to be an array, got ${typeof poshmarkItems}`;
+        return {
+          success: false,
+          error: errorMsg,
+          source: this.source,
+        };
+      }
+
+      if (poshmarkItems.length === 0) {
+        const errorMsg = 'No Poshmark items found for this query';
+        return {
+          success: false,
+          error: errorMsg,
+          source: this.source,
+        };
+      }
+
+      // Extract just the URLs
+      const urls = poshmarkItems
+        .slice(0, limit)
+        .filter((item: any) => item.url)
+        .map((item: any) => ({ url: item.url }));
+
+      return {
+        success: true,
+        data: urls,
+        source: this.source,
+      };
+    } catch (error) {
+      const errorMsg = `Poshmark API error: ${error instanceof Error ? error.message : 'Unknown error'}`;
+      return {
+        success: false,
+        error: errorMsg,
+        source: this.source,
+      };
+    }
   }
 
   async searchProducts(query: string, limit = 20): Promise<ApiResponse<any[]>> {
@@ -42,7 +131,7 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
       // RapidAPI Poshmark search endpoint
       const searchParams = new URLSearchParams({
         query: query,
-        domain: 'com',
+        sort_by: 'relevance_v2', // Relevance sorting for best results
       });
 
       const response = await this.makeRequest(
@@ -59,7 +148,7 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
           response.error?.includes('permission')
         ) {
           console.warn(
-            '⚠️ Poshmark API: Check your RapidAPI subscription at https://rapidapi.com/apidojo/api/poshmark'
+            '⚠️ Poshmark API: Check your RapidAPI subscription at https://rapidapi.com/marketplace/poshmark-api'
           );
         }
 
@@ -71,7 +160,21 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
       }
 
       const data = response.data as any;
-      const poshmarkItems = data.items || data.data || [];
+
+      console.log(`📦 Poshmark API raw response type:`, typeof data);
+      console.log(
+        `📦 Poshmark API response keys:`,
+        Object.keys(data).slice(0, 10)
+      );
+
+      // The API returns data directly as an array or in a data/items property
+      const poshmarkItems = Array.isArray(data)
+        ? data
+        : data.data || data.items || [];
+
+      console.log(
+        `🔍 Poshmark: Extracted ${poshmarkItems.length} items from response`
+      );
 
       if (!Array.isArray(poshmarkItems)) {
         const errorMsg = `Expected items to be an array, got ${typeof poshmarkItems}`;
@@ -91,50 +194,157 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
         };
       }
 
+      // Log first item to see structure
+      if (poshmarkItems.length > 0) {
+        console.log(
+          `📋 First Poshmark item keys:`,
+          Object.keys(poshmarkItems[0])
+        );
+        console.log(
+          `📋 First item sample:`,
+          JSON.stringify(poshmarkItems[0]).substring(0, 500)
+        );
+      }
+
+      // Check if API only returned URLs without product data
+      const hasOnlyUrls =
+        poshmarkItems.length > 0 &&
+        poshmarkItems[0].url &&
+        !poshmarkItems[0].title &&
+        !poshmarkItems[0].price &&
+        !poshmarkItems[0].image;
+
+      if (hasOnlyUrls) {
+        console.log(
+          `🐝 Poshmark API returned only URLs, using ScrapingBee to get product details...`
+        );
+
+        // Extract URLs and scrape them with ScrapingBee
+        const urlsToScrape = poshmarkItems.slice(0, limit).map((item: any) => ({
+          url: item.url,
+          priceCategory: undefined,
+          title: undefined,
+          brand: undefined,
+        }));
+
+        const scrapedResponse = await this.scrapingbee.scrapeMultipleUrls(
+          urlsToScrape,
+          3 // Max 3 concurrent scrapes for Poshmark
+        );
+
+        if (!scrapedResponse.success || !scrapedResponse.data) {
+          console.warn(
+            `⚠️ ScrapingBee failed for Poshmark URLs:`,
+            scrapedResponse.error
+          );
+          return {
+            success: false,
+            error: scrapedResponse.error || 'Failed to scrape Poshmark URLs',
+            source: this.source,
+          };
+        }
+
+        const scrapedProducts = scrapedResponse.data;
+        console.log(
+          `✅ Poshmark: Scraped ${scrapedProducts.length} products via ScrapingBee`
+        );
+
+        // Convert scraped data to our format
+        const formattedProducts = scrapedProducts.map((product: any) => ({
+          name: product.title,
+          description: product.description || '',
+          category: this.categorizeProduct(query),
+          price: product.price,
+          brand: product.brand || this.extractBrand(product.title),
+          link: product.link,
+          image: product.image,
+          rating: product.rating || 0,
+          reviews: product.reviewCount || 0,
+          source: 'poshmark',
+          rawData: {
+            seller: 'Poshmark Seller',
+            size: '',
+            condition: 'Pre-owned',
+            department: '',
+            linkSource: 'poshmark_scraped',
+            isDirectRetailerLink: true,
+            retailerName: 'Poshmark',
+          },
+        }));
+
+        console.log(
+          `✅ Poshmark: Sending ${formattedProducts.length} products to frontend`
+        );
+
+        return {
+          success: true,
+          data: formattedProducts,
+          source: this.source,
+        };
+      }
+
+      // Original flow - if API returns full product data
+      console.log(`📦 Poshmark API returned full product data, processing...`);
+
       // Convert Poshmark API results to our product format
       const products = poshmarkItems
         .slice(0, limit)
         .map((item: any, index: number) => {
-          // Extract price
-          const price = item.price_amount?.val
-            ? parseFloat(item.price_amount.val) / 100 // Convert cents to dollars
-            : item.price
-              ? this.parsePrice(item.price)
-              : 0;
+          // Extract price - API returns price as number or string
+          let price = 0;
+          if (item.price) {
+            price =
+              typeof item.price === 'number'
+                ? item.price
+                : this.parsePrice(item.price);
+          } else if (item.price_amount) {
+            // If price is in cents
+            price =
+              typeof item.price_amount === 'number'
+                ? item.price_amount / 100
+                : parseFloat(item.price_amount.val || 0) / 100;
+          }
 
-          // Extract image
+          // Extract image - check multiple possible fields
           const imageUrl =
-            item.picture?.url ||
-            item.pictures?.[0]?.url ||
-            item.pic_url ||
             item.image ||
+            item.picture ||
+            item.pictures?.[0] ||
+            item.pic_url ||
+            item.cover_shot?.url ||
             '';
 
-          // Extract seller
+          // Extract seller/creator information
           const seller =
-            item.creator?.username ||
-            item.seller?.username ||
-            'Poshmark Seller';
+            item.creator || item.seller || item.username || 'Poshmark Seller';
 
           // Extract size and brand
-          const size = item.size_obj?.display || item.size || '';
-          const brand = item.brand || this.extractBrand(item.title || '');
+          const size = item.size || item.size_obj?.display || '';
+          const brand =
+            item.brand || this.extractBrand(item.title || item.name || '');
 
           // Extract condition
           const condition = item.condition || 'Pre-owned';
 
-          return {
-            name: item.title || `Poshmark Item ${index + 1}`,
+          // Extract title
+          const title = item.title || item.name || `Poshmark Item ${index + 1}`;
+
+          // Build product link
+          const productLink =
+            item.link ||
+            item.url ||
+            item.share_url ||
+            (item.id ? `https://poshmark.com/listing/${item.id}` : '');
+
+          const product = {
+            name: title,
             description: `${condition}${size ? ` - Size: ${size}` : ''} - Seller: ${seller}`,
             category: this.categorizeProduct(query),
             price: price,
             brand: brand,
-            link:
-              item.share_url ||
-              item.url ||
-              `https://poshmark.com/listing/${item.id || ''}`,
+            link: productLink,
             image: imageUrl,
-            rating: 0, // Poshmark doesn't provide ratings
+            rating: 0, // Poshmark doesn't provide ratings in this API
             reviews: 0,
             source: 'poshmark',
             rawData: {
@@ -147,6 +357,15 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
               retailerName: 'Poshmark',
             },
           };
+
+          // Debug first few products
+          if (index < 2) {
+            console.log(
+              `🔍 Product ${index + 1}: Has image: ${!!imageUrl}, Has link: ${!!productLink}, Link: ${productLink.substring(0, 50)}`
+            );
+          }
+
+          return product;
         });
 
       // Filter out products without valid data

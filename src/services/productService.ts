@@ -7,6 +7,8 @@ import { PoshmarkApiIntegration } from './integrations/poshmark';
 import { FarfetchApiIntegration } from './integrations/farfetch';
 import { TargetApiIntegration } from './integrations/target';
 import { SephoraApiIntegration } from './integrations/sephora';
+import { PerplexityIntegration } from './integrations/perplexity';
+import { ScrapingBeeIntegration } from './integrations/scrapingbee';
 import { Product, SearchParams, ApiResponse } from '@/types/product';
 
 export class ProductService {
@@ -18,6 +20,8 @@ export class ProductService {
   public farfetch: FarfetchApiIntegration;
   public target: TargetApiIntegration;
   public sephora: SephoraApiIntegration;
+  public perplexity: PerplexityIntegration;
+  public scrapingbee: ScrapingBeeIntegration;
 
   constructor() {
     this.openai = new OpenAIIntegration();
@@ -28,6 +32,8 @@ export class ProductService {
     this.farfetch = new FarfetchApiIntegration();
     this.target = new TargetApiIntegration();
     this.sephora = new SephoraApiIntegration();
+    this.perplexity = new PerplexityIntegration();
+    this.scrapingbee = new ScrapingBeeIntegration();
   }
 
   /**

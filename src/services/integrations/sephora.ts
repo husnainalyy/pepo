@@ -5,7 +5,7 @@ export class SephoraApiIntegration extends BaseApiIntegration {
   private rapidApiHost: string;
 
   constructor() {
-    const apiKey = process.env.SEPHORA_RAPIDAPI_KEY || 'no-key-configured';
+    const apiKey = process.env.RAPIDAPI_KEY || 'no-key-configured';
 
     super(
       'https://real-time-sephora-api.p.rapidapi.com',

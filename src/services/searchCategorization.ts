@@ -46,6 +46,7 @@ export class SearchCategorizationService {
             content: `You are an expert e-commerce search strategist. Analyze search queries and recommend the best APIs and product counts for optimal results.
 
 Available APIs and their strengths:
+- Perplexity: Best for FASHION ONLY - gets 30 categorized URLs (luxury/normal/cheap brands) from any website
 - SerpAPI (Google Shopping): Best for general products, electronics, home goods, toys, books
 - Rainforest (Amazon): Best for electronics, books, home goods, general merchandise, toys
 - eBay: Best for collectibles, vintage items, electronics, general merchandise, toys
@@ -59,6 +60,7 @@ Your task:
 2. Determine which APIs are most relevant
 3. Assign appropriate product counts (0-50 per API, total should be 50-100)
 4. Provide reasoning for each recommendation
+5. For FASHION queries, ALWAYS enable Perplexity with 30 products
 
 Return ONLY a JSON object with this exact structure:
 {
@@ -69,6 +71,13 @@ Return ONLY a JSON object with this exact structure:
   },
   "totalProducts": 80,
   "apiRecommendations": [
+    {
+      "api": "perplexity",
+      "enabled": false,
+      "productCount": 0,
+      "priority": 0,
+      "reasoning": "Only for fashion queries"
+    },
     {
       "api": "serpapi",
       "enabled": true,
@@ -123,11 +132,12 @@ Return ONLY a JSON object with this exact structure:
 }
 
 Guidelines:
-- For FASHION queries: Prioritize Poshmark, Farfetch, SerpAPI, limit Amazon/eBay
-- For ELECTRONICS queries: Prioritize Amazon, eBay, Target, SerpAPI, skip fashion APIs
-- For BEAUTY queries: Prioritize Sephora, SerpAPI, limit other APIs
-- For TOYS queries: Prioritize Amazon, Target, eBay, SerpAPI, skip fashion/beauty APIs
-- For HOME GOODS: Prioritize Amazon, Target, SerpAPI, limit fashion/beauty APIs
+- For FASHION queries: MUST enable Perplexity (30 products), SerpAPI (20), Poshmark (20), Farfetch (20). NEVER use Amazon/eBay for fashion
+- For ELECTRONICS queries: Prioritize Amazon, eBay, Target, SerpAPI, disable Perplexity and fashion APIs
+- For BEAUTY queries: Prioritize Sephora, SerpAPI, disable Perplexity, limit other APIs
+- For TOYS queries: Prioritize Amazon, Target, eBay, SerpAPI, disable Perplexity and fashion/beauty APIs
+- For HOME GOODS: Prioritize Amazon, Target, SerpAPI, disable Perplexity and fashion/beauty APIs
+- Perplexity is ONLY for fashion - it gets categorized URLs from luxury/normal/cheap brands
 - Always include SerpAPI for general coverage
 - Total products should be 50-100
 - Disable APIs that are clearly irrelevant (0 products, priority 0)`,
@@ -165,6 +175,7 @@ Guidelines:
 
       // Ensure we have all required APIs
       const requiredApis = [
+        'perplexity',
         'serpapi',
         'rainforest',
         'ebay',
@@ -191,14 +202,18 @@ Guidelines:
         });
       }
 
-      console.log(`🎯 Search categorization for "${query}":`, {
-        category: strategy.category.category,
-        totalProducts: strategy.totalProducts,
-        enabledApis: strategy.apiRecommendations
-          .filter((rec) => rec.enabled)
-          .map((rec) => `${rec.api}(${rec.productCount})`)
-          .join(', '),
-      });
+      // Clean, structured logging
+      const enabledApis = strategy.apiRecommendations
+        .filter((rec) => rec.enabled)
+        .map((rec) => `${rec.api}(${rec.productCount})`)
+        .join(', ');
+
+      console.log(
+        `\n🔍 SEARCH: "${query}" | Category: ${strategy.category.category.toUpperCase()}`
+      );
+      console.log(
+        `📊 Strategy: ${enabledApis} → ${strategy.totalProducts} products total`
+      );
 
       return strategy;
     } catch (error) {
@@ -231,24 +246,32 @@ Guidelines:
       category = 'fashion';
       apiRecommendations = [
         {
+          api: 'perplexity',
+          enabled: true,
+          productCount: 30,
+          priority: 1,
+          reasoning:
+            'Perplexity AI to get categorized product URLs (luxury/normal/cheap)',
+        },
+        {
           api: 'serpapi',
           enabled: true,
           productCount: 20,
-          priority: 1,
+          priority: 2,
           reasoning: 'Google Shopping for general fashion',
         },
         {
           api: 'poshmark',
           enabled: true,
-          productCount: 25,
-          priority: 2,
+          productCount: 20,
+          priority: 3,
           reasoning: 'Poshmark specializes in fashion',
         },
         {
           api: 'farfetch',
           enabled: true,
           productCount: 20,
-          priority: 3,
+          priority: 4,
           reasoning: 'Farfetch for luxury fashion',
         },
         {
@@ -256,14 +279,14 @@ Guidelines:
           enabled: false,
           productCount: 0,
           priority: 0,
-          reasoning: 'Limited fashion selection',
+          reasoning: 'Not used for fashion - replaced by Perplexity',
         },
         {
           api: 'ebay',
-          enabled: true,
-          productCount: 10,
-          priority: 4,
-          reasoning: 'eBay for vintage/unique fashion',
+          enabled: false,
+          productCount: 0,
+          priority: 0,
+          reasoning: 'Not used for fashion - replaced by Perplexity',
         },
         {
           api: 'target',
