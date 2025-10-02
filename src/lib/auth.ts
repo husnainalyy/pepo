@@ -25,7 +25,12 @@ export async function createToken(payload: JWTPayload): Promise<string> {
 export async function verifyToken(token: string): Promise<JWTPayload | null> {
   try {
     const verified = await jwtVerify(token, secret);
-    return verified.payload as JWTPayload;
+    const payload = verified.payload;
+    return {
+      userId: payload.userId as string,
+      email: payload.email as string,
+      name: payload.name as string,
+    };
   } catch (error) {
     console.error('Token verification failed:', error);
     return null;

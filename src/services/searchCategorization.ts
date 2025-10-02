@@ -46,8 +46,8 @@ export class SearchCategorizationService {
             content: `You are an expert e-commerce search strategist. Analyze search queries and recommend the best APIs and product counts for optimal results.
 
 Available APIs and their strengths:
-- Perplexity: Best for FASHION ONLY - gets 30 categorized URLs (luxury/normal/cheap brands) from any website
-- SerpAPI (Google Shopping): Best for general products, electronics, home goods, toys, books
+- Perplexity (Search API): Best for FASHION ONLY - finds real product URLs from web search (30 products: 10 luxury, 10 mid-range, 10 budget)
+- SerpAPI (Google Shopping): Best for ALL products - general items, fashion, electronics, home goods, toys, books
 - Rainforest (Amazon): Best for electronics, books, home goods, general merchandise, toys
 - eBay: Best for collectibles, vintage items, electronics, general merchandise, toys
 - Poshmark: Best for fashion, clothing, accessories, shoes, bags
@@ -60,7 +60,7 @@ Your task:
 2. Determine which APIs are most relevant
 3. Assign appropriate product counts (0-50 per API, total should be 50-100)
 4. Provide reasoning for each recommendation
-5. For FASHION queries, ALWAYS enable Perplexity with 30 products
+5. For FASHION queries, ENABLE Perplexity (30 products), SerpAPI (20), Poshmark (20), Farfetch (20)
 
 Return ONLY a JSON object with this exact structure:
 {
@@ -69,21 +69,21 @@ Return ONLY a JSON object with this exact structure:
     "confidence": 0.95,
     "reasoning": "Why this category fits"
   },
-  "totalProducts": 80,
+  "totalProducts": 90,
   "apiRecommendations": [
     {
       "api": "perplexity",
-      "enabled": false,
-      "productCount": 0,
-      "priority": 0,
-      "reasoning": "Only for fashion queries"
+      "enabled": true,
+      "productCount": 30,
+      "priority": 1,
+      "reasoning": "Perplexity Search API finds real product URLs from web search - FASHION ONLY"
     },
     {
       "api": "serpapi",
       "enabled": true,
-      "productCount": 25,
-      "priority": 1,
-      "reasoning": "Google Shopping has good general coverage"
+      "productCount": 20,
+      "priority": 2,
+      "reasoning": "Google Shopping has excellent coverage for all product types"
     },
     {
       "api": "rainforest", 
@@ -137,8 +137,8 @@ Guidelines:
 - For BEAUTY queries: Prioritize Sephora, SerpAPI, disable Perplexity, limit other APIs
 - For TOYS queries: Prioritize Amazon, Target, eBay, SerpAPI, disable Perplexity and fashion/beauty APIs
 - For HOME GOODS: Prioritize Amazon, Target, SerpAPI, disable Perplexity and fashion/beauty APIs
-- Perplexity is ONLY for fashion - it gets categorized URLs from luxury/normal/cheap brands
-- Always include SerpAPI for general coverage
+- Perplexity Search API is ONLY for fashion - it uses web search to find real product URLs
+- Always include SerpAPI for general coverage (it works for ALL product types)
 - Total products should be 50-100
 - Disable APIs that are clearly irrelevant (0 products, priority 0)`,
           },

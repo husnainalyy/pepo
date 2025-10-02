@@ -98,10 +98,10 @@ export async function POST(request: NextRequest) {
               if (recommendation.enabled && recommendation.productCount > 0) {
                 switch (recommendation.api) {
                   case 'perplexity':
-                    // Special handling for Perplexity + ScrapingBee - stream results in batches
+                    // Special handling for Perplexity Search API + ScrapingBee - stream results in batches
                     apiPromises.perplexity = (async () => {
                       try {
-                        // Get categorized URLs from Perplexity
+                        // Get real product URLs from Perplexity Search API (NOT Chat API)
                         const urlsResponse =
                           await productService.perplexity.getCategorizedProductUrls(
                             searchParams.query
@@ -112,7 +112,7 @@ export async function POST(request: NextRequest) {
                             success: false,
                             error:
                               urlsResponse.error ||
-                              'Failed to get URLs from Perplexity',
+                              'Failed to get URLs from Perplexity Search API',
                             source: 'perplexity',
                           };
                         }
@@ -144,11 +144,46 @@ export async function POST(request: NextRequest) {
                         }
 
                         console.log(
-                          `   → Scraping ${urlsToScrape.length} URLs in batches of 5...`
+                          `   → Scraping ${urlsToScrape.length} real URLs in batches of 5...`
                         );
 
                         const allProducts: any[] = [];
-                        const batchSize = 5; // Scrape 5 products at a time
+                        const batchSize = 5;
+                        const sentPerplexityLinks = new Set<string>();
+
+                        const isValidUrl = (val: string) =>
+                          /^https?:\/\//i.test(val || '');
+
+                        const filterAndDedupe = (products: any[]) => {
+                          const before = products.length;
+                          const filtered = products.filter((p) => {
+                            const hasPrice =
+                              typeof p.price === 'number' && p.price > 0;
+                            const hasImage =
+                              typeof p.image === 'string' &&
+                              p.image.length > 5 &&
+                              isValidUrl(p.image);
+                            if (!hasPrice || !hasImage) {
+                              return false;
+                            }
+                            const linkNorm = (p.link || '')
+                              .toLowerCase()
+                              .split('?')[0];
+                            if (!linkNorm) return false;
+                            if (sentPerplexityLinks.has(linkNorm)) {
+                              return false;
+                            }
+                            sentPerplexityLinks.add(linkNorm);
+                            return true;
+                          });
+                          const after = filtered.length;
+                          if (after !== before) {
+                            console.log(
+                              `   ↳ Perplexity batch filtered ${before - after} items (missing price/image or duplicate)`
+                            );
+                          }
+                          return filtered;
+                        };
 
                         // Scrape in batches and stream each batch
                         for (
@@ -161,7 +196,7 @@ export async function POST(request: NextRequest) {
                           const batchResponse =
                             await productService.scrapingbee.scrapeMultipleUrls(
                               batch,
-                              batchSize // All at once in this batch
+                              batchSize
                             );
 
                           if (
@@ -170,49 +205,60 @@ export async function POST(request: NextRequest) {
                             batchResponse.data.length > 0
                           ) {
                             // Format products
-                            const formattedProducts = batchResponse.data.map(
-                              (product: any) => ({
+                            const formattedProductsUnfiltered =
+                              batchResponse.data.map((product: any) => ({
                                 name: product.title,
                                 description: product.description || '',
                                 category: 'Fashion',
-                                price: product.price || 0,
+                                price: product.price, // keep undefined if missing for filtering
                                 brand: product.brand || 'Unknown',
                                 link: product.link,
-                                image: product.image || '',
+                                image: product.image,
                                 rating: product.rating || 0,
                                 reviews: product.reviewCount || 0,
                                 source: 'perplexity',
                                 rawData: {
                                   priceCategory:
                                     product.priceCategory || 'normal',
-                                  linkSource: 'perplexity_scraped',
+                                  linkSource: 'perplexity_search_api',
                                   isDirectRetailerLink: true,
                                   retailerName:
                                     product.brand || 'Fashion Retailer',
                                 },
-                              })
+                              }));
+
+                            const formattedProducts = filterAndDedupe(
+                              formattedProductsUnfiltered
                             );
 
-                            allProducts.push(...formattedProducts);
+                            if (formattedProducts.length) {
+                              allProducts.push(...formattedProducts);
+                            }
 
-                            // Stream this batch immediately to frontend
-                            controller.enqueue(
-                              new TextEncoder().encode(
-                                `data: ${JSON.stringify({
-                                  type: 'products',
-                                  source: 'perplexity',
-                                  products: formattedProducts,
-                                  count: formattedProducts.length,
-                                  batch: Math.floor(i / batchSize) + 1,
-                                  totalBatches: Math.ceil(
-                                    urlsToScrape.length / batchSize
-                                  ),
-                                })}\n\n`
-                              )
-                            );
+                            if (formattedProducts.length) {
+                              // Stream this batch immediately to frontend
+                              controller.enqueue(
+                                new TextEncoder().encode(
+                                  `data: ${JSON.stringify({
+                                    type: 'products',
+                                    source: 'perplexity',
+                                    products: formattedProducts,
+                                    count: formattedProducts.length,
+                                    batch: Math.floor(i / batchSize) + 1,
+                                    totalBatches: Math.ceil(
+                                      urlsToScrape.length / batchSize
+                                    ),
+                                  })}\n\n`
+                                )
+                              );
+                            } else {
+                              console.log(
+                                '   ↳ No Perplexity products to stream this batch after filtering'
+                              );
+                            }
                           }
 
-                          // Small delay between batches to avoid overwhelming ScrapingBee
+                          // Small delay between batches
                           if (i + batchSize < urlsToScrape.length) {
                             await new Promise((resolve) =>
                               setTimeout(resolve, 500)
@@ -221,7 +267,7 @@ export async function POST(request: NextRequest) {
                         }
 
                         console.log(
-                          `   ✓ Scraped ${allProducts.length} products`
+                          `   ✓ Scraped ${allProducts.length} products from real URLs`
                         );
 
                         return {
@@ -231,13 +277,13 @@ export async function POST(request: NextRequest) {
                         };
                       } catch (error: any) {
                         console.error(
-                          '❌ Perplexity+ScrapingBee error:',
+                          '❌ Perplexity Search API + ScrapingBee error:',
                           error
                         );
                         return {
                           success: false,
                           error:
-                            error.message || 'Perplexity+ScrapingBee failed',
+                            error.message || 'Perplexity Search API failed',
                           source: 'perplexity',
                         };
                       }
