@@ -119,175 +119,130 @@ export class PerplexityIntegration extends BaseApiIntegration {
       // Strategy: Search for each brand individually with product-specific terms
       const allResults: PerplexityProductUrl[] = [];
 
-      // Luxury brands with their official domains
-      // Luxury brands split into two groups to reduce timeout risk & increase diversity
-      console.log('🔍 Searching luxury brands Group A (Gucci, Prada)...');
-      const luxuryDomainsA = ['gucci.com', 'prada.com'];
-      const luxuryQueryA = `Show me 6 individual ${query} product pages from Gucci or Prada that I can buy right now. Each result must be a specific product with its own product ID (like -p-123456 or /pr/.../item-p-123456 or containing a model code), NOT category or collection pages.`;
-      let luxuryResultsA: PerplexityProductUrl[] = [];
-      try {
-        luxuryResultsA = await this.searchPerplexity(
-          luxuryQueryA,
-          luxuryDomainsA,
-          6,
-          this.luxuryApiKey // 🔥 Use dedicated luxury API key
-        );
-        if (luxuryResultsA.length < 2) {
-          // Fallback: simpler query
-          const fallbackA = `${query} Gucci product page buy price`;
-          console.log('⚙️ Luxury Group A fallback query:', fallbackA);
-          const fallbackResults = await this.searchPerplexity(
-            fallbackA,
-            luxuryDomainsA,
-            4,
-            this.luxuryApiKey // 🔥 Use dedicated luxury API key
-          );
-          luxuryResultsA.push(...fallbackResults);
-        }
-        allResults.push(
-          ...luxuryResultsA.map((r) => ({
-            ...r,
-            priceCategory: 'luxury' as const,
-          }))
-        );
-      } catch (error: any) {
-        console.error(`⚠️ Luxury Group A search failed: ${error.message}`);
-      }
-
-      console.log(
-        '🔍 Searching luxury brands Group B (Louis Vuitton, Chanel, Dior)...'
-      );
-      const luxuryDomainsB = ['louisvuitton.com', 'chanel.com', 'dior.com'];
-      const luxuryQueryB = `Show me 6 individual ${query} product pages from Louis Vuitton, Chanel, or Dior that I can buy now. Each must be a specific purchasable product page (not a listing) containing a product reference code or SKU format.`;
-      let luxuryResultsB: PerplexityProductUrl[] = [];
-      try {
-        luxuryResultsB = await this.searchPerplexity(
-          luxuryQueryB,
-          luxuryDomainsB,
-          6,
-          this.luxuryApiKey // 🔥 Use dedicated luxury API key
-        );
-        if (luxuryResultsB.length < 2) {
-          const fallbackB = `${query} product page Louis Vuitton Dior Chanel price`;
-          console.log('⚙️ Luxury Group B fallback query:', fallbackB);
-          const fallbackResults = await this.searchPerplexity(
-            fallbackB,
-            luxuryDomainsB,
-            4,
-            this.luxuryApiKey // 🔥 Use dedicated luxury API key
-          );
-          luxuryResultsB.push(...fallbackResults);
-        }
-        allResults.push(
-          ...luxuryResultsB.map((r) => ({
-            ...r,
-            priceCategory: 'luxury' as const,
-          }))
-        );
-      } catch (error: any) {
-        console.error(`⚠️ Luxury Group B search failed: ${error.message}`);
-      }
-
-      // Mid-range brands - Split into 2 groups to avoid timeout
-      console.log('🔍 Searching mid-range brands (Group 1: Fast Fashion)...');
-      const midRangeDomains1 = ['zara.com', 'hm.com'];
-      const midRangeQuery1 = `Show me 7 individual ${query} product pages from Zara or H&M that I can buy right now. Each result must be a specific product with its own product ID in the URL (like /productpage.123456.html or /p-item-12345), NOT category pages (/cat/, /l1234.html) or listing pages. Include the exact price and product name for each item.`;
-      try {
-        const midRangeResults1 = await this.searchPerplexity(
-          midRangeQuery1,
-          midRangeDomains1,
-          7,
-          this.midRangeApiKey // 🔥 Use dedicated mid-range API key
-        );
-        if (midRangeResults1.length < 2) {
-          const fallbackMid1 = `${query} Zara H&M product page price`;
-          console.log('⚙️ Mid-range Group 1 fallback query:', fallbackMid1);
-          const fallbackResults = await this.searchPerplexity(
-            fallbackMid1,
-            midRangeDomains1,
-            5,
-            this.midRangeApiKey // 🔥 Use dedicated mid-range API key
-          );
-          midRangeResults1.push(...fallbackResults);
-        }
-        allResults.push(
-          ...midRangeResults1.map((r) => ({
-            ...r,
-            priceCategory: 'normal' as const,
-          }))
-        );
-      } catch (error: any) {
-        console.error(`⚠️ Mid-range Group 1 search failed: ${error.message}`);
-      }
-
-      console.log('🔍 Searching mid-range brands (Group 2: Contemporary)...');
-      const midRangeDomains2 = ['asos.com', 'mango.com', 'urbanoutfitters.com'];
-      const midRangeQuery2 = `Show me 7 individual ${query} product pages from ASOS, Mango, or Urban Outfitters that I can buy right now. Each result must be a specific product with its own product ID in the URL (like /prd/12345 or /p-item-12345), NOT category pages (/cat/, /l1234.html) or listing pages. Include the exact price and product name for each item.`;
-      try {
-        const midRangeResults2 = await this.searchPerplexity(
-          midRangeQuery2,
-          midRangeDomains2,
-          7,
-          this.midRangeApiKey // 🔥 Use dedicated mid-range API key
-        );
-        if (midRangeResults2.length < 2) {
-          const fallbackMid2 = `${query} ASOS Mango Urban Outfitters product page price`;
-          console.log('⚙️ Mid-range Group 2 fallback query:', fallbackMid2);
-          const fallbackResults = await this.searchPerplexity(
-            fallbackMid2,
-            midRangeDomains2,
-            5,
-            this.midRangeApiKey // 🔥 Use dedicated mid-range API key
-          );
-          midRangeResults2.push(...fallbackResults);
-        }
-        allResults.push(
-          ...midRangeResults2.map((r) => ({
-            ...r,
-            priceCategory: 'normal' as const,
-          }))
-        );
-      } catch (error: any) {
-        console.error(`⚠️ Mid-range Group 2 search failed: ${error.message}`);
-      }
-
-      // Budget brands with their domains
-      console.log('🔍 Searching budget brands with Sonar API...');
-      const budgetDomains = [
-        'shein.com',
-        'forever21.com',
-        'boohoo.com',
-        'target.com',
-        'walmart.com',
+      // 🔥 NEW STRATEGY: 10 different luxury brands, 1 product per brand
+      const luxuryBrands = [
+        { name: 'Gucci', domain: 'gucci.com' },
+        { name: 'Prada', domain: 'prada.com' },
+        { name: 'Louis Vuitton', domain: 'louisvuitton.com' },
+        { name: 'Chanel', domain: 'chanel.com' },
+        { name: 'Dior', domain: 'dior.com' },
+        { name: 'Saint Laurent', domain: 'ysl.com' },
+        { name: 'Balenciaga', domain: 'balenciaga.com' },
+        { name: 'Versace', domain: 'versace.com' },
+        { name: 'Givenchy', domain: 'givenchy.com' },
+        { name: 'Burberry', domain: 'burberry.com' },
       ];
-      const budgetQuery = `Show me 10 individual ${query} product pages from SHEIN, Forever 21, Boohoo, Target, or Walmart that I can buy right now. Each result must be a specific product with its own product ID in the URL (like /p-12345678.html or /ip/item-name/12345 or /products/12345), NOT keyword search pages (/c/kp/) or browse pages (/browse/). Include the exact price and product name for each item.`;
-      try {
-        const budgetResults = await this.searchPerplexity(
-          budgetQuery,
-          budgetDomains,
-          10,
-          this.budgetApiKey // 🔥 Use dedicated budget API key
-        );
-        let enrichedBudgetResults = budgetResults;
-        if (budgetResults.length < 2) {
-          const fallbackBudget = `${query} SHEIN Target Walmart product page price`;
-          console.log('⚙️ Budget fallback query:', fallbackBudget);
-          const fallbackResults = await this.searchPerplexity(
-            fallbackBudget,
-            budgetDomains,
-            6,
-            this.budgetApiKey // 🔥 Use dedicated budget API key
+
+      console.log('💎 Searching 10 luxury brands (1 product per brand)...');
+      for (const brand of luxuryBrands) {
+        try {
+          const brandQuery = `Find ONE specific ${query} product page from ${brand.name} official website that I can buy right now. Must be an individual product with product ID in URL (like /p-123456 or /item/123), NOT a category page. Include exact model name and price.`;
+
+          const brandResults = await this.searchPerplexity(
+            brandQuery,
+            [brand.domain],
+            2, // Get 2, take best 1
+            this.luxuryApiKey
           );
-          enrichedBudgetResults.push(...fallbackResults);
+
+          if (brandResults.length > 0) {
+            // Take only the first (best) result from this brand
+            allResults.push({
+              ...brandResults[0],
+              priceCategory: 'luxury' as const,
+              brand: brand.name,
+            });
+            console.log(`   ✓ ${brand.name}: Found product`);
+          } else {
+            console.log(`   ✗ ${brand.name}: No products found`);
+          }
+        } catch (error: any) {
+          console.error(`   ✗ ${brand.name} search failed: ${error.message}`);
         }
-        allResults.push(
-          ...enrichedBudgetResults.map((r) => ({
-            ...r,
-            priceCategory: 'cheap' as const,
-          }))
-        );
-      } catch (error: any) {
-        console.error(`⚠️ Budget brands search failed: ${error.message}`);
+      }
+
+      // 🔥 NEW STRATEGY: 10 different mid-range brands, 1 product per brand
+      const midRangeBrands = [
+        { name: 'Zara', domain: 'zara.com' },
+        { name: 'H&M', domain: 'hm.com' },
+        { name: 'ASOS', domain: 'asos.com' },
+        { name: 'Mango', domain: 'mango.com' },
+        { name: 'Urban Outfitters', domain: 'urbanoutfitters.com' },
+        { name: 'COS', domain: 'cosstores.com' },
+        { name: 'Massimo Dutti', domain: 'massimodutti.com' },
+        { name: 'AllSaints', domain: 'allsaints.com' },
+        { name: '& Other Stories', domain: 'stories.com' },
+        { name: 'Reiss', domain: 'reiss.com' },
+      ];
+
+      console.log('👔 Searching 10 mid-range brands (1 product per brand)...');
+      for (const brand of midRangeBrands) {
+        try {
+          const brandQuery = `Find ONE specific ${query} product page from ${brand.name} that I can buy right now. Must be an individual product with product ID in URL (like /prd/12345 or /p-12345), NOT a category or collection page. Include exact product name and price.`;
+
+          const brandResults = await this.searchPerplexity(
+            brandQuery,
+            [brand.domain],
+            2, // Get 2, take best 1
+            this.midRangeApiKey
+          );
+
+          if (brandResults.length > 0) {
+            // Take only the first (best) result from this brand
+            allResults.push({
+              ...brandResults[0],
+              priceCategory: 'normal' as const,
+              brand: brand.name,
+            });
+            console.log(`   ✓ ${brand.name}: Found product`);
+          } else {
+            console.log(`   ✗ ${brand.name}: No products found`);
+          }
+        } catch (error: any) {
+          console.error(`   ✗ ${brand.name} search failed: ${error.message}`);
+        }
+      }
+
+      // 🔥 NEW STRATEGY: 10 different budget brands, 1 product per brand
+      const budgetBrands = [
+        { name: 'SHEIN', domain: 'shein.com' },
+        { name: 'Forever 21', domain: 'forever21.com' },
+        { name: 'Boohoo', domain: 'boohoo.com' },
+        { name: 'Target', domain: 'target.com' },
+        { name: 'Walmart', domain: 'walmart.com' },
+        { name: 'Old Navy', domain: 'oldnavy.com' },
+        { name: 'Gap', domain: 'gap.com' },
+        { name: 'Uniqlo', domain: 'uniqlo.com' },
+        { name: 'PrettyLittleThing', domain: 'prettylittlething.com' },
+        { name: 'Missguided', domain: 'missguided.com' },
+      ];
+
+      console.log('💰 Searching 10 budget brands (1 product per brand)...');
+      for (const brand of budgetBrands) {
+        try {
+          const brandQuery = `Find ONE specific ${query} product page from ${brand.name} that I can buy right now. Must be an individual product with product ID in URL (like /p-12345 or /item/12345), NOT a search results page. Include exact product name and price.`;
+
+          const brandResults = await this.searchPerplexity(
+            brandQuery,
+            [brand.domain],
+            2, // Get 2, take best 1
+            this.budgetApiKey
+          );
+
+          if (brandResults.length > 0) {
+            // Take only the first (best) result from this brand
+            allResults.push({
+              ...brandResults[0],
+              priceCategory: 'cheap' as const,
+              brand: brand.name,
+            });
+            console.log(`   ✓ ${brand.name}: Found product`);
+          } else {
+            console.log(`   ✗ ${brand.name}: No products found`);
+          }
+        } catch (error: any) {
+          console.error(`   ✗ ${brand.name} search failed: ${error.message}`);
+        }
       }
 
       // Deduplicate URLs (same product might appear in multiple results)
@@ -300,30 +255,31 @@ export class PerplexityIntegration extends BaseApiIntegration {
       }
       const deduplicatedResults = Array.from(uniqueUrls.values());
 
-      // Count results by category
-      const luxuryCount = deduplicatedResults.filter(
-        (r) => r.priceCategory === 'luxury'
-      ).length;
-      const normalCount = deduplicatedResults.filter(
-        (r) => r.priceCategory === 'normal'
-      ).length;
-      const cheapCount = deduplicatedResults.filter(
-        (r) => r.priceCategory === 'cheap'
-      ).length;
+      // 🔥 NEW: Ensure exactly 10 products per category (or as many as found)
+      const luxuryProducts = deduplicatedResults
+        .filter((r) => r.priceCategory === 'luxury')
+        .slice(0, 10); // Take top 10
+
+      const normalProducts = deduplicatedResults
+        .filter((r) => r.priceCategory === 'normal')
+        .slice(0, 10); // Take top 10
+
+      const cheapProducts = deduplicatedResults
+        .filter((r) => r.priceCategory === 'cheap')
+        .slice(0, 10); // Take top 10
 
       console.log(
         `   → Deduplicated: ${allResults.length} → ${deduplicatedResults.length} unique URLs`
       );
 
-      // Return URLs that passed all checks
       console.log(
-        `   → Found ${deduplicatedResults.length} URLs: ${luxuryCount} luxury, ${normalCount} mid-range, ${cheapCount} budget`
+        `   → Final: ${luxuryProducts.length} luxury, ${normalProducts.length} mid-range, ${cheapProducts.length} budget (max 10 each)`
       );
 
       const categorizedResults: PerplexityResponse = {
-        luxury: deduplicatedResults.filter((r) => r.priceCategory === 'luxury'),
-        normal: deduplicatedResults.filter((r) => r.priceCategory === 'normal'),
-        cheap: deduplicatedResults.filter((r) => r.priceCategory === 'cheap'),
+        luxury: luxuryProducts,
+        normal: normalProducts,
+        cheap: cheapProducts,
       };
 
       return {
