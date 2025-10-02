@@ -38,8 +38,16 @@ interface PerplexityChatResponse {
 }
 
 export class PerplexityIntegration extends BaseApiIntegration {
+  private luxuryApiKey: string;
+  private midRangeApiKey: string;
+  private budgetApiKey: string;
+
   constructor() {
-    const apiKey = process.env.PERPLEXITY_API_KEY || '';
+    // Primary API key for base class (use luxury as default)
+    const apiKey =
+      process.env.PERPLEXITY_LUXURY_API_KEY ||
+      process.env.PERPLEXITY_API_KEY ||
+      '';
 
     // Call super first (required for derived classes)
     super(
@@ -49,10 +57,29 @@ export class PerplexityIntegration extends BaseApiIntegration {
       30000 // 30 second timeout for Chat API (Sonar)
     );
 
-    if (!apiKey) {
-      console.warn('⚠️ PERPLEXITY_API_KEY not found in environment variables');
+    // 🔥 NEW: Dedicated API keys for each price tier
+    this.luxuryApiKey =
+      process.env.PERPLEXITY_LUXURY_API_KEY ||
+      process.env.PERPLEXITY_API_KEY ||
+      '';
+    this.midRangeApiKey =
+      process.env.PERPLEXITY_MIDRANGE_API_KEY ||
+      process.env.PERPLEXITY_API_KEY ||
+      '';
+    this.budgetApiKey =
+      process.env.PERPLEXITY_BUDGET_API_KEY ||
+      process.env.PERPLEXITY_API_KEY ||
+      '';
+
+    if (!this.luxuryApiKey && !this.midRangeApiKey && !this.budgetApiKey) {
+      console.warn('⚠️ No Perplexity API keys found in environment variables');
     } else {
-      console.log(`✅ Perplexity API key found: ${apiKey.substring(0, 10)}...`);
+      console.log(
+        `✅ Perplexity API keys configured:\n` +
+          `   💎 Luxury: ${this.luxuryApiKey ? this.luxuryApiKey.substring(0, 10) + '...' : 'Not set'}\n` +
+          `   👔 Mid-range: ${this.midRangeApiKey ? this.midRangeApiKey.substring(0, 10) + '...' : 'Not set'}\n` +
+          `   💰 Budget: ${this.budgetApiKey ? this.budgetApiKey.substring(0, 10) + '...' : 'Not set'}`
+      );
     }
   }
 
@@ -102,7 +129,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
         luxuryResultsA = await this.searchPerplexity(
           luxuryQueryA,
           luxuryDomainsA,
-          6
+          6,
+          this.luxuryApiKey // 🔥 Use dedicated luxury API key
         );
         if (luxuryResultsA.length < 2) {
           // Fallback: simpler query
@@ -111,7 +139,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
           const fallbackResults = await this.searchPerplexity(
             fallbackA,
             luxuryDomainsA,
-            4
+            4,
+            this.luxuryApiKey // 🔥 Use dedicated luxury API key
           );
           luxuryResultsA.push(...fallbackResults);
         }
@@ -135,7 +164,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
         luxuryResultsB = await this.searchPerplexity(
           luxuryQueryB,
           luxuryDomainsB,
-          6
+          6,
+          this.luxuryApiKey // 🔥 Use dedicated luxury API key
         );
         if (luxuryResultsB.length < 2) {
           const fallbackB = `${query} product page Louis Vuitton Dior Chanel price`;
@@ -143,7 +173,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
           const fallbackResults = await this.searchPerplexity(
             fallbackB,
             luxuryDomainsB,
-            4
+            4,
+            this.luxuryApiKey // 🔥 Use dedicated luxury API key
           );
           luxuryResultsB.push(...fallbackResults);
         }
@@ -165,7 +196,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
         const midRangeResults1 = await this.searchPerplexity(
           midRangeQuery1,
           midRangeDomains1,
-          7
+          7,
+          this.midRangeApiKey // 🔥 Use dedicated mid-range API key
         );
         if (midRangeResults1.length < 2) {
           const fallbackMid1 = `${query} Zara H&M product page price`;
@@ -173,7 +205,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
           const fallbackResults = await this.searchPerplexity(
             fallbackMid1,
             midRangeDomains1,
-            5
+            5,
+            this.midRangeApiKey // 🔥 Use dedicated mid-range API key
           );
           midRangeResults1.push(...fallbackResults);
         }
@@ -194,7 +227,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
         const midRangeResults2 = await this.searchPerplexity(
           midRangeQuery2,
           midRangeDomains2,
-          7
+          7,
+          this.midRangeApiKey // 🔥 Use dedicated mid-range API key
         );
         if (midRangeResults2.length < 2) {
           const fallbackMid2 = `${query} ASOS Mango Urban Outfitters product page price`;
@@ -202,7 +236,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
           const fallbackResults = await this.searchPerplexity(
             fallbackMid2,
             midRangeDomains2,
-            5
+            5,
+            this.midRangeApiKey // 🔥 Use dedicated mid-range API key
           );
           midRangeResults2.push(...fallbackResults);
         }
@@ -230,7 +265,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
         const budgetResults = await this.searchPerplexity(
           budgetQuery,
           budgetDomains,
-          10
+          10,
+          this.budgetApiKey // 🔥 Use dedicated budget API key
         );
         let enrichedBudgetResults = budgetResults;
         if (budgetResults.length < 2) {
@@ -239,7 +275,8 @@ export class PerplexityIntegration extends BaseApiIntegration {
           const fallbackResults = await this.searchPerplexity(
             fallbackBudget,
             budgetDomains,
-            6
+            6,
+            this.budgetApiKey // 🔥 Use dedicated budget API key
           );
           enrichedBudgetResults.push(...fallbackResults);
         }
@@ -311,11 +348,16 @@ export class PerplexityIntegration extends BaseApiIntegration {
   private async searchPerplexity(
     query: string,
     domains: string[],
-    maxResults: number = 10
+    maxResults: number = 10,
+    apiKey?: string // 🔥 NEW: Optional API key parameter
   ): Promise<PerplexityProductUrl[]> {
     try {
+      // Use provided API key or fall back to default
+      const keyToUse = apiKey || this.apiKey;
+
       console.log(`🔍 Perplexity Sonar API: "${query}"`);
       console.log(`   🎯 Target domains: ${domains.join(', ')}`);
+      console.log(`   🔑 Using API key: ${keyToUse.substring(0, 10)}...`);
 
       // Use Chat API (Sonar) with e-commerce optimizations
       const response = await axios.post<PerplexityChatResponse>(
@@ -335,7 +377,7 @@ export class PerplexityIntegration extends BaseApiIntegration {
         },
         {
           headers: {
-            Authorization: `Bearer ${this.apiKey}`,
+            Authorization: `Bearer ${keyToUse}`, // 🔥 Use dedicated API key
             'Content-Type': 'application/json',
           },
           timeout: 60000, // 25 seconds for complex searches
