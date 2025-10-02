@@ -233,10 +233,28 @@ export async function POST(request: NextRequest) {
 
                             if (formattedProducts.length) {
                               allProducts.push(...formattedProducts);
-                            }
 
-                            if (formattedProducts.length) {
-                              // Stream this batch immediately to frontend
+                              // 💾 Save this batch to database immediately (non-blocking)
+                              try {
+                                await connectDB();
+                                for (const product of formattedProducts) {
+                                  await Product.findOneAndUpdate(
+                                    { link: product.link },
+                                    product,
+                                    { upsert: true, new: true }
+                                  );
+                                }
+                                console.log(
+                                  `   💾 Saved ${formattedProducts.length} products to DB`
+                                );
+                              } catch (dbError) {
+                                console.error(
+                                  '⚠️ Error saving batch to DB:',
+                                  dbError
+                                );
+                              }
+
+                              // 📤 Stream this batch immediately to frontend
                               controller.enqueue(
                                 new TextEncoder().encode(
                                   `data: ${JSON.stringify({
@@ -378,7 +396,27 @@ export async function POST(request: NextRequest) {
 
                             allProducts.push(...formattedProducts);
 
-                            // Stream this batch immediately to frontend
+                            // 💾 Save this batch to database immediately (non-blocking)
+                            try {
+                              await connectDB();
+                              for (const product of formattedProducts) {
+                                await Product.findOneAndUpdate(
+                                  { link: product.link },
+                                  product,
+                                  { upsert: true, new: true }
+                                );
+                              }
+                              console.log(
+                                `   💾 Saved ${formattedProducts.length} Poshmark products to DB`
+                              );
+                            } catch (dbError) {
+                              console.error(
+                                '⚠️ Error saving Poshmark batch to DB:',
+                                dbError
+                              );
+                            }
+
+                            // 📤 Stream this batch immediately to frontend
                             controller.enqueue(
                               new TextEncoder().encode(
                                 `data: ${JSON.stringify({
@@ -504,22 +542,22 @@ export async function POST(request: NextRequest) {
               `\n✅ COMPLETE: Found ${allProducts.length} total products\n`
             );
 
-            // Save search history to database
+            // Save search history to database (products already saved in batches)
             try {
               await connectDB();
 
-              // Save products to database
+              // Get product IDs from database (already saved during streaming)
               const productIds = [];
               for (const product of allProducts) {
-                const savedProduct = await Product.findOneAndUpdate(
-                  { link: product.link },
-                  product,
-                  { upsert: true, new: true }
-                );
-                productIds.push(savedProduct._id);
+                const existingProduct = await Product.findOne({
+                  link: product.link,
+                });
+                if (existingProduct) {
+                  productIds.push(existingProduct._id);
+                }
               }
 
-              // Save search history
+              // Save search history record
               const searchTime = Date.now() - searchStartTime;
               await SearchHistory.create({
                 query: searchParams.query,
@@ -528,14 +566,18 @@ export async function POST(request: NextRequest) {
                 searchTime,
                 userId: user.userId,
               });
+
+              console.log(
+                `📊 Search history saved: ${allProducts.length} products in ${searchTime}ms`
+              );
             } catch (dbError) {
-              console.error('Error saving search history:', dbError);
+              console.error('⚠️ Error saving search history:', dbError);
             }
 
-            // Send completion signal
+            // 🎉 Send completion signal immediately
             controller.enqueue(
               new TextEncoder().encode(
-                `data: ${JSON.stringify({ type: 'complete', message: 'Search completed from all sources' })}\n\n`
+                `data: ${JSON.stringify({ type: 'complete', message: 'Search completed from all sources', totalProducts: allProducts.length })}\n\n`
               )
             );
 

@@ -2,6 +2,7 @@ import { BaseApiIntegration } from './base';
 import { AxiosRequestConfig } from 'axios';
 import { ApiResponse } from '@/types/product';
 import axios from 'axios';
+import OpenAI from 'openai';
 
 interface PerplexityProductUrl {
   url: string;
@@ -41,6 +42,7 @@ export class PerplexityIntegration extends BaseApiIntegration {
   private luxuryApiKey: string;
   private midRangeApiKey: string;
   private budgetApiKey: string;
+  private openai: OpenAI;
 
   constructor() {
     // Primary API key for base class (use luxury as default)
@@ -56,6 +58,15 @@ export class PerplexityIntegration extends BaseApiIntegration {
       'perplexity',
       30000 // 30 second timeout for Chat API (Sonar)
     );
+
+    // Initialize OpenAI client for query refinement (after super call)
+    const openaiKey = process.env.OPENAI_API_KEY || '';
+    if (!openaiKey) {
+      console.warn(
+        '⚠️ OPENAI_API_KEY not found. Query refinement will be skipped.'
+      );
+    }
+    this.openai = new OpenAI({ apiKey: openaiKey });
 
     // 🔥 NEW: Dedicated API keys for each price tier
     this.luxuryApiKey =
@@ -93,6 +104,12 @@ export class PerplexityIntegration extends BaseApiIntegration {
   /**
    * Get categorized product URLs for a fashion query
    * Returns 30 URLs: 10 luxury, 10 normal, 10 cheap
+   *
+   * 🔄 OPENAI + PERPLEXITY PIPELINE:
+   * 1. 🤖 OpenAI refines user query → precise Perplexity prompt (individual product pages with IDs)
+   * 2. 🔍 Perplexity searches with refined prompt → collects product URLs
+   * 3. 🧹 URL filtering → removes category/listing pages (only keeps product pages with IDs)
+   * 4. 🐝 ScrapingBee extracts data → only fashion-related products returned
    */
   async getCategorizedProductUrls(
     query: string
@@ -113,7 +130,7 @@ export class PerplexityIntegration extends BaseApiIntegration {
         };
       }
 
-      console.log(`\n🔮 PERPLEXITY: Fetching product URLs...`);
+      console.log(`\n🔮 OPENAI + PERPLEXITY PIPELINE: Starting search...`);
 
       // Use Perplexity Search API to get product URLs
       // Strategy: Search for each brand individually with product-specific terms
@@ -136,10 +153,17 @@ export class PerplexityIntegration extends BaseApiIntegration {
       console.log('💎 Searching 10 luxury brands (1 product per brand)...');
       for (const brand of luxuryBrands) {
         try {
-          const brandQuery = `Find ONE specific ${query} product page from ${brand.name} official website that I can buy right now. Must be an individual product with product ID in URL (like /p-123456 or /item/123), NOT a category page. Include exact model name and price.`;
+          // 🤖 STEP 1: Use OpenAI to refine the query
+          const refinedQuery = await this.refineQueryWithOpenAI(
+            query,
+            brand.name,
+            brand.domain,
+            'luxury'
+          );
 
+          // 🔍 STEP 2: Search Perplexity with the refined query
           const brandResults = await this.searchPerplexity(
-            brandQuery,
+            refinedQuery,
             [brand.domain],
             2, // Get 2, take best 1
             this.luxuryApiKey
@@ -178,10 +202,17 @@ export class PerplexityIntegration extends BaseApiIntegration {
       console.log('👔 Searching 10 mid-range brands (1 product per brand)...');
       for (const brand of midRangeBrands) {
         try {
-          const brandQuery = `Find ONE specific ${query} product page from ${brand.name} that I can buy right now. Must be an individual product with product ID in URL (like /prd/12345 or /p-12345), NOT a category or collection page. Include exact product name and price.`;
+          // 🤖 STEP 1: Use OpenAI to refine the query
+          const refinedQuery = await this.refineQueryWithOpenAI(
+            query,
+            brand.name,
+            brand.domain,
+            'mid-range'
+          );
 
+          // 🔍 STEP 2: Search Perplexity with the refined query
           const brandResults = await this.searchPerplexity(
-            brandQuery,
+            refinedQuery,
             [brand.domain],
             2, // Get 2, take best 1
             this.midRangeApiKey
@@ -220,10 +251,17 @@ export class PerplexityIntegration extends BaseApiIntegration {
       console.log('💰 Searching 10 budget brands (1 product per brand)...');
       for (const brand of budgetBrands) {
         try {
-          const brandQuery = `Find ONE specific ${query} product page from ${brand.name} that I can buy right now. Must be an individual product with product ID in URL (like /p-12345 or /item/12345), NOT a search results page. Include exact product name and price.`;
+          // 🤖 STEP 1: Use OpenAI to refine the query
+          const refinedQuery = await this.refineQueryWithOpenAI(
+            query,
+            brand.name,
+            brand.domain,
+            'budget'
+          );
 
+          // 🔍 STEP 2: Search Perplexity with the refined query
           const brandResults = await this.searchPerplexity(
-            brandQuery,
+            refinedQuery,
             [brand.domain],
             2, // Get 2, take best 1
             this.budgetApiKey
@@ -298,7 +336,84 @@ export class PerplexityIntegration extends BaseApiIntegration {
   }
 
   /**
-   * Search Perplexity Chat API (Sonar) for real product URLs
+   * 🤖 STEP 1: Use OpenAI to refine the user's query into a precise Perplexity prompt
+   * This ensures we get individual product pages, not category pages
+   */
+  private async refineQueryWithOpenAI(
+    userQuery: string,
+    brandName: string,
+    brandDomain: string,
+    priceCategory: 'luxury' | 'mid-range' | 'budget'
+  ): Promise<string> {
+    try {
+      if (!process.env.OPENAI_API_KEY) {
+        // Fallback to manual refinement if OpenAI is not available
+        return `Find ONE specific ${userQuery} product page from ${brandName} official website that I can buy right now. Must be an individual product with product ID in URL (like /prd/12345 or /p-12345 or .html), NOT a category page. Include exact model name and price.`;
+      }
+
+      console.log(`🤖 Using OpenAI to refine query for ${brandName}...`);
+
+      const response = await this.openai.chat.completions.create({
+        model: 'gpt-4o',
+        messages: [
+          {
+            role: 'system',
+            content: `You are an expert at crafting precise search queries for the Perplexity API to find fashion products.
+
+Your goal: Transform a user's query into a highly specific prompt that will return individual product detail pages, NOT category/listing pages.
+
+CRITICAL REQUIREMENTS:
+1. Request EXACTLY 1 individual product detail page
+2. Specify that URLs must contain product identifiers like:
+   - /prd/12345
+   - /product/name-12345
+   - /p-12345 or /p12345
+   - -p-12345
+   - /item/12345
+   - .html (product pages)
+   - _12345 (Mango style)
+   - /style/abc123 (Reiss style)
+3. Explicitly exclude category pages, collection pages, listing pages
+4. Request the exact product name, model number, and price
+5. Specify to search only on the brand's official website domain
+6. Make it clear you want a buyable product available RIGHT NOW
+
+OUTPUT: Return ONLY the refined search query as plain text, no explanations.`,
+          },
+          {
+            role: 'user',
+            content: `User query: "${userQuery}"
+Brand: ${brandName}
+Domain: ${brandDomain}
+Price category: ${priceCategory}
+
+Refine this into a precise Perplexity search query that will return 1 individual product detail page (not a category page) from ${brandName}.`,
+          },
+        ],
+        temperature: 0.3,
+        max_tokens: 150,
+      });
+
+      const refinedQuery = response.choices[0]?.message?.content?.trim();
+
+      if (refinedQuery) {
+        console.log(`   ✨ Refined: "${refinedQuery.substring(0, 100)}..."`);
+        return refinedQuery;
+      }
+
+      // Fallback if OpenAI doesn't return anything
+      return `Find ONE specific ${userQuery} product page from ${brandName} official website that I can buy right now. Must be an individual product with product ID in URL (like /prd/12345 or /p-12345 or .html), NOT a category page. Include exact model name and price.`;
+    } catch (error: any) {
+      console.warn(
+        `⚠️ OpenAI refinement failed for ${brandName}: ${error.message}`
+      );
+      // Fallback to manual refinement
+      return `Find ONE specific ${userQuery} product page from ${brandName} official website that I can buy right now. Must be an individual product with product ID in URL (like /prd/12345 or /p-12345 or .html), NOT a category page. Include exact model name and price.`;
+    }
+  }
+
+  /**
+   * 🔍 STEP 2: Search Perplexity Chat API (Sonar) for real product URLs
    * Uses return_images and search_domain_filter for e-commerce
    */
   private async searchPerplexity(
