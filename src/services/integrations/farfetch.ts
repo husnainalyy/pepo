@@ -38,12 +38,14 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
         };
       }
 
-      // RapidAPI Farfetch search endpoint
+      // RapidAPI Farfetch search endpoint with improved parameters
       const searchParams = new URLSearchParams({
         keyword: query,
         page: '1',
         country: 'US',
         currency: 'USD',
+        sort: 'relevance', // Sort by relevance for better results
+        view: '180', // Request more products to filter from
       });
 
       const response = await this.makeRequest(
@@ -109,7 +111,7 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
 
       // Convert Farfetch API results to our product format
       const products = farfetchItems
-        .slice(0, limit)
+        .slice(0, limit * 2) // Get more products to filter for relevance
         .map((item: any, index: number) => {
           // Extract price - Farfetch may have different price structures
           const price =
@@ -120,14 +122,8 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
             item.price ||
             0;
 
-          // Extract image - Farfetch typically has image arrays
-          const imageUrl =
-            item.images?.[0]?.url ||
-            item.image?.url ||
-            item.imageUrl ||
-            item.image_url ||
-            item.thumbnail ||
-            '';
+          // 🔥 IMPROVED: Extract HIGH-RESOLUTION image
+          const imageUrl = this.getHighResImage(item);
 
           // Extract brand
           const brand =
@@ -149,6 +145,9 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
           if (sizes) description += `${description ? ' • ' : ''}${sizes}`;
           if (item.shortDescription)
             description += `${description ? ' • ' : ''}${item.shortDescription}`;
+
+          // 🔥 IMPROVED: Calculate relevance score
+          const relevanceScore = this.calculateRelevance(item, query);
 
           return {
             name:
@@ -176,19 +175,30 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
               linkSource: 'farfetch_direct',
               isDirectRetailerLink: true,
               retailerName: 'Farfetch',
+              relevanceScore: relevanceScore, // Add relevance score
               originalData: item, // Keep original for debugging
             },
           };
         });
 
-      // Filter out products without valid data
-      const validProducts = products.filter((product) => {
-        const hasImage = product.image && product.image.trim() !== '';
-        const hasLink = product.link && product.link.trim() !== '';
-        const hasValidLink = hasLink && product.link.includes('farfetch.com');
-        const hasPrice = product.price > 0;
-        return hasImage && hasValidLink && hasPrice;
-      });
+      // 🔥 IMPROVED: Filter by relevance and sort
+      const validProducts = products
+        .filter((product) => {
+          const hasImage = product.image && product.image.trim() !== '';
+          const hasLink = product.link && product.link.trim() !== '';
+          const hasValidLink = hasLink && product.link.includes('farfetch.com');
+          const hasPrice = product.price > 0;
+          const isRelevant = (product.rawData.relevanceScore || 0) > 0.3; // Only keep relevant items
+
+          return hasImage && hasValidLink && hasPrice && isRelevant;
+        })
+        .sort((a, b) => {
+          // Sort by relevance score (best matches first)
+          const scoreA = a.rawData.relevanceScore || 0;
+          const scoreB = b.rawData.relevanceScore || 0;
+          return scoreB - scoreA;
+        })
+        .slice(0, limit); // Take top N after sorting
 
       console.log(
         `✅ Farfetch: Sending ${validProducts.length} products to frontend`
@@ -339,5 +349,101 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
     } else {
       return 'Luxury Fashion';
     }
+  }
+
+  // 🔥 NEW: Get highest resolution image available
+  private getHighResImage(item: any): string {
+    // Try different image sources in order of quality
+    // Farfetch API may return images in different formats
+
+    // Option 1: Try to get the largest image from images array
+    if (Array.isArray(item.images) && item.images.length > 0) {
+      // Some APIs have size variants like 'large', 'xlarge', 'original'
+      const largeImage =
+        item.images[0]?.largeUrl ||
+        item.images[0]?.xlUrl ||
+        item.images[0]?.large ||
+        item.images[0]?.url_large ||
+        item.images[0]?.url;
+
+      if (largeImage) {
+        // If URL contains size parameters, try to maximize them
+        return this.upscaleImageUrl(largeImage);
+      }
+    }
+
+    // Option 2: Check for dedicated image fields
+    const imageUrl =
+      item.imageUrl?.large ||
+      item.image_url?.large ||
+      item.largeImageUrl ||
+      item.image?.url ||
+      item.imageUrl ||
+      item.image_url ||
+      item.thumbnail ||
+      '';
+
+    return this.upscaleImageUrl(imageUrl);
+  }
+
+  // 🔥 NEW: Upscale image URL if it has size parameters
+  private upscaleImageUrl(url: string): string {
+    if (!url) return '';
+
+    // Farfetch images often have size parameters like w=300 or width=300
+    // Replace with larger sizes for better quality
+    let upscaled = url
+      .replace(/[?&]w=\d+/g, '?w=1000') // Width parameter
+      .replace(/[?&]width=\d+/g, '?width=1000')
+      .replace(/[?&]h=\d+/g, '&h=1000') // Height parameter
+      .replace(/[?&]height=\d+/g, '&height=1000')
+      .replace(/[?&]size=\d+/g, '?size=1000')
+      .replace(/_\d+x\d+\./g, '_1000x1000.') // Some use _300x300.jpg format
+      .replace(/\/thumb\//g, '/large/') // Replace thumb directory with large
+      .replace(/\/small\//g, '/large/')
+      .replace(/\/medium\//g, '/large/');
+
+    // Clean up double question marks if any
+    upscaled = upscaled.replace(/\?\?/g, '?').replace(/\?&/g, '?');
+
+    return upscaled;
+  }
+
+  // 🔥 NEW: Calculate how relevant the product is to the search query
+  private calculateRelevance(item: any, query: string): number {
+    const queryLower = query.toLowerCase();
+    const queryWords = queryLower.split(' ').filter((w) => w.length > 2);
+
+    const productName = (item.name || '').toLowerCase();
+    const productDesc = (item.shortDescription || '').toLowerCase();
+    const productBrand = (item.brand?.name || item.brand || '').toLowerCase();
+    const productCategory = (item.category || '').toLowerCase();
+
+    let score = 0;
+
+    // Check if query words appear in product name (highest weight)
+    queryWords.forEach((word) => {
+      if (productName.includes(word)) score += 0.3;
+    });
+
+    // Check if query words appear in description (medium weight)
+    queryWords.forEach((word) => {
+      if (productDesc.includes(word)) score += 0.15;
+    });
+
+    // Check if query words appear in category (medium weight)
+    queryWords.forEach((word) => {
+      if (productCategory.includes(word)) score += 0.1;
+    });
+
+    // Brand match (low weight, but still relevant)
+    queryWords.forEach((word) => {
+      if (productBrand.includes(word)) score += 0.05;
+    });
+
+    // Bonus: Exact phrase match
+    if (productName.includes(queryLower)) score += 0.4;
+
+    return Math.min(score, 1.0); // Cap at 1.0
   }
 }
