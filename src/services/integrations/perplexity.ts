@@ -525,6 +525,7 @@ export class PerplexityIntegration extends BaseApiIntegration {
       'balenciaga.com',
       'givenchy.com',
       'saintlaurent.com',
+      'ysl.com',
       'bottegaveneta.com',
       'fendi.com',
       'valentino.com',
@@ -540,7 +541,7 @@ export class PerplexityIntegration extends BaseApiIntegration {
       'barneys.com',
       'selfridges.com',
 
-      // Fast fashion
+      // Fast fashion & Contemporary
       'zara.com',
       'hm.com',
       'mango.com',
@@ -554,6 +555,13 @@ export class PerplexityIntegration extends BaseApiIntegration {
       'nastygal.com',
       'urbanoutfitters.com',
       'anthropologie.com',
+      'cosstores.com', // 🔥 ADDED: COS
+      'massimodutti.com', // 🔥 ADDED: Massimo Dutti
+      'allsaints.com',
+      'stories.com', // 🔥 ADDED: & Other Stories
+      'reiss.com', // 🔥 ADDED: Reiss
+      'prettylittlething.com', // 🔥 ADDED: PrettyLittleThing
+      'missguided.com', // 🔥 ADDED: Missguided
 
       // Marketplaces
       'amazon.com',
@@ -569,7 +577,6 @@ export class PerplexityIntegration extends BaseApiIntegration {
       'schottnyc.com',
       'thejacketmaker.com',
       'wilsonsleather.com',
-      'allsaints.com',
       'thursdayboots.com',
       'buffalojackson.com',
       'patagonia.com',
@@ -589,64 +596,38 @@ export class PerplexityIntegration extends BaseApiIntegration {
 
     for (const site of shoppingSites) {
       if (urlLower.includes(site)) {
-        // STRICT CHECK: Must have product indicators, not just be on a shopping site
-        const requiredProductPatterns = [
-          /-p-\d+/, // SHEIN style: -p-12345678
-          /\/p\d+/, // Zara style: /p12345
-          /productpage\.\d+/, // H&M style: productpage.1234567
-          /\/products?\/\d+/, // Forever21: /products/12345
-          /\/pr\/[^\/]+\/[^\/]+-p-\d+/, // Gucci: /pr/women/.../item-p-12345
-          /\/prd\/\d+/, // ASOS: /prd/12345
-          /\/ip\/[^\/]+\/\d{8,}/, // Walmart: /ip/product-name/123456789
-          /\.html$/, // Must end in .html (likely a product page)
-        ];
-
-        const hasProductPattern = requiredProductPatterns.some((pattern) =>
-          pattern.test(urlLower)
-        );
-
-        // Category page indicators - REJECT these even from approved sites
+        // First check for OBVIOUS category pages that should be rejected
+        // NOTE: Only reject clear category/listing pages, not product pages with category in path
         const categoryIndicators = [
-          '/woman-',
-          '/man-',
-          '/men-',
-          '/women-',
-          '/kids-', // Zara categories
-          '/category/',
-          '/collection/',
-          '/catalog/',
-          '/style/',
-          '/sc-',
-          '/brand/',
-          '/trends/',
-          '/shop/catalog/category', // Forever21 categories
-          '/buy/',
-          '/shop/', // Generic categories
-          'category=',
-          'collection=',
-          'cat=',
-          '-l1',
-          '-l2', // Zara list pages like -l1193.html
-          '/c/kp/', // Walmart keyword pages
           '/c/women/',
-          '/c/men/', // Category paths
-          '/browse/', // Browse pages
-          'material=', // Filter parameters
-          '/cat/', // ASOS category pages
-          '/sale/', // Sale category pages
-          '-cat-', // SHEIN: -p-12345-cat-1776 are category-tagged
-          'Women-Jackets-p-', // SHEIN: Generic "Women Jackets" products
-          'Men-S-Zipper-Leather-Jacket-p-', // SHEIN: Generic titles
+          '/c/men/', // Category paths (Target/Walmart style)
+          '/category/',
+          '/categories/',
+          '/collections/',
+          '/c/kp/', // Walmart keyword pages
+          '/browse/category',
+          '/browse/women',
+          '/browse/men',
+          '/new-arrivals',
+          '/best-sellers',
+          'shop-by',
         ];
 
         const categoryPatterns = [
-          /-l\d+\.html/, // Zara category pages: -l1193.html
-          /\/new\//, // New arrivals pages
-          /\/search/, // Search pages
-          /\/c\/kp\//, // Walmart keyword search
-          /\/browse\//, // Browse/category pages
-          /\/cat\/?$/, // Category endings
-          /-cat-\d+/, // SHEIN: -p-12345-cat-1776.html
+          /-l\d+\.html$/, // Zara category pages: -l1193.html (NO product ID, just category)
+          /\/search\?/, // Search pages with query parameters
+          /\/s\/[^\/]+$/, // Target/Walmart search: /s/leather-jacket
+          /\/c\/[^\/]+\/-\/N-/, // Target category with filter
+          /\/cat\/?$/i, // ASOS category ending: /cat/
+          /-cat-\d+\.html/, // SHEIN: -p-12345-cat-1776.html (has category tag)
+          /\/browse\/[^\/]+$/, // Generic browse ending
+          /\/(jackets|coats|leather|clothing|apparel|outerwear|sale)\.html$/i, // Generic category endpoints ending in .html
+          /\/shop\/(all|men|women|kids|catalog|category)\/?$/i, // Generic shop endpoints
+          /\?page=\d+/, // Pagination pages
+          /material=/i, // Filter parameters like ?material=Leather
+          /color=/i, // Filter parameters like ?color=black
+          /\/collections\//i, // Collections pages
+          /\/(men|women|kids)-[a-z]+\/?$/i, // Zara style category: /men-jackets or /women-coats
         ];
 
         const isCategoryPage =
@@ -654,9 +635,43 @@ export class PerplexityIntegration extends BaseApiIntegration {
             urlLower.includes(indicator)
           ) || categoryPatterns.some((pattern) => pattern.test(urlLower));
 
-        // MUST have product pattern AND NOT be a category page
-        if (!hasProductPattern || isCategoryPage) {
+        if (isCategoryPage) {
           console.log(`🚫 Filtered out category/listing page: ${url}`);
+          return false;
+        }
+
+        // ✅ RELAXED: Check for product indicators (more flexible)
+        const productIndicators = [
+          /-p-\d+/, // SHEIN style: -p-12345678
+          /\/p\d{5,}/, // Zara style: /p05388420
+          /-p\d{8,}/, // Zara alternative: -p05388420
+          /productpage\.\d+/, // H&M style: productpage.0316657015
+          /\/products?\/[^\/]+\d/, // Generic: /product/name123 or /products/E453679
+          /\/pr\/[^\/]+\//, // Gucci: /pr/women/...
+          /\/prd\/\d+/, // ASOS: /prd/14583925
+          /\/ip\/[^\/]+\/\d{7,}/, // Walmart: /ip/product-name/123456789
+          /\/item\/\d+/, // Generic: /item/12345
+          /_\d{8,}/, // Mango: vintage-leather-effect-jacket_67054790
+          /\.html/, // Ends in .html (likely a product page)
+          /\/en_[a-z]{2,3}\/[^\/]+\d{10}/, // COS, Stories: /en_eur/product.name.1210293001.html
+          /\/style\/[a-z0-9]{6,}\/[a-z0-9]{5,}/, // Reiss: /style/su328045/a75219
+          /\/shop\/[^\/]+-jacket\d+/, // Urban Outfitters: /shop/vintage-leather-jacket4
+          /-[a-z]\d{8}/, // Zara product codes: -p05388420
+          /\/[a-z]-\d{5,}/, // Various: /p-12345
+          /\/[a-z]{1,2}\d{6}[a-z]{2}-\d{3,}/, // AllSaints: /M018LB-839.html
+          /\/[a-z0-9]+-jacket\/[a-z0-9-]+\.html/, // ASOS: /reclaimed-vintage-leather-biker-jacket-in-black/prd/14583925
+        ];
+
+        const hasProductIndicator = productIndicators.some((pattern) =>
+          pattern.test(urlLower)
+        );
+
+        // ⚠️ If URL is from a trusted site but has no clear product indicator,
+        // be conservative and reject it (likely a category page)
+        if (!hasProductIndicator) {
+          console.log(
+            `🚫 Filtered out: No product ID found in URL from ${site}`
+          );
           return false;
         }
 
