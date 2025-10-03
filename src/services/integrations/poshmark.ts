@@ -131,7 +131,10 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
     try {
       const url = new URL(input);
       // Only allow poshmark domains
-      if (!/\.poshmark\.com$/.test(url.hostname) && url.hostname !== 'poshmark.com') {
+      if (
+        !/\.poshmark\.com$/.test(url.hostname) &&
+        url.hostname !== 'poshmark.com'
+      ) {
         return '';
       }
       // Remove tracking/query params

@@ -33,7 +33,7 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
         timestamp: new Date().toISOString(),
         query,
         type,
-        data: logData
+        data: logData,
       };
 
       fs.writeFileSync(filepath, JSON.stringify(logEntry, null, 2));
@@ -60,15 +60,22 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
     limit = 40
   ): Promise<ApiResponse<Array<{ productId: string }>>> {
     try {
-      console.log(`🔍 Farfetch: Starting product ID search for "${query}" (limit: ${limit})`);
+      console.log(
+        `🔍 Farfetch: Starting product ID search for "${query}" (limit: ${limit})`
+      );
 
       if (!this.apiKey || this.apiKey === 'no-key-configured') {
-        const errorMsg = 'RapidAPI key not configured. Skipping Farfetch search.';
+        const errorMsg =
+          'RapidAPI key not configured. Skipping Farfetch search.';
         console.warn('⚠️ Farfetch API:', errorMsg);
-        
+
         // Save error log
-        this.saveLogToFile({ error: errorMsg, apiKey: 'not-configured' }, query, 'product-id-search-error');
-        
+        this.saveLogToFile(
+          { error: errorMsg, apiKey: 'not-configured' },
+          query,
+          'product-id-search-error'
+        );
+
         return {
           success: false,
           error: errorMsg,
@@ -85,7 +92,10 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
         currency: 'USD',
       });
 
-      console.log(`📡 Farfetch: Making RapidAPI search request with params:`, Object.fromEntries(searchParams));
+      console.log(
+        `📡 Farfetch: Making RapidAPI search request with params:`,
+        Object.fromEntries(searchParams)
+      );
 
       const response = await this.makeRequest(
         `/search.php?${searchParams.toString()}`
@@ -96,7 +106,11 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
 
       if (!response.success) {
         console.warn('⚠️ Farfetch API request failed:', response.error);
-        this.saveLogToFile({ error: response.error, success: false }, query, 'rapidapi-search-error');
+        this.saveLogToFile(
+          { error: response.error, success: false },
+          query,
+          'rapidapi-search-error'
+        );
         return {
           success: false,
           error: response.error || 'Farfetch RapidAPI request failed',
@@ -105,7 +119,7 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
       }
 
       const data = response.data as any;
-      
+
       // Farfetch API returns data in structure: data[0].entries[]
       let products = [];
       if (Array.isArray(data) && data.length > 0 && data[0].entries) {
@@ -113,20 +127,26 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
       } else if (data.products || data.items || data.results) {
         products = data.products || data.items || data.results || [];
       }
-      
+
       // If it's a single product, wrap it in an array
       if (data && !Array.isArray(products) && typeof products === 'object') {
         products = [products];
       }
 
-      console.log(`📥 Farfetch: Received ${products.length} products from RapidAPI search for "${query}"`);
+      console.log(
+        `📥 Farfetch: Received ${products.length} products from RapidAPI search for "${query}"`
+      );
 
       // Save products data
       this.saveLogToFile(products, query, 'rapidapi-search-products');
 
       if (!Array.isArray(products) || products.length === 0) {
         const errorMsg = 'No products found from Farfetch RapidAPI search';
-        this.saveLogToFile({ error: errorMsg, products: [], rawData: data }, query, 'no-products-error');
+        this.saveLogToFile(
+          { error: errorMsg, products: [], rawData: data },
+          query,
+          'no-products-error'
+        );
         return {
           success: false,
           error: errorMsg,
@@ -138,18 +158,28 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
       const productIds = products
         .slice(0, limit)
         .map((product: any) => ({
-          productId: product.id || product.product_id || product.productId || '',
+          productId:
+            product.id || product.product_id || product.productId || '',
         }))
-        .filter((item: any) => item.productId && item.productId.toString().trim() !== '');
+        .filter(
+          (item: any) =>
+            item.productId && item.productId.toString().trim() !== ''
+        );
 
-      console.log(`🔗 Farfetch: Extracted ${productIds.length} product IDs from ${products.length} products`);
+      console.log(
+        `🔗 Farfetch: Extracted ${productIds.length} product IDs from ${products.length} products`
+      );
 
       // Save extracted product IDs
       this.saveLogToFile(productIds, query, 'extracted-product-ids');
 
       if (productIds.length === 0) {
         const errorMsg = 'No valid product IDs found from Farfetch RapidAPI';
-        this.saveLogToFile({ error: errorMsg, productIds: [] }, query, 'no-product-ids-error');
+        this.saveLogToFile(
+          { error: errorMsg, productIds: [] },
+          query,
+          'no-product-ids-error'
+        );
         return {
           success: false,
           error: errorMsg,
@@ -157,7 +187,9 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
         };
       }
 
-      console.log(`✅ Farfetch: Found ${productIds.length} valid product IDs from RapidAPI`);
+      console.log(
+        `✅ Farfetch: Found ${productIds.length} valid product IDs from RapidAPI`
+      );
       return {
         success: true,
         data: productIds,
@@ -165,7 +197,14 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
       };
     } catch (error) {
       const errorMsg = `Farfetch product ID extraction error: ${error instanceof Error ? error.message : 'Unknown error'}`;
-      this.saveLogToFile({ error: errorMsg, stack: error instanceof Error ? error.stack : undefined }, query, 'product-id-extraction-exception');
+      this.saveLogToFile(
+        {
+          error: errorMsg,
+          stack: error instanceof Error ? error.stack : undefined,
+        },
+        query,
+        'product-id-extraction-exception'
+      );
       return {
         success: false,
         error: errorMsg,
@@ -174,18 +213,24 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
     }
   }
 
-
   async searchProducts(query: string, limit = 20): Promise<ApiResponse<any[]>> {
     try {
-      console.log(`🔍 Farfetch: Starting product search for "${query}" (limit: ${limit})`);
+      console.log(
+        `🔍 Farfetch: Starting product search for "${query}" (limit: ${limit})`
+      );
 
       if (!this.apiKey || this.apiKey === 'no-key-configured') {
-        const errorMsg = 'RapidAPI key not configured. Skipping Farfetch search.';
+        const errorMsg =
+          'RapidAPI key not configured. Skipping Farfetch search.';
         console.warn('⚠️ Farfetch API:', errorMsg);
-        
+
         // Save error log
-        this.saveLogToFile({ error: errorMsg, apiKey: 'not-configured' }, query, 'product-search-error');
-        
+        this.saveLogToFile(
+          { error: errorMsg, apiKey: 'not-configured' },
+          query,
+          'product-search-error'
+        );
+
         return {
           success: false,
           error: errorMsg,
@@ -196,11 +241,17 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
       // Step 1: Get product IDs from search
       console.log(`📡 Farfetch: Getting product IDs from RapidAPI search...`);
       const productIdsResponse = await this.getFarfetchProductIds(query, limit);
-      
+
       if (!productIdsResponse.success || !productIdsResponse.data) {
-        const errorMsg = productIdsResponse.error || 'Failed to get Farfetch product IDs from RapidAPI';
+        const errorMsg =
+          productIdsResponse.error ||
+          'Failed to get Farfetch product IDs from RapidAPI';
         console.error('❌ Farfetch:', errorMsg);
-        this.saveLogToFile({ error: errorMsg, productIdsResponse }, query, 'product-ids-fetch-error');
+        this.saveLogToFile(
+          { error: errorMsg, productIdsResponse },
+          query,
+          'product-ids-fetch-error'
+        );
         return {
           success: false,
           error: errorMsg,
@@ -209,7 +260,9 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
       }
 
       const productIds = productIdsResponse.data;
-      console.log(`🔍 Farfetch: Starting to get details for ${productIds.length} products using RapidAPI product details...`);
+      console.log(
+        `🔍 Farfetch: Starting to get details for ${productIds.length} products using RapidAPI product details...`
+      );
 
       // Save product IDs to process
       this.saveLogToFile(productIds, query, 'product-ids-to-process');
@@ -219,18 +272,24 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
       const batchSize = 5; // Process in small batches
       const totalBatches = Math.ceil(productIds.length / batchSize);
 
-      console.log(`📦 Farfetch: Processing ${totalBatches} batches of ${batchSize} product IDs each`);
+      console.log(
+        `📦 Farfetch: Processing ${totalBatches} batches of ${batchSize} product IDs each`
+      );
 
       for (let i = 0; i < productIds.length; i += batchSize) {
         const batch = productIds.slice(i, i + batchSize);
         const batchNumber = Math.floor(i / batchSize) + 1;
-        
-        console.log(`🔄 Farfetch: Processing batch ${batchNumber}/${totalBatches} (${batch.length} product IDs)`);
-        
+
+        console.log(
+          `🔄 Farfetch: Processing batch ${batchNumber}/${totalBatches} (${batch.length} product IDs)`
+        );
+
         const batchPromises = batch.map(async (item, index) => {
           try {
-            console.log(`🔍 Farfetch: Getting details for product ${i + index + 1}/${productIds.length}: ID ${item.productId}`);
-            
+            console.log(
+              `🔍 Farfetch: Getting details for product ${i + index + 1}/${productIds.length}: ID ${item.productId}`
+            );
+
             // Use RapidAPI product details endpoint
             const productParams = new URLSearchParams({
               product_id: item.productId,
@@ -243,94 +302,151 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
             );
 
             // Save individual product details response
-            this.saveLogToFile({
-              productId: item.productId,
-              batchNumber,
-              index: i + index + 1,
-              response
-            }, query, `product-details-batch-${batchNumber}-item-${i + index + 1}`);
+            this.saveLogToFile(
+              {
+                productId: item.productId,
+                batchNumber,
+                index: i + index + 1,
+                response,
+              },
+              query,
+              `product-details-batch-${batchNumber}-item-${i + index + 1}`
+            );
 
             if (response.success && response.data) {
               const productData = response.data as any;
-              
+
               const product = {
-                name: productData.name || productData.title || 'Farfetch Product',
-                description: productData.description || productData.short_description || '',
+                name:
+                  productData.name || productData.title || 'Farfetch Product',
+                description:
+                  productData.description ||
+                  productData.short_description ||
+                  '',
                 category: 'Fashion',
-                price: this.parsePrice(productData.price || productData.sale_price || productData.original_price || '0'),
+                price: this.parsePrice(
+                  productData.price ||
+                    productData.sale_price ||
+                    productData.original_price ||
+                    '0'
+                ),
                 brand: productData.brand || productData.designer || 'Farfetch',
-                link: productData.url || productData.product_url || `https://www.farfetch.com/shopping/item/${item.productId}`,
-                image: productData.image || productData.images?.[0] || productData.thumbnail || '',
-                rating: this.parseRating(productData.rating || productData.average_rating || '0'),
-                reviews: this.parseReviews(productData.reviews_count || productData.review_count || '0'),
+                link:
+                  productData.url ||
+                  productData.product_url ||
+                  `https://www.farfetch.com/shopping/item/${item.productId}`,
+                image:
+                  productData.image ||
+                  productData.images?.[0] ||
+                  productData.thumbnail ||
+                  '',
+                rating: this.parseRating(
+                  productData.rating || productData.average_rating || '0'
+                ),
+                reviews: this.parseReviews(
+                  productData.reviews_count || productData.review_count || '0'
+                ),
                 source: 'farfetch',
                 rawData: {
                   productId: item.productId,
-                  designer: productData.brand || productData.designer || 'Farfetch',
+                  designer:
+                    productData.brand || productData.designer || 'Farfetch',
                   retailer: 'Farfetch',
                   linkSource: 'farfetch_api',
                   isDirectRetailerLink: true,
                   retailerName: 'Farfetch',
-                  originalPrice: this.parsePrice(productData.original_price || '0'),
+                  originalPrice: this.parsePrice(
+                    productData.original_price || '0'
+                  ),
                   salePrice: this.parsePrice(productData.sale_price || '0'),
                   discount: productData.discount || '',
                   availability: productData.availability || 'in_stock',
                 },
               };
-              
-              console.log(`✅ Farfetch: Successfully got product details: ${product.name} - $${product.price}`);
+
+              console.log(
+                `✅ Farfetch: Successfully got product details: ${product.name} - $${product.price}`
+              );
               return product;
             } else {
-              console.log(`❌ Farfetch: Failed to get product details for ID ${item.productId}: ${response.error || 'Unknown error'}`);
+              console.log(
+                `❌ Farfetch: Failed to get product details for ID ${item.productId}: ${response.error || 'Unknown error'}`
+              );
               return null;
             }
           } catch (error) {
-            console.error(`❌ Farfetch: Error getting product details for ID ${item.productId}:`, error);
-            this.saveLogToFile({
-              productId: item.productId,
-              error: error instanceof Error ? error.message : 'Unknown error',
-              batchNumber
-            }, query, `product-details-error-batch-${batchNumber}`);
+            console.error(
+              `❌ Farfetch: Error getting product details for ID ${item.productId}:`,
+              error
+            );
+            this.saveLogToFile(
+              {
+                productId: item.productId,
+                error: error instanceof Error ? error.message : 'Unknown error',
+                batchNumber,
+              },
+              query,
+              `product-details-error-batch-${batchNumber}`
+            );
             return null;
           }
         });
 
         const batchResults = await Promise.all(batchPromises);
-        const validProducts = batchResults.filter(product => product !== null);
+        const validProducts = batchResults.filter(
+          (product) => product !== null
+        );
         products.push(...validProducts);
 
-        console.log(`📦 Farfetch: Batch ${batchNumber}/${totalBatches} completed - ${validProducts.length} products processed`);
+        console.log(
+          `📦 Farfetch: Batch ${batchNumber}/${totalBatches} completed - ${validProducts.length} products processed`
+        );
 
         // Save batch results
-        this.saveLogToFile({
-          batchNumber,
-          totalBatches,
-          batchSize: batch.length,
-          validProducts: validProducts.length,
-          products: validProducts
-        }, query, `batch-results-${batchNumber}`);
+        this.saveLogToFile(
+          {
+            batchNumber,
+            totalBatches,
+            batchSize: batch.length,
+            validProducts: validProducts.length,
+            products: validProducts,
+          },
+          query,
+          `batch-results-${batchNumber}`
+        );
 
         // Small delay between batches
         if (i + batchSize < productIds.length) {
           console.log(`⏳ Farfetch: Waiting 1 second before next batch...`);
-          await new Promise(resolve => setTimeout(resolve, 1000));
+          await new Promise((resolve) => setTimeout(resolve, 1000));
         }
       }
 
-      console.log(`📊 Farfetch: Product details processing completed - ${products.length} total products found`);
+      console.log(
+        `📊 Farfetch: Product details processing completed - ${products.length} total products found`
+      );
 
       // Save final results
-      this.saveLogToFile({
-        totalProducts: products.length,
-        totalProductIds: productIds.length,
-        successRate: `${((products.length / productIds.length) * 100).toFixed(1)}%`,
-        products
-      }, query, 'final-results');
+      this.saveLogToFile(
+        {
+          totalProducts: products.length,
+          totalProductIds: productIds.length,
+          successRate: `${((products.length / productIds.length) * 100).toFixed(1)}%`,
+          products,
+        },
+        query,
+        'final-results'
+      );
 
       if (products.length === 0) {
-        const errorMsg = 'No valid products found after processing Farfetch product details';
+        const errorMsg =
+          'No valid products found after processing Farfetch product details';
         console.error('❌ Farfetch:', errorMsg);
-        this.saveLogToFile({ error: errorMsg, productIds: productIds.length }, query, 'no-products-final');
+        this.saveLogToFile(
+          { error: errorMsg, productIds: productIds.length },
+          query,
+          'no-products-final'
+        );
         return {
           success: false,
           error: errorMsg,
@@ -338,7 +454,9 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
         };
       }
 
-      console.log(`✅ Farfetch: Successfully processed ${products.length} products using RapidAPI product details API`);
+      console.log(
+        `✅ Farfetch: Successfully processed ${products.length} products using RapidAPI product details API`
+      );
       return {
         success: true,
         data: products,
@@ -347,7 +465,14 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
     } catch (error) {
       const errorMsg = `Farfetch search error: ${error instanceof Error ? error.message : 'Unknown error'}`;
       console.error('❌ Farfetch:', errorMsg);
-      this.saveLogToFile({ error: errorMsg, stack: error instanceof Error ? error.stack : undefined }, query, 'search-exception');
+      this.saveLogToFile(
+        {
+          error: errorMsg,
+          stack: error instanceof Error ? error.stack : undefined,
+        },
+        query,
+        'search-exception'
+      );
       return {
         success: false,
         error: errorMsg,

@@ -50,10 +50,16 @@ export class ProductService {
       console.log('🔍 Starting intelligent product search...');
 
       // Step 1: Detect if query is fashion-related using OpenAI
-      const fashionDetection = await this.openai.detectFashionQuery(params.query);
-      const isFashion = fashionDetection.success ? fashionDetection.data : false;
+      const fashionDetection = await this.openai.detectFashionQuery(
+        params.query
+      );
+      const isFashion = fashionDetection.success
+        ? fashionDetection.data
+        : false;
 
-      console.log(`🧠 Query analysis: ${isFashion ? 'Fashion-related' : 'Non-fashion'} query`);
+      console.log(
+        `🧠 Query analysis: ${isFashion ? 'Fashion-related' : 'Non-fashion'} query`
+      );
 
       let allProducts: Product[] = [];
 
@@ -113,7 +119,9 @@ export class ProductService {
   /**
    * Search strategy for fashion-related queries
    */
-  private async searchFashionProducts(params: SearchParams): Promise<Product[]> {
+  private async searchFashionProducts(
+    params: SearchParams
+  ): Promise<Product[]> {
     const allProducts: Product[] = [];
     const limit = Math.min(params.limit || 50, 50);
 
@@ -122,16 +130,20 @@ export class ProductService {
       const apiPromises = [
         // Poshmark (primary fashion source)
         this.poshmark.searchProducts(params.query, Math.min(limit, 15)),
-        
+
         // Limited Amazon and eBay (10 products each)
         this.rainforest.searchProducts(params.query, 10),
         this.ebay.searchProducts(params.query, 10),
-        
+
         // Etsy for handmade/unique fashion items
         this.etsy.searchProducts(params.query, Math.min(limit, 15)),
-        
+
         // SerpAPI with fashion keywords
-        this.serpapi.searchProducts(params.query, Math.min(limit, 15), this.openai),
+        this.serpapi.searchProducts(
+          params.query,
+          Math.min(limit, 15),
+          this.openai
+        ),
       ];
 
       const results = await Promise.allSettled(apiPromises);
@@ -140,18 +152,24 @@ export class ProductService {
         const apiNames = ['poshmark', 'rainforest', 'ebay', 'etsy', 'serpapi'];
         const apiName = apiNames[index];
 
-        if (result.status === 'fulfilled' && result.value.success && result.value.data) {
-          const normalizedProducts = ProductNormalizationService.normalizeProducts(
-            result.value.data,
-            apiName
-          );
+        if (
+          result.status === 'fulfilled' &&
+          result.value.success &&
+          result.value.data
+        ) {
+          const normalizedProducts =
+            ProductNormalizationService.normalizeProducts(
+              result.value.data,
+              apiName
+            );
           allProducts.push(...normalizedProducts);
           console.log(`✅ ${apiName}: ${normalizedProducts.length} products`);
         } else {
-          console.warn(`⚠️ ${apiName}: ${result.status === 'fulfilled' ? result.value.error : 'Failed'}`);
+          console.warn(
+            `⚠️ ${apiName}: ${result.status === 'fulfilled' ? result.value.error : 'Failed'}`
+          );
         }
       });
-
     } catch (error) {
       console.error('❌ Fashion search error:', error);
     }
@@ -162,7 +180,9 @@ export class ProductService {
   /**
    * Search strategy for non-fashion queries
    */
-  private async searchGeneralProducts(params: SearchParams): Promise<Product[]> {
+  private async searchGeneralProducts(
+    params: SearchParams
+  ): Promise<Product[]> {
     const allProducts: Product[] = [];
     const limit = Math.min(params.limit || 50, 50);
 
@@ -173,7 +193,11 @@ export class ProductService {
         this.ebay.searchProducts(params.query, Math.min(limit, 15)),
         this.target.searchProducts(params.query, Math.min(limit, 15)),
         this.etsy.searchProducts(params.query, Math.min(limit, 15)),
-        this.serpapi.searchProducts(params.query, Math.min(limit, 15), this.openai),
+        this.serpapi.searchProducts(
+          params.query,
+          Math.min(limit, 15),
+          this.openai
+        ),
       ];
 
       const results = await Promise.allSettled(apiPromises);
@@ -182,18 +206,24 @@ export class ProductService {
         const apiNames = ['rainforest', 'ebay', 'target', 'etsy', 'serpapi'];
         const apiName = apiNames[index];
 
-        if (result.status === 'fulfilled' && result.value.success && result.value.data) {
-          const normalizedProducts = ProductNormalizationService.normalizeProducts(
-            result.value.data,
-            apiName
-          );
+        if (
+          result.status === 'fulfilled' &&
+          result.value.success &&
+          result.value.data
+        ) {
+          const normalizedProducts =
+            ProductNormalizationService.normalizeProducts(
+              result.value.data,
+              apiName
+            );
           allProducts.push(...normalizedProducts);
           console.log(`✅ ${apiName}: ${normalizedProducts.length} products`);
         } else {
-          console.warn(`⚠️ ${apiName}: ${result.status === 'fulfilled' ? result.value.error : 'Failed'}`);
+          console.warn(
+            `⚠️ ${apiName}: ${result.status === 'fulfilled' ? result.value.error : 'Failed'}`
+          );
         }
       });
-
     } catch (error) {
       console.error('❌ General search error:', error);
     }

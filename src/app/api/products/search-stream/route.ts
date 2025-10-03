@@ -53,12 +53,12 @@ export async function POST(request: NextRequest) {
       async start(controller) {
         try {
           // Use the new streaming search service
-          for await (const result of streamingSearchService.streamSearch(searchParams)) {
+          for await (const result of streamingSearchService.streamSearch(
+            searchParams
+          )) {
             // Send result to frontend
             controller.enqueue(
-              new TextEncoder().encode(
-                `data: ${JSON.stringify(result)}\n\n`
-              )
+              new TextEncoder().encode(`data: ${JSON.stringify(result)}\n\n`)
             );
 
             // Collect products for database storage
@@ -75,7 +75,9 @@ export async function POST(request: NextRequest) {
                     { upsert: true, new: true }
                   );
                 }
-                console.log(`💾 Saved ${result.products.length} products to DB`);
+                console.log(
+                  `💾 Saved ${result.products.length} products to DB`
+                );
               } catch (dbError) {
                 console.error('⚠️ Error saving products to DB:', dbError);
               }

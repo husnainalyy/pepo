@@ -60,7 +60,7 @@ export class SerpApiIntegration extends BaseApiIntegration {
     try {
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
       const logDir = path.join(process.cwd(), 'logs', 'serpapi');
-      
+
       // Create logs directory if it doesn't exist
       if (!fs.existsSync(logDir)) {
         fs.mkdirSync(logDir, { recursive: true });
@@ -73,7 +73,7 @@ export class SerpApiIntegration extends BaseApiIntegration {
         timestamp: new Date().toISOString(),
         query,
         type,
-        data: logData
+        data: logData,
       };
 
       fs.writeFileSync(filepath, JSON.stringify(logEntry, null, 2));
@@ -160,17 +160,20 @@ export class SerpApiIntegration extends BaseApiIntegration {
         return null;
       }
 
-      
       // Save immersive product response to file
       this.saveLogToFile(response.data, productTitle, 'immersive-product');
-      
+
       return response.data;
     } catch (error) {
       return null;
     }
   }
 
-  async searchProducts(query: string, limit = 15, openaiIntegration?: any): Promise<ApiResponse<any[]>> {
+  async searchProducts(
+    query: string,
+    limit = 15,
+    openaiIntegration?: any
+  ): Promise<ApiResponse<any[]>> {
     try {
       if (!this.apiKey || this.apiKey === 'your_serpapi_key_here') {
         const errorMsg =
@@ -210,7 +213,7 @@ export class SerpApiIntegration extends BaseApiIntegration {
   ): Promise<ApiResponse<any[]>> {
     try {
       const allProducts: any[] = [];
-      
+
       // OPTIMAL STRATEGY: Use 5 keywords per tier, 4 products each = 60 total
       const keywordsPerTier = 5;
       const productsPerKeyword = Math.ceil(limit / (keywordsPerTier * 3)); // 15 total keywords = 4 products each
@@ -218,16 +221,21 @@ export class SerpApiIntegration extends BaseApiIntegration {
       // Get AI-generated keywords for different price tiers
       let keywords = {
         luxury: [`${query} luxury`, `${query} designer`, `${query} premium`],
-        moderate: [`${query} mid range`, `${query} quality`, `${query} popular`],
-        cheap: [`${query} budget`, `${query} affordable`, `${query} cheap`]
+        moderate: [
+          `${query} mid range`,
+          `${query} quality`,
+          `${query} popular`,
+        ],
+        cheap: [`${query} budget`, `${query} affordable`, `${query} cheap`],
       };
 
       if (openaiIntegration) {
         try {
-          const keywordsResponse = await openaiIntegration.generateFashionKeywords(query);
+          const keywordsResponse =
+            await openaiIntegration.generateFashionKeywords(query);
           if (keywordsResponse.success && keywordsResponse.data) {
             keywords = keywordsResponse.data;
-            
+
             // Save AI-generated keywords to file
             this.saveLogToFile(keywords, query, 'ai-keywords');
           }
@@ -275,12 +283,11 @@ export class SerpApiIntegration extends BaseApiIntegration {
           true // isFashionQuery = true
         );
         if (products.length > 0) {
-          allProducts.push( 
+          allProducts.push(
             ...products.map((p) => ({ ...p, priceCategory: 'cheap' }))
           );
         }
       }
-
 
       return {
         success: true,
@@ -322,7 +329,11 @@ export class SerpApiIntegration extends BaseApiIntegration {
   /**
    * Single query search (used by both fashion and normal search)
    */
-  private async searchSingleQuery(query: string, limit = 15, isFashionQuery = false): Promise<any[]> {
+  private async searchSingleQuery(
+    query: string,
+    limit = 15,
+    isFashionQuery = false
+  ): Promise<any[]> {
     try {
       // Use Google Shopping API - request more initial results to account for filtering
       const searchParams = new URLSearchParams({
@@ -348,18 +359,16 @@ export class SerpApiIntegration extends BaseApiIntegration {
       }
 
       const data = response.data as any;
-      
+
       // Log the raw SerpAPI response
-      
+
       // Save raw response to file
       this.saveLogToFile(data, query, 'raw-response');
-      
+
       const shoppingResults = data.shopping_results || [];
 
-      
       // Log the first few shopping results to see the structure
       if (shoppingResults.length > 0) {
-        
         // Save shopping results to file
         this.saveLogToFile(shoppingResults, query, 'shopping-results');
       }
@@ -385,14 +394,12 @@ export class SerpApiIntegration extends BaseApiIntegration {
         (item: any) => !item.immersive_product_page_token
       );
 
-
       // Prioritize products with tokens, then fill with others if needed
       const prioritizedProducts = [
         ...productsWithToken,
         ...productsWithoutToken,
       ];
       const productsToFetch = prioritizedProducts.slice(0, limit);
-
 
       // console.log(
       //   `📡 STEP 2: Fetching immersive product data for ${productsToFetch.length} products...`
@@ -408,12 +415,10 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
       const productDetails = await Promise.all(productDetailsPromises);
 
-
       // STEP 3: Combine shopping results with detailed product data
-      
+
       const products = productsToFetch.map((item: any, index: number) => {
         const details = productDetails[index];
-
 
         // Extract direct retailer links from immersive product data
         let productLink = '';
@@ -487,7 +492,10 @@ export class SerpApiIntegration extends BaseApiIntegration {
             linkSource = 'shopping_product_link';
             isDirectRetailerLink = true;
             // console.log(`🔄 Using shopping product_link: ${productLink.substring(0, 60)}...`);
-          } else if (item.link && this.isValidRetailerLink(item.link, isFashionQuery)) {
+          } else if (
+            item.link &&
+            this.isValidRetailerLink(item.link, isFashionQuery)
+          ) {
             productLink = item.link;
             linkSource = 'shopping_link';
             isDirectRetailerLink = true;
@@ -511,7 +519,6 @@ export class SerpApiIntegration extends BaseApiIntegration {
           }
         }
 
-
         // Extract image
         const productImage = item.thumbnail || item.image || '';
 
@@ -524,7 +531,6 @@ export class SerpApiIntegration extends BaseApiIntegration {
         // Use the best price we found (from sellers or main item)
         const price =
           bestPrice || this.parsePrice(item.extracted_price || item.price) || 0;
-
 
         return {
           name: item.title || `Product ${index + 1}`,
@@ -550,7 +556,7 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
       // Filter out null products (no valid link) and products without images
       // More relaxed filtering - prioritize products with images, allow some without links
-      
+
       const validProducts = products
         .filter((product): product is NonNullable<typeof product> => {
           if (!product) return false; // Skip products that returned null
@@ -567,7 +573,6 @@ export class SerpApiIntegration extends BaseApiIntegration {
           }
         })
         .slice(0, limit);
-
 
       // Save final processed products to file
       this.saveLogToFile(validProducts, query, 'final-products');
@@ -646,7 +651,10 @@ export class SerpApiIntegration extends BaseApiIntegration {
     return `https://${retailerDomain}/search?q=${encodedQuery}`;
   }
 
-  private isValidRetailerLink(link: string, isFashionQuery: boolean = false): boolean {
+  private isValidRetailerLink(
+    link: string,
+    isFashionQuery: boolean = false
+  ): boolean {
     if (!link) return false;
 
     // Check if it's a Google redirect link (we want to avoid these for direct access)
@@ -666,7 +674,7 @@ export class SerpApiIntegration extends BaseApiIntegration {
     if (isFashionQuery) {
       const excludedRetailers = [
         'amazon.com',
-        'walmart.com', 
+        'walmart.com',
         'ebay.com',
         'poshmark.com',
       ];
@@ -677,14 +685,17 @@ export class SerpApiIntegration extends BaseApiIntegration {
 
         // For fashion, exclude only these 4 retailers and allow everything else
         const isExcluded = excludedRetailers.some(
-          (domain) => hostname.includes(domain) || hostname.endsWith('.' + domain)
+          (domain) =>
+            hostname.includes(domain) || hostname.endsWith('.' + domain)
         );
-        
+
         return !isExcluded; // Return true if NOT excluded (allow all other brands/retailers)
       } catch {
         // If URL parsing fails, do a simple string check
         const lowerLink = link.toLowerCase();
-        const isExcluded = excludedRetailers.some((domain) => lowerLink.includes(domain));
+        const isExcluded = excludedRetailers.some((domain) =>
+          lowerLink.includes(domain)
+        );
         return !isExcluded;
       }
     }

@@ -42,9 +42,14 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
 
   constructor() {
     const apiKey = process.env.REAL_SEARCH_RAPID_API || 'no-key-configured';
-    super('https://real-time-product-search.p.rapidapi.com', apiKey, 'realtime-search', 30000);
+    super(
+      'https://real-time-product-search.p.rapidapi.com',
+      apiKey,
+      'realtime-search',
+      30000
+    );
     this.rapidApiHost = 'real-time-product-search.p.rapidapi.com';
-    
+
     // Ensure logs directory exists on initialization
     this.ensureLogsDirectory();
   }
@@ -60,7 +65,10 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         console.log(`📁 Created Realtime Search logs directory: ${logsDir}`);
       }
     } catch (error) {
-      console.error('❌ Failed to create Realtime Search logs directory:', error);
+      console.error(
+        '❌ Failed to create Realtime Search logs directory:',
+        error
+      );
     }
   }
 
@@ -78,7 +86,7 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
   private saveLogToFile(logData: any, query: string, type: string): void {
     try {
       const logsDir = path.join(process.cwd(), 'logs', 'realtime-search');
-      
+
       // Ensure directory exists (double-check)
       if (!fs.existsSync(logsDir)) {
         fs.mkdirSync(logsDir, { recursive: true });
@@ -94,7 +102,7 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         timestamp,
         query,
         type,
-        data: logData
+        data: logData,
       };
 
       fs.writeFileSync(filepath, JSON.stringify(logEntry, null, 2));
@@ -116,11 +124,16 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
       console.log(`🔍 Realtime Search: Starting search for "${query}"`);
 
       if (!this.apiKey || this.apiKey === 'no-key-configured') {
-        const errorMsg = 'Real-Time Search RapidAPI key not configured. Skipping search.';
+        const errorMsg =
+          'Real-Time Search RapidAPI key not configured. Skipping search.';
         console.warn('⚠️ Realtime Search API:', errorMsg);
-        
-        this.saveLogToFile({ error: errorMsg, apiKey: 'not-configured' }, query, 'search-error');
-        
+
+        this.saveLogToFile(
+          { error: errorMsg, apiKey: 'not-configured' },
+          query,
+          'search-error'
+        );
+
         return {
           success: false,
           error: errorMsg,
@@ -153,16 +166,25 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         }
       });
 
-      console.log(`📡 Realtime Search: Making API request with params:`, cleanParams);
+      console.log(
+        `📡 Realtime Search: Making API request with params:`,
+        cleanParams
+      );
 
-      const response = await this.makeRequest(`/search-light-v2?${urlParams.toString()}`);
+      const response = await this.makeRequest(
+        `/search-light-v2?${urlParams.toString()}`
+      );
 
       // Save raw response
       this.saveLogToFile(response, query, 'api-response');
 
       if (!response.success) {
         console.warn('⚠️ Realtime Search API request failed:', response.error);
-        this.saveLogToFile({ error: response.error, success: false }, query, 'api-error');
+        this.saveLogToFile(
+          { error: response.error, success: false },
+          query,
+          'api-error'
+        );
         return {
           success: false,
           error: response.error || 'Realtime Search API request failed',
@@ -171,24 +193,30 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
       }
 
       const data = response.data as any;
-      
+
       // Extract products from response
       let products: RealtimeProduct[] = [];
-      
+
       if (data && data.data && data.data.products) {
         products = data.data.products;
       } else if (data && data.products) {
         products = data.products;
       }
 
-      console.log(`📥 Realtime Search: Received ${products.length} products for "${query}"`);
+      console.log(
+        `📥 Realtime Search: Received ${products.length} products for "${query}"`
+      );
 
       // Save products data
       this.saveLogToFile(products, query, 'products');
 
       if (!Array.isArray(products) || products.length === 0) {
         const errorMsg = 'No products found from Realtime Search API';
-        this.saveLogToFile({ error: errorMsg, products: [], rawData: data }, query, 'no-products-error');
+        this.saveLogToFile(
+          { error: errorMsg, products: [], rawData: data },
+          query,
+          'no-products-error'
+        );
         return {
           success: false,
           error: errorMsg,
@@ -196,7 +224,9 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         };
       }
 
-      console.log(`✅ Realtime Search: Successfully found ${products.length} products`);
+      console.log(
+        `✅ Realtime Search: Successfully found ${products.length} products`
+      );
       return {
         success: true,
         data: products,
@@ -205,7 +235,14 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
     } catch (error) {
       const errorMsg = `Realtime Search error: ${error instanceof Error ? error.message : 'Unknown error'}`;
       console.error('❌ Realtime Search:', errorMsg);
-      this.saveLogToFile({ error: errorMsg, stack: error instanceof Error ? error.stack : undefined }, query, 'search-exception');
+      this.saveLogToFile(
+        {
+          error: errorMsg,
+          stack: error instanceof Error ? error.stack : undefined,
+        },
+        query,
+        'search-exception'
+      );
       return {
         success: false,
         error: errorMsg,
@@ -270,7 +307,9 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         productId: realtimeProduct.product_id,
         storeName: realtimeProduct.store_name,
         storeFavicon: realtimeProduct.store_favicon,
-        originalPrice: realtimeProduct.original_price ? this.parsePrice(realtimeProduct.original_price) : null,
+        originalPrice: realtimeProduct.original_price
+          ? this.parsePrice(realtimeProduct.original_price)
+          : null,
         onSale: realtimeProduct.on_sale,
         discountPercent: realtimeProduct.discount_percent || '',
         shipping: realtimeProduct.shipping,

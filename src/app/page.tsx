@@ -446,78 +446,79 @@ export default function Home() {
 
             {/* Group products by source */}
             {(() => {
-                const sourceConfig: any = {
-                  serpapi: {
-                    label: 'Google Shopping (SerpAPI)',
-                    emoji: '🛒',
-                    color: 'text-green-600',
-                    borderColor: 'border-green-200',
-                    description: 'Products from Google Shopping via SerpAPI',
-                  },
-                  rainforest: {
-                    label: 'Amazon',
-                    emoji: '📦',
-                    color: 'text-orange-600',
-                    borderColor: 'border-orange-200',
-                    description: 'Products from Amazon',
-                  },
-                  ebay: {
-                    label: 'eBay',
-                    emoji: '🏪',
-                    color: 'text-blue-600',
-                    borderColor: 'border-blue-200',
-                    description: 'Products from eBay',
-                  },
-                  poshmark: {
-                    label: 'Poshmark (Scraped)',
-                    emoji: '👗',
-                    color: 'text-pink-600',
-                    borderColor: 'border-pink-200',
-                    description: 'Fashion items scraped from Poshmark',
-                  },
-                  farfetch: {
-                    label: 'Farfetch (Scraped)',
-                    emoji: '✨',
-                    color: 'text-purple-600',
-                    borderColor: 'border-purple-200',
-                    description: 'Luxury fashion items scraped from Farfetch',
-                  },
-                  etsy: {
-                    label: 'Etsy',
-                    emoji: '🎨',
-                    color: 'text-yellow-600',
-                    borderColor: 'border-yellow-200',
-                    description: 'Handmade and unique items from Etsy',
-                  },
-                  'realtime-search': {
-                    label: 'Real-Time Search',
-                    emoji: '⚡',
-                    color: 'text-cyan-600',
-                    borderColor: 'border-cyan-200',
-                    description: 'Real-time product search from multiple retailers',
-                  },
-                  target: {
-                    label: 'Target',
-                    emoji: '🎯',
-                    color: 'text-red-600',
-                    borderColor: 'border-red-200',
-                    description: 'Products from Target',
-                  },
-                  sephora: {
-                    label: 'Sephora',
-                    emoji: '💄',
-                    color: 'text-black',
-                    borderColor: 'border-black',
-                    description: 'Beauty products from Sephora',
-                  },
-                  scraped: {
-                    label: 'Scraped Products',
-                    emoji: '🔍',
-                    color: 'text-indigo-600',
-                    borderColor: 'border-indigo-200',
-                    description: 'Products scraped from various sources',
-                  },
-                };
+              const sourceConfig: any = {
+                serpapi: {
+                  label: 'Google Shopping (SerpAPI)',
+                  emoji: '🛒',
+                  color: 'text-green-600',
+                  borderColor: 'border-green-200',
+                  description: 'Products from Google Shopping via SerpAPI',
+                },
+                rainforest: {
+                  label: 'Amazon',
+                  emoji: '📦',
+                  color: 'text-orange-600',
+                  borderColor: 'border-orange-200',
+                  description: 'Products from Amazon',
+                },
+                ebay: {
+                  label: 'eBay',
+                  emoji: '🏪',
+                  color: 'text-blue-600',
+                  borderColor: 'border-blue-200',
+                  description: 'Products from eBay',
+                },
+                poshmark: {
+                  label: 'Poshmark (Scraped)',
+                  emoji: '👗',
+                  color: 'text-pink-600',
+                  borderColor: 'border-pink-200',
+                  description: 'Fashion items scraped from Poshmark',
+                },
+                farfetch: {
+                  label: 'Farfetch (Scraped)',
+                  emoji: '✨',
+                  color: 'text-purple-600',
+                  borderColor: 'border-purple-200',
+                  description: 'Luxury fashion items scraped from Farfetch',
+                },
+                etsy: {
+                  label: 'Etsy',
+                  emoji: '🎨',
+                  color: 'text-yellow-600',
+                  borderColor: 'border-yellow-200',
+                  description: 'Handmade and unique items from Etsy',
+                },
+                'realtime-search': {
+                  label: 'Real-Time Search',
+                  emoji: '⚡',
+                  color: 'text-cyan-600',
+                  borderColor: 'border-cyan-200',
+                  description:
+                    'Real-time product search from multiple retailers',
+                },
+                target: {
+                  label: 'Target',
+                  emoji: '🎯',
+                  color: 'text-red-600',
+                  borderColor: 'border-red-200',
+                  description: 'Products from Target',
+                },
+                sephora: {
+                  label: 'Sephora',
+                  emoji: '💄',
+                  color: 'text-black',
+                  borderColor: 'border-black',
+                  description: 'Beauty products from Sephora',
+                },
+                scraped: {
+                  label: 'Scraped Products',
+                  emoji: '🔍',
+                  color: 'text-indigo-600',
+                  borderColor: 'border-indigo-200',
+                  description: 'Products scraped from various sources',
+                },
+              };
 
               // Group products by source
               const groupedProducts = products.reduce((acc: any, product) => {
@@ -764,7 +765,9 @@ export default function Home() {
                 Discover Amazing Products
               </h3>
               <p className="text-lg text-gray-600 mb-8 max-w-lg mx-auto">
-                Intelligent product search that automatically detects fashion vs. general queries and searches the most relevant sources in parallel for real-time results.
+                Intelligent product search that automatically detects fashion
+                vs. general queries and searches the most relevant sources in
+                parallel for real-time results.
               </p>
 
               <div className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-xl p-6 mb-8">
@@ -792,7 +795,8 @@ export default function Home() {
               </div>
 
               <div className="text-sm text-gray-500">
-                Powered by AI-driven search • Parallel API processing • Real-time streaming results
+                Powered by AI-driven search • Parallel API processing •
+                Real-time streaming results
               </div>
             </div>
           </div>

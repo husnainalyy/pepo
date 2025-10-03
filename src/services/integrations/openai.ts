@@ -535,9 +535,9 @@ Return ONLY a JSON object with this exact format:
           .trim()
           .replace(/```json\s*/g, '')
           .replace(/```\s*/g, '');
-        
+
         const parsed = JSON.parse(cleanContent);
-        
+
         return {
           success: true,
           data: parsed.isFashion === true,
@@ -546,17 +546,54 @@ Return ONLY a JSON object with this exact format:
       } catch (parseError) {
         // Fallback to simple keyword detection
         const fashionKeywords = [
-          'shirt', 'dress', 'pants', 'jacket', 'coat', 'sweater', 'cardigan',
-          'jeans', 'skirt', 'shorts', 'shoes', 'boots', 'sneakers', 'heels',
-          'sandals', 'bag', 'purse', 'handbag', 'backpack', 'wallet', 'suit',
-          'blazer', 'tuxedo', 'gown', 'leather', 'denim', 'silk', 'cotton',
-          'wool', 'clothing', 'apparel', 'fashion', 'outfit', 'style', 'jewelry',
-          'watch', 'bracelet', 'necklace', 'ring', 'earrings', 'sunglasses'
+          'shirt',
+          'dress',
+          'pants',
+          'jacket',
+          'coat',
+          'sweater',
+          'cardigan',
+          'jeans',
+          'skirt',
+          'shorts',
+          'shoes',
+          'boots',
+          'sneakers',
+          'heels',
+          'sandals',
+          'bag',
+          'purse',
+          'handbag',
+          'backpack',
+          'wallet',
+          'suit',
+          'blazer',
+          'tuxedo',
+          'gown',
+          'leather',
+          'denim',
+          'silk',
+          'cotton',
+          'wool',
+          'clothing',
+          'apparel',
+          'fashion',
+          'outfit',
+          'style',
+          'jewelry',
+          'watch',
+          'bracelet',
+          'necklace',
+          'ring',
+          'earrings',
+          'sunglasses',
         ];
-        
+
         const lowerQuery = query.toLowerCase();
-        const isFashion = fashionKeywords.some(keyword => lowerQuery.includes(keyword));
-        
+        const isFashion = fashionKeywords.some((keyword) =>
+          lowerQuery.includes(keyword)
+        );
+
         return {
           success: true,
           data: isFashion,
@@ -575,11 +612,13 @@ Return ONLY a JSON object with this exact format:
   /**
    * Generate SerpAPI keywords for fashion queries (luxury/moderate/cheap tiers)
    */
-  async generateFashionKeywords(query: string): Promise<ApiResponse<{
-    luxury: string[];
-    moderate: string[];
-    cheap: string[];
-  }>> {
+  async generateFashionKeywords(query: string): Promise<
+    ApiResponse<{
+      luxury: string[];
+      moderate: string[];
+      cheap: string[];
+    }>
+  > {
     try {
       const response = await this.openai.chat.completions.create({
         model: 'gpt-4o',
@@ -626,19 +665,23 @@ Each array should have exactly 10 keywords.`,
           .trim()
           .replace(/```json\s*/g, '')
           .replace(/```\s*/g, '');
-        
+
         const parsed = JSON.parse(cleanContent);
-        
+
         // Ensure we have the right structure
         if (!parsed.luxury || !parsed.moderate || !parsed.cheap) {
           throw new Error('Invalid response structure');
         }
-        
+
         return {
           success: true,
           data: {
-            luxury: Array.isArray(parsed.luxury) ? parsed.luxury.slice(0, 10) : [],
-            moderate: Array.isArray(parsed.moderate) ? parsed.moderate.slice(0, 10) : [],
+            luxury: Array.isArray(parsed.luxury)
+              ? parsed.luxury.slice(0, 10)
+              : [],
+            moderate: Array.isArray(parsed.moderate)
+              ? parsed.moderate.slice(0, 10)
+              : [],
             cheap: Array.isArray(parsed.cheap) ? parsed.cheap.slice(0, 10) : [],
           },
           source: this.source,
@@ -656,7 +699,7 @@ Each array should have exactly 10 keywords.`,
             `${query} designer collection`,
             `${query} luxury fashion`,
             `${query} high fashion`,
-            `${query} designer style`
+            `${query} designer style`,
           ],
           moderate: [
             `${query} mid range`,
@@ -668,7 +711,7 @@ Each array should have exactly 10 keywords.`,
             `${query} standard quality`,
             `${query} reliable brand`,
             `${query} mid price`,
-            `${query} quality fashion`
+            `${query} quality fashion`,
           ],
           cheap: [
             `${query} budget`,
@@ -680,10 +723,10 @@ Each array should have exactly 10 keywords.`,
             `${query} value`,
             `${query} economical`,
             `${query} low price`,
-            `${query} budget brand`
-          ]
+            `${query} budget brand`,
+          ],
         };
-        
+
         return {
           success: true,
           data: fallbackKeywords,
