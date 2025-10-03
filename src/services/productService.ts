@@ -11,6 +11,7 @@ import { PerplexityIntegration } from './integrations/perplexity';
 import { ScrapingBeeIntegration } from './integrations/scrapingbee';
 import { EtsyApiIntegration } from './integrations/etsy';
 import { RealtimeSearchIntegration } from './integrations/realtimeSearch';
+import { BraveSearchIntegration } from './integrations/brave';
 import { Product, SearchParams, ApiResponse } from '@/types/product';
 
 export class ProductService {
@@ -26,6 +27,7 @@ export class ProductService {
   public scrapingbee: ScrapingBeeIntegration;
   public etsy: EtsyApiIntegration;
   public realtimeSearch: RealtimeSearchIntegration;
+  public brave: BraveSearchIntegration;
 
   constructor() {
     this.openai = new OpenAIIntegration();
@@ -40,6 +42,7 @@ export class ProductService {
     this.scrapingbee = new ScrapingBeeIntegration();
     this.etsy = new EtsyApiIntegration();
     this.realtimeSearch = new RealtimeSearchIntegration();
+    this.brave = new BraveSearchIntegration();
   }
 
   /**
@@ -144,12 +147,15 @@ export class ProductService {
           Math.min(limit, 15),
           this.openai
         ),
+
+        // Brave Search for additional fashion products (10-20 products, 5+ per type)
+        this.brave.searchWithBrandTargeting(params.query, 20),
       ];
 
       const results = await Promise.allSettled(apiPromises);
 
       results.forEach((result, index) => {
-        const apiNames = ['poshmark', 'rainforest', 'ebay', 'etsy', 'serpapi'];
+        const apiNames = ['poshmark', 'rainforest', 'ebay', 'etsy', 'serpapi', 'brave'];
         const apiName = apiNames[index];
 
         if (
@@ -198,12 +204,14 @@ export class ProductService {
           Math.min(limit, 15),
           this.openai
         ),
+        // Brave Search for additional products (10-20 products, 5+ per type)
+        this.brave.searchProducts(params.query, 20),
       ];
 
       const results = await Promise.allSettled(apiPromises);
 
       results.forEach((result, index) => {
-        const apiNames = ['rainforest', 'ebay', 'target', 'etsy', 'serpapi'];
+        const apiNames = ['rainforest', 'ebay', 'target', 'etsy', 'serpapi', 'brave'];
         const apiName = apiNames[index];
 
         if (

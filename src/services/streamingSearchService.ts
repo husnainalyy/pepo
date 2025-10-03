@@ -5,6 +5,7 @@ import { PoshmarkApiIntegration } from './integrations/poshmark';
 import { FarfetchApiIntegration } from './integrations/farfetch';
 import { EtsyApiIntegration } from './integrations/etsy';
 import { RealtimeSearchIntegration } from './integrations/realtimeSearch';
+import { BraveSearchIntegration } from './integrations/brave';
 
 export interface StreamingSearchResult {
   type:
@@ -33,6 +34,7 @@ export class StreamingSearchService {
   private farfetch: FarfetchApiIntegration;
   private etsy: EtsyApiIntegration;
   private realtimeSearch: RealtimeSearchIntegration;
+  private brave: BraveSearchIntegration;
 
   constructor() {
     this.productService = new ProductService();
@@ -41,6 +43,7 @@ export class StreamingSearchService {
     this.farfetch = new FarfetchApiIntegration();
     this.etsy = new EtsyApiIntegration();
     this.realtimeSearch = new RealtimeSearchIntegration();
+    this.brave = new BraveSearchIntegration();
   }
 
   /**
@@ -242,6 +245,32 @@ export class StreamingSearchService {
         yield {
           type: 'products',
           source: 'etsy',
+          products: normalizedProducts,
+          count: normalizedProducts.length,
+        };
+      }
+
+      // Step 3.5: Get Brave Search results - show immediately
+      yield {
+        type: 'api_progress',
+        message: 'Searching Brave for additional products...',
+        source: 'brave',
+      };
+
+      const braveResult = await this.brave.searchWithBrandTargeting(
+        params.query,
+        20
+      );
+
+      if (braveResult.success && braveResult.data) {
+        const normalizedProducts = this.productService.normalizeProducts(
+          braveResult.data,
+          'brave'
+        );
+        allProducts.push(...normalizedProducts);
+        yield {
+          type: 'products',
+          source: 'brave',
           products: normalizedProducts,
           count: normalizedProducts.length,
         };
@@ -484,6 +513,38 @@ export class StreamingSearchService {
           type: 'error',
           source: 'target',
           error: targetResult.error || 'Target API call failed',
+        };
+      }
+
+      // Step 5: Get Brave Search results - show immediately
+      yield {
+        type: 'api_progress',
+        message: 'Searching Brave for additional products...',
+        source: 'brave',
+      };
+
+      const braveResult = await this.brave.searchProducts(
+        params.query,
+        20
+      );
+
+      if (braveResult.success && braveResult.data) {
+        const normalizedProducts = this.productService.normalizeProducts(
+          braveResult.data,
+          'brave'
+        );
+        allProducts.push(...normalizedProducts);
+        yield {
+          type: 'products',
+          source: 'brave',
+          products: normalizedProducts,
+          count: normalizedProducts.length,
+        };
+      } else {
+        yield {
+          type: 'error',
+          source: 'brave',
+          error: braveResult.error || 'Brave API call failed',
         };
       }
 
