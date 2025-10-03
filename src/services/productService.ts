@@ -9,6 +9,8 @@ import { TargetApiIntegration } from './integrations/target';
 import { SephoraApiIntegration } from './integrations/sephora';
 import { PerplexityIntegration } from './integrations/perplexity';
 import { ScrapingBeeIntegration } from './integrations/scrapingbee';
+import { EtsyApiIntegration } from './integrations/etsy';
+import { RealtimeSearchIntegration } from './integrations/realtimeSearch';
 import { Product, SearchParams, ApiResponse } from '@/types/product';
 
 export class ProductService {
@@ -22,6 +24,8 @@ export class ProductService {
   public sephora: SephoraApiIntegration;
   public perplexity: PerplexityIntegration;
   public scrapingbee: ScrapingBeeIntegration;
+  public etsy: EtsyApiIntegration;
+  public realtimeSearch: RealtimeSearchIntegration;
 
   constructor() {
     this.openai = new OpenAIIntegration();
@@ -34,52 +38,48 @@ export class ProductService {
     this.sephora = new SephoraApiIntegration();
     this.perplexity = new PerplexityIntegration();
     this.scrapingbee = new ScrapingBeeIntegration();
+    this.etsy = new EtsyApiIntegration();
+    this.realtimeSearch = new RealtimeSearchIntegration();
   }
 
   /**
-   * Main search method that uses only SerpAPI for now
+   * Main search method with new intelligent strategy
    */
   async searchProducts(params: SearchParams): Promise<ApiResponse<Product[]>> {
     try {
-      console.log('🔍 Starting product search with SerpAPI...');
+      console.log('🔍 Starting intelligent product search...');
 
-      // Only use SerpAPI for now
-      const serpApiResult = await this.serpapi.searchProducts(
-        params.query,
-        Math.min(params.limit || 8, 8)
-      );
+      // Step 1: Detect if query is fashion-related using OpenAI
+      const fashionDetection = await this.openai.detectFashionQuery(params.query);
+      const isFashion = fashionDetection.success ? fashionDetection.data : false;
 
-      if (!serpApiResult.success) {
-        console.error(
-          '❌ ProductService: SerpAPI search failed:',
-          serpApiResult.error
-        );
+      console.log(`🧠 Query analysis: ${isFashion ? 'Fashion-related' : 'Non-fashion'} query`);
+
+      let allProducts: Product[] = [];
+
+      if (isFashion) {
+        // Fashion query strategy
+        console.log('👗 Using fashion search strategy...');
+        allProducts = await this.searchFashionProducts(params);
+      } else {
+        // Non-fashion query strategy
+        console.log('🛍️ Using general product search strategy...');
+        allProducts = await this.searchGeneralProducts(params);
+      }
+
+      if (allProducts.length === 0) {
         return {
           success: false,
-          error: `SerpAPI Error: ${serpApiResult.error}`,
-          source: 'serpapi',
+          error: 'No products found from any source',
+          source: 'product_service',
         };
       }
 
-      // Process SerpAPI results
-      const serpProducts = ProductNormalizationService.normalizeProducts(
-        serpApiResult.data || [],
-        'serpapi'
-      );
-
-      if (serpProducts.length === 0) {
-        return {
-          success: false,
-          error: 'No products found from SerpAPI',
-          source: 'serpapi',
-        };
-      }
-
-      console.log(`✅ Found ${serpProducts.length} products from SerpAPI`);
+      console.log(`✅ Found ${allProducts.length} total products`);
 
       // Apply filters
       const filteredProducts = ProductNormalizationService.filterByPriceRange(
-        serpProducts,
+        allProducts,
         params.minPrice,
         params.maxPrice
       );
@@ -97,7 +97,7 @@ export class ProductService {
       return {
         success: true,
         data: finalProducts,
-        source: 'serpapi',
+        source: 'multi_api',
       };
     } catch (error) {
       console.error('Product search error:', error);
@@ -108,6 +108,97 @@ export class ProductService {
         source: 'product_service',
       };
     }
+  }
+
+  /**
+   * Search strategy for fashion-related queries
+   */
+  private async searchFashionProducts(params: SearchParams): Promise<Product[]> {
+    const allProducts: Product[] = [];
+    const limit = Math.min(params.limit || 50, 50);
+
+    try {
+      // Parallel API calls for fashion
+      const apiPromises = [
+        // Poshmark (primary fashion source)
+        this.poshmark.searchProducts(params.query, Math.min(limit, 15)),
+        
+        // Limited Amazon and eBay (10 products each)
+        this.rainforest.searchProducts(params.query, 10),
+        this.ebay.searchProducts(params.query, 10),
+        
+        // Etsy for handmade/unique fashion items
+        this.etsy.searchProducts(params.query, Math.min(limit, 15)),
+        
+        // SerpAPI with fashion keywords
+        this.serpapi.searchProducts(params.query, Math.min(limit, 15), this.openai),
+      ];
+
+      const results = await Promise.allSettled(apiPromises);
+
+      results.forEach((result, index) => {
+        const apiNames = ['poshmark', 'rainforest', 'ebay', 'etsy', 'serpapi'];
+        const apiName = apiNames[index];
+
+        if (result.status === 'fulfilled' && result.value.success && result.value.data) {
+          const normalizedProducts = ProductNormalizationService.normalizeProducts(
+            result.value.data,
+            apiName
+          );
+          allProducts.push(...normalizedProducts);
+          console.log(`✅ ${apiName}: ${normalizedProducts.length} products`);
+        } else {
+          console.warn(`⚠️ ${apiName}: ${result.status === 'fulfilled' ? result.value.error : 'Failed'}`);
+        }
+      });
+
+    } catch (error) {
+      console.error('❌ Fashion search error:', error);
+    }
+
+    return allProducts;
+  }
+
+  /**
+   * Search strategy for non-fashion queries
+   */
+  private async searchGeneralProducts(params: SearchParams): Promise<Product[]> {
+    const allProducts: Product[] = [];
+    const limit = Math.min(params.limit || 50, 50);
+
+    try {
+      // Parallel API calls for non-fashion (exclude Farfetch and Poshmark)
+      const apiPromises = [
+        this.rainforest.searchProducts(params.query, Math.min(limit, 15)),
+        this.ebay.searchProducts(params.query, Math.min(limit, 15)),
+        this.target.searchProducts(params.query, Math.min(limit, 15)),
+        this.etsy.searchProducts(params.query, Math.min(limit, 15)),
+        this.serpapi.searchProducts(params.query, Math.min(limit, 15), this.openai),
+      ];
+
+      const results = await Promise.allSettled(apiPromises);
+
+      results.forEach((result, index) => {
+        const apiNames = ['rainforest', 'ebay', 'target', 'etsy', 'serpapi'];
+        const apiName = apiNames[index];
+
+        if (result.status === 'fulfilled' && result.value.success && result.value.data) {
+          const normalizedProducts = ProductNormalizationService.normalizeProducts(
+            result.value.data,
+            apiName
+          );
+          allProducts.push(...normalizedProducts);
+          console.log(`✅ ${apiName}: ${normalizedProducts.length} products`);
+        } else {
+          console.warn(`⚠️ ${apiName}: ${result.status === 'fulfilled' ? result.value.error : 'Failed'}`);
+        }
+      });
+
+    } catch (error) {
+      console.error('❌ General search error:', error);
+    }
+
+    return allProducts;
   }
 
   /**

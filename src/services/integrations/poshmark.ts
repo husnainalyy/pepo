@@ -21,6 +21,10 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
       ...config.headers,
       'x-rapidapi-key': this.apiKey,
       'x-rapidapi-host': this.rapidApiHost,
+      // Some providers require a User-Agent; add a standard one to avoid 403/2052
+      'User-Agent':
+        config.headers?.['User-Agent'] ||
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
     };
   }
 
@@ -29,7 +33,7 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
    */
   async getPoshmarkUrls(
     query: string,
-    limit = 30
+    limit = 40
   ): Promise<ApiResponse<Array<{ url: string }>>> {
     try {
       if (
@@ -91,10 +95,22 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
       }
 
       // Extract just the URLs
-      const urls = poshmarkItems
+      // Extract, validate and dedupe URLs
+      const rawUrls: string[] = poshmarkItems
+        .filter((item: any) => !!item?.url)
+        .map((item: any) => String(item.url));
+
+      const seen = new Set<string>();
+      const urls = rawUrls
+        .map((u) => this.normalizePoshmarkUrl(u))
+        .filter((u) => {
+          if (!u || !this.isValidPoshmarkUrl(u)) return false;
+          if (seen.has(u)) return false;
+          seen.add(u);
+          return true;
+        })
         .slice(0, limit)
-        .filter((item: any) => item.url)
-        .map((item: any) => ({ url: item.url }));
+        .map((u) => ({ url: u }));
 
       return {
         success: true,
@@ -108,6 +124,54 @@ export class PoshmarkApiIntegration extends BaseApiIntegration {
         error: errorMsg,
         source: this.source,
       };
+    }
+  }
+
+  private normalizePoshmarkUrl(input: string): string {
+    try {
+      const url = new URL(input);
+      // Only allow poshmark domains
+      if (!/\.poshmark\.com$/.test(url.hostname) && url.hostname !== 'poshmark.com') {
+        return '';
+      }
+      // Remove tracking/query params
+      url.search = '';
+      url.hash = '';
+      return url.toString();
+    } catch (_) {
+      return '';
+    }
+  }
+
+  private isValidPoshmarkUrl(input: string): boolean {
+    try {
+      const url = new URL(input);
+      const path = url.pathname.toLowerCase();
+      // Exclude search/category/listing pages without item ID
+      const isCategory =
+        path.includes('/category/') ||
+        path.startsWith('/search') ||
+        path.startsWith('/browse') ||
+        path.endsWith('/closet') ||
+        path.includes('/listings') ||
+        path.endsWith('/shop') ||
+        path.endsWith('/women') ||
+        path.endsWith('/men') ||
+        path.endsWith('/kids');
+
+      if (isCategory) return false;
+
+      // Accept concrete item patterns
+      const productPatterns = [
+        /^\/listing\/[a-z0-9\-]+\/[0-9a-f]{8,}$/i, // /listing/gucci-jacket/63fd... (hex ids)
+        /^\/listing\/[a-z0-9\-]+$/i, // /listing/gucci-jacket
+        /^\/listings\/[0-9a-f]{8,}$/i, // /listings/63fd...
+        /^\/v\/[a-z0-9\-]+\/[0-9a-f]{8,}$/i, // /v/gucci-jacket/63fd...
+      ];
+
+      return productPatterns.some((re) => re.test(path));
+    } catch (_) {
+      return false;
     }
   }
 

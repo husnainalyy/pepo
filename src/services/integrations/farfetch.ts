@@ -1,15 +1,46 @@
 import { BaseApiIntegration } from './base';
 import { ApiResponse } from '@/types/product';
+import { ScrapingBeeIntegration } from './scrapingbee';
+import fs from 'fs';
+import path from 'path';
 
 export class FarfetchApiIntegration extends BaseApiIntegration {
   private rapidApiHost: string;
+  private scrapingbee: ScrapingBeeIntegration;
 
   constructor() {
     const apiKey = process.env.RAPIDAPI_KEY || 'no-key-configured';
-
-    // RapidAPI Farfetch endpoint
     super('https://farfetch-data.p.rapidapi.com', apiKey, 'farfetch', 30000);
     this.rapidApiHost = 'farfetch-data.p.rapidapi.com';
+    this.scrapingbee = new ScrapingBeeIntegration();
+  }
+
+  /**
+   * Save log data to file
+   */
+  private saveLogToFile(logData: any, query: string, type: string): void {
+    try {
+      const logsDir = path.join(process.cwd(), 'logs', 'farfetch');
+      if (!fs.existsSync(logsDir)) {
+        fs.mkdirSync(logsDir, { recursive: true });
+      }
+
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const filename = `farfetch-${type}-${query.replace(/[^a-zA-Z0-9]/g, '-')}-${timestamp}.json`;
+      const filepath = path.join(logsDir, filename);
+
+      const logEntry = {
+        timestamp: new Date().toISOString(),
+        query,
+        type,
+        data: logData
+      };
+
+      fs.writeFileSync(filepath, JSON.stringify(logEntry, null, 2));
+      console.log(`📁 Farfetch log saved: ${filename}`);
+    } catch (error) {
+      console.error('❌ Failed to save Farfetch log:', error);
+    }
   }
 
   protected addAuthentication(config: any): void {
@@ -21,16 +52,23 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
     };
   }
 
-  async searchProducts(query: string, limit = 20): Promise<ApiResponse<any[]>> {
+  /**
+   * Get product IDs from Farfetch using RapidAPI search
+   */
+  async getFarfetchProductIds(
+    query: string,
+    limit = 40
+  ): Promise<ApiResponse<Array<{ productId: string }>>> {
     try {
-      if (
-        !this.apiKey ||
-        this.apiKey === 'your_farfetch_rapidapi_key_here' ||
-        this.apiKey === 'no-key-configured'
-      ) {
-        const errorMsg =
-          'Farfetch RapidAPI key not configured or inactive. Skipping Farfetch search.';
+      console.log(`🔍 Farfetch: Starting product ID search for "${query}" (limit: ${limit})`);
+
+      if (!this.apiKey || this.apiKey === 'no-key-configured') {
+        const errorMsg = 'RapidAPI key not configured. Skipping Farfetch search.';
         console.warn('⚠️ Farfetch API:', errorMsg);
+        
+        // Save error log
+        this.saveLogToFile({ error: errorMsg, apiKey: 'not-configured' }, query, 'product-id-search-error');
+        
         return {
           success: false,
           error: errorMsg,
@@ -38,60 +76,57 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
         };
       }
 
-      // RapidAPI Farfetch search endpoint with improved parameters
+      // RapidAPI Farfetch search endpoint - using search.php with proper parameters
       const searchParams = new URLSearchParams({
         keyword: query,
         page: '1',
+        sort: 'relevance',
         country: 'US',
         currency: 'USD',
-        sort: 'relevance', // Sort by relevance for better results
-        view: '180', // Request more products to filter from
       });
+
+      console.log(`📡 Farfetch: Making RapidAPI search request with params:`, Object.fromEntries(searchParams));
 
       const response = await this.makeRequest(
         `/search.php?${searchParams.toString()}`
       );
 
+      // Save raw response
+      this.saveLogToFile(response, query, 'rapidapi-search-response');
+
       if (!response.success) {
-        const errorMsg = `Farfetch API request failed: ${response.error}`;
-        console.warn('⚠️ Farfetch API:', errorMsg);
-
-        // If it's a permission/subscription error, provide helpful message
-        if (
-          response.error?.includes('forbidden') ||
-          response.error?.includes('permission')
-        ) {
-          console.warn(
-            '⚠️ Farfetch API: Check your RapidAPI subscription at https://rapidapi.com/datascraper/api/farfetch-data'
-          );
-        }
-
+        console.warn('⚠️ Farfetch API request failed:', response.error);
+        this.saveLogToFile({ error: response.error, success: false }, query, 'rapidapi-search-error');
         return {
           success: false,
-          error: errorMsg,
+          error: response.error || 'Farfetch RapidAPI request failed',
           source: this.source,
         };
       }
 
       const data = response.data as any;
+      
+      // Farfetch API returns data in structure: data[0].entries[]
+      let products = [];
+      if (Array.isArray(data) && data.length > 0 && data[0].entries) {
+        products = data[0].entries;
+      } else if (data.products || data.items || data.results) {
+        products = data.products || data.items || data.results || [];
+      }
+      
+      // If it's a single product, wrap it in an array
+      if (data && !Array.isArray(products) && typeof products === 'object') {
+        products = [products];
+      }
 
-      // Farfetch API returns products in data.products.entries
-      const farfetchItems =
-        data?.products?.entries || data?.data?.products?.entries || [];
+      console.log(`📥 Farfetch: Received ${products.length} products from RapidAPI search for "${query}"`);
 
-      console.log(
-        '🔍 Farfetch: Found',
-        Array.isArray(farfetchItems) ? farfetchItems.length : 0,
-        'products'
-      );
+      // Save products data
+      this.saveLogToFile(products, query, 'rapidapi-search-products');
 
-      if (!Array.isArray(farfetchItems)) {
-        console.warn('⚠️ Farfetch: Response data is not an array:', {
-          dataType: typeof farfetchItems,
-          dataKeys: farfetchItems ? Object.keys(farfetchItems) : [],
-        });
-
-        const errorMsg = `Unexpected response format from Farfetch API`;
+      if (!Array.isArray(products) || products.length === 0) {
+        const errorMsg = 'No products found from Farfetch RapidAPI search';
+        this.saveLogToFile({ error: errorMsg, products: [], rawData: data }, query, 'no-products-error');
         return {
           success: false,
           error: errorMsg,
@@ -99,9 +134,22 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
         };
       }
 
-      if (farfetchItems.length === 0) {
-        const errorMsg = 'No Farfetch items found for this query';
-        console.warn('⚠️ Farfetch:', errorMsg);
+      // Extract product IDs from products
+      const productIds = products
+        .slice(0, limit)
+        .map((product: any) => ({
+          productId: product.id || product.product_id || product.productId || '',
+        }))
+        .filter((item: any) => item.productId && item.productId.toString().trim() !== '');
+
+      console.log(`🔗 Farfetch: Extracted ${productIds.length} product IDs from ${products.length} products`);
+
+      // Save extracted product IDs
+      this.saveLogToFile(productIds, query, 'extracted-product-ids');
+
+      if (productIds.length === 0) {
+        const errorMsg = 'No valid product IDs found from Farfetch RapidAPI';
+        this.saveLogToFile({ error: errorMsg, productIds: [] }, query, 'no-product-ids-error');
         return {
           success: false,
           error: errorMsg,
@@ -109,117 +157,15 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
         };
       }
 
-      // Convert Farfetch API results to our product format
-      const products = farfetchItems
-        .slice(0, limit * 2) // Get more products to filter for relevance
-        .map((item: any, index: number) => {
-          // Extract price - Farfetch may have different price structures
-          const price =
-            item.priceInfo?.formattedFinalPrice ||
-            item.price?.price_original ||
-            item.price?.price_retail ||
-            item.price?.formattedPrice ||
-            item.price ||
-            0;
-
-          // 🔥 IMPROVED: Extract HIGH-RESOLUTION image
-          const imageUrl = this.getHighResImage(item);
-
-          // Extract brand
-          const brand =
-            item.brand?.name ||
-            item.brandName ||
-            item.brand_name ||
-            item.brand ||
-            this.extractBrand(item.name || item.shortDescription || '');
-
-          // Extract colors and sizes if available
-          const color = item.color?.name || item.color || '';
-          const sizes = item.sizes?.length
-            ? `${item.sizes.length} sizes available`
-            : '';
-
-          // Build description
-          let description = brand !== 'Unknown' ? `By ${brand}` : '';
-          if (color) description += `${description ? ' • ' : ''}${color}`;
-          if (sizes) description += `${description ? ' • ' : ''}${sizes}`;
-          if (item.shortDescription)
-            description += `${description ? ' • ' : ''}${item.shortDescription}`;
-
-          // 🔥 IMPROVED: Calculate relevance score
-          const relevanceScore = this.calculateRelevance(item, query);
-
-          return {
-            name:
-              item.name ||
-              item.shortDescription ||
-              `Farfetch Item ${index + 1}`,
-            description: description || 'Luxury fashion item from Farfetch',
-            category: this.categorizeProduct(query),
-            price: this.parsePrice(price),
-            brand: brand,
-            link:
-              item.url ||
-              item.productUrl ||
-              item.link ||
-              `https://www.farfetch.com`,
-            image: imageUrl,
-            rating: 0, // Farfetch doesn't provide ratings in API
-            reviews: 0,
-            source: 'farfetch',
-            rawData: {
-              brand: brand,
-              color: color,
-              sizes: sizes,
-              retailer: 'Farfetch',
-              linkSource: 'farfetch_direct',
-              isDirectRetailerLink: true,
-              retailerName: 'Farfetch',
-              relevanceScore: relevanceScore, // Add relevance score
-              originalData: item, // Keep original for debugging
-            },
-          };
-        });
-
-      // 🔥 IMPROVED: Filter by relevance and sort
-      const validProducts = products
-        .filter((product) => {
-          const hasImage = product.image && product.image.trim() !== '';
-          const hasLink = product.link && product.link.trim() !== '';
-          const hasValidLink = hasLink && product.link.includes('farfetch.com');
-          const hasPrice = product.price > 0;
-          const isRelevant = (product.rawData.relevanceScore || 0) > 0.3; // Only keep relevant items
-
-          return hasImage && hasValidLink && hasPrice && isRelevant;
-        })
-        .sort((a, b) => {
-          // Sort by relevance score (best matches first)
-          const scoreA = a.rawData.relevanceScore || 0;
-          const scoreB = b.rawData.relevanceScore || 0;
-          return scoreB - scoreA;
-        })
-        .slice(0, limit); // Take top N after sorting
-
-      console.log(
-        `✅ Farfetch: Sending ${validProducts.length} products to frontend`
-      );
-
-      if (validProducts.length === 0) {
-        return {
-          success: false,
-          error: 'No Farfetch items found with valid images, links, and prices',
-          source: this.source,
-        };
-      }
-
+      console.log(`✅ Farfetch: Found ${productIds.length} valid product IDs from RapidAPI`);
       return {
         success: true,
-        data: validProducts,
+        data: productIds,
         source: this.source,
       };
     } catch (error) {
-      const errorMsg = `Farfetch API error: ${error instanceof Error ? error.message : 'Unknown error'}`;
-      console.error('❌ Farfetch API:', errorMsg);
+      const errorMsg = `Farfetch product ID extraction error: ${error instanceof Error ? error.message : 'Unknown error'}`;
+      this.saveLogToFile({ error: errorMsg, stack: error instanceof Error ? error.stack : undefined }, query, 'product-id-extraction-exception');
       return {
         success: false,
         error: errorMsg,
@@ -228,222 +174,222 @@ export class FarfetchApiIntegration extends BaseApiIntegration {
     }
   }
 
-  private parsePrice(priceStr: string | number | undefined): number {
-    if (!priceStr) return 0;
 
-    if (typeof priceStr === 'number') {
-      return priceStr;
+  async searchProducts(query: string, limit = 20): Promise<ApiResponse<any[]>> {
+    try {
+      console.log(`🔍 Farfetch: Starting product search for "${query}" (limit: ${limit})`);
+
+      if (!this.apiKey || this.apiKey === 'no-key-configured') {
+        const errorMsg = 'RapidAPI key not configured. Skipping Farfetch search.';
+        console.warn('⚠️ Farfetch API:', errorMsg);
+        
+        // Save error log
+        this.saveLogToFile({ error: errorMsg, apiKey: 'not-configured' }, query, 'product-search-error');
+        
+        return {
+          success: false,
+          error: errorMsg,
+          source: this.source,
+        };
+      }
+
+      // Step 1: Get product IDs from search
+      console.log(`📡 Farfetch: Getting product IDs from RapidAPI search...`);
+      const productIdsResponse = await this.getFarfetchProductIds(query, limit);
+      
+      if (!productIdsResponse.success || !productIdsResponse.data) {
+        const errorMsg = productIdsResponse.error || 'Failed to get Farfetch product IDs from RapidAPI';
+        console.error('❌ Farfetch:', errorMsg);
+        this.saveLogToFile({ error: errorMsg, productIdsResponse }, query, 'product-ids-fetch-error');
+        return {
+          success: false,
+          error: errorMsg,
+          source: this.source,
+        };
+      }
+
+      const productIds = productIdsResponse.data;
+      console.log(`🔍 Farfetch: Starting to get details for ${productIds.length} products using RapidAPI product details...`);
+
+      // Save product IDs to process
+      this.saveLogToFile(productIds, query, 'product-ids-to-process');
+
+      // Get product details for each ID using RapidAPI product.php endpoint
+      const products = [];
+      const batchSize = 5; // Process in small batches
+      const totalBatches = Math.ceil(productIds.length / batchSize);
+
+      console.log(`📦 Farfetch: Processing ${totalBatches} batches of ${batchSize} product IDs each`);
+
+      for (let i = 0; i < productIds.length; i += batchSize) {
+        const batch = productIds.slice(i, i + batchSize);
+        const batchNumber = Math.floor(i / batchSize) + 1;
+        
+        console.log(`🔄 Farfetch: Processing batch ${batchNumber}/${totalBatches} (${batch.length} product IDs)`);
+        
+        const batchPromises = batch.map(async (item, index) => {
+          try {
+            console.log(`🔍 Farfetch: Getting details for product ${i + index + 1}/${productIds.length}: ID ${item.productId}`);
+            
+            // Use RapidAPI product details endpoint
+            const productParams = new URLSearchParams({
+              product_id: item.productId,
+              country: 'US',
+              currency: 'USD',
+            });
+
+            const response = await this.makeRequest(
+              `/product.php?${productParams.toString()}`
+            );
+
+            // Save individual product details response
+            this.saveLogToFile({
+              productId: item.productId,
+              batchNumber,
+              index: i + index + 1,
+              response
+            }, query, `product-details-batch-${batchNumber}-item-${i + index + 1}`);
+
+            if (response.success && response.data) {
+              const productData = response.data as any;
+              
+              const product = {
+                name: productData.name || productData.title || 'Farfetch Product',
+                description: productData.description || productData.short_description || '',
+                category: 'Fashion',
+                price: this.parsePrice(productData.price || productData.sale_price || productData.original_price || '0'),
+                brand: productData.brand || productData.designer || 'Farfetch',
+                link: productData.url || productData.product_url || `https://www.farfetch.com/shopping/item/${item.productId}`,
+                image: productData.image || productData.images?.[0] || productData.thumbnail || '',
+                rating: this.parseRating(productData.rating || productData.average_rating || '0'),
+                reviews: this.parseReviews(productData.reviews_count || productData.review_count || '0'),
+                source: 'farfetch',
+                rawData: {
+                  productId: item.productId,
+                  designer: productData.brand || productData.designer || 'Farfetch',
+                  retailer: 'Farfetch',
+                  linkSource: 'farfetch_api',
+                  isDirectRetailerLink: true,
+                  retailerName: 'Farfetch',
+                  originalPrice: this.parsePrice(productData.original_price || '0'),
+                  salePrice: this.parsePrice(productData.sale_price || '0'),
+                  discount: productData.discount || '',
+                  availability: productData.availability || 'in_stock',
+                },
+              };
+              
+              console.log(`✅ Farfetch: Successfully got product details: ${product.name} - $${product.price}`);
+              return product;
+            } else {
+              console.log(`❌ Farfetch: Failed to get product details for ID ${item.productId}: ${response.error || 'Unknown error'}`);
+              return null;
+            }
+          } catch (error) {
+            console.error(`❌ Farfetch: Error getting product details for ID ${item.productId}:`, error);
+            this.saveLogToFile({
+              productId: item.productId,
+              error: error instanceof Error ? error.message : 'Unknown error',
+              batchNumber
+            }, query, `product-details-error-batch-${batchNumber}`);
+            return null;
+          }
+        });
+
+        const batchResults = await Promise.all(batchPromises);
+        const validProducts = batchResults.filter(product => product !== null);
+        products.push(...validProducts);
+
+        console.log(`📦 Farfetch: Batch ${batchNumber}/${totalBatches} completed - ${validProducts.length} products processed`);
+
+        // Save batch results
+        this.saveLogToFile({
+          batchNumber,
+          totalBatches,
+          batchSize: batch.length,
+          validProducts: validProducts.length,
+          products: validProducts
+        }, query, `batch-results-${batchNumber}`);
+
+        // Small delay between batches
+        if (i + batchSize < productIds.length) {
+          console.log(`⏳ Farfetch: Waiting 1 second before next batch...`);
+          await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+      }
+
+      console.log(`📊 Farfetch: Product details processing completed - ${products.length} total products found`);
+
+      // Save final results
+      this.saveLogToFile({
+        totalProducts: products.length,
+        totalProductIds: productIds.length,
+        successRate: `${((products.length / productIds.length) * 100).toFixed(1)}%`,
+        products
+      }, query, 'final-results');
+
+      if (products.length === 0) {
+        const errorMsg = 'No valid products found after processing Farfetch product details';
+        console.error('❌ Farfetch:', errorMsg);
+        this.saveLogToFile({ error: errorMsg, productIds: productIds.length }, query, 'no-products-final');
+        return {
+          success: false,
+          error: errorMsg,
+          source: this.source,
+        };
+      }
+
+      console.log(`✅ Farfetch: Successfully processed ${products.length} products using RapidAPI product details API`);
+      return {
+        success: true,
+        data: products,
+        source: this.source,
+      };
+    } catch (error) {
+      const errorMsg = `Farfetch search error: ${error instanceof Error ? error.message : 'Unknown error'}`;
+      console.error('❌ Farfetch:', errorMsg);
+      this.saveLogToFile({ error: errorMsg, stack: error instanceof Error ? error.stack : undefined }, query, 'search-exception');
+      return {
+        success: false,
+        error: errorMsg,
+        source: this.source,
+      };
     }
+  }
 
-    // Handle various price formats
-    const cleaned = priceStr.replace(/[$,]/g, '');
-    const match = cleaned.match(/(\d+\.?\d*)/);
-    if (match) {
-      return parseFloat(match[1]);
+  /**
+   * Parse price from string to number
+   */
+  private parsePrice(price: string | number): number {
+    if (typeof price === 'number') return price;
+    if (typeof price === 'string') {
+      const cleaned = price.replace(/[^0-9.-]/g, '');
+      const parsed = parseFloat(cleaned);
+      return isNaN(parsed) ? 0 : parsed;
     }
     return 0;
   }
 
-  private extractBrand(title: string): string {
-    const commonBrands = [
-      'Gucci',
-      'Prada',
-      'Louis Vuitton',
-      'Chanel',
-      'Balenciaga',
-      'Saint Laurent',
-      'Versace',
-      'Dolce & Gabbana',
-      'Fendi',
-      'Givenchy',
-      'Valentino',
-      'Bottega Veneta',
-      'Burberry',
-      'Alexander McQueen',
-      'Off-White',
-      'Dior',
-      'Celine',
-      'Loewe',
-      'Nanushka',
-      'Acne Studios',
-      'The Row',
-      'Loro Piana',
-      'Brunello Cucinelli',
-      'Rick Owens',
-      'Maison Margiela',
-      'Jacquemus',
-      'Stone Island',
-      'Moncler',
-    ];
-
-    for (const brand of commonBrands) {
-      if (title.toLowerCase().includes(brand.toLowerCase())) {
-        return brand;
-      }
+  /**
+   * Parse rating from string to number
+   */
+  private parseRating(rating: string | number): number {
+    if (typeof rating === 'number') return rating;
+    if (typeof rating === 'string') {
+      const parsed = parseFloat(rating);
+      return isNaN(parsed) ? 0 : parsed;
     }
-
-    return 'Unknown';
+    return 0;
   }
 
-  private categorizeProduct(query: string): string {
-    const lowerQuery = query.toLowerCase();
-
-    if (
-      lowerQuery.includes('dress') ||
-      lowerQuery.includes('gown') ||
-      lowerQuery.includes('skirt')
-    ) {
-      return 'Dresses & Skirts';
-    } else if (
-      lowerQuery.includes('jacket') ||
-      lowerQuery.includes('coat') ||
-      lowerQuery.includes('blazer')
-    ) {
-      return 'Outerwear';
-    } else if (
-      lowerQuery.includes('shoe') ||
-      lowerQuery.includes('sneaker') ||
-      lowerQuery.includes('boot') ||
-      lowerQuery.includes('heel') ||
-      lowerQuery.includes('sandal')
-    ) {
-      return 'Shoes';
-    } else if (
-      lowerQuery.includes('bag') ||
-      lowerQuery.includes('purse') ||
-      lowerQuery.includes('handbag') ||
-      lowerQuery.includes('backpack') ||
-      lowerQuery.includes('tote')
-    ) {
-      return 'Bags';
-    } else if (
-      lowerQuery.includes('jewelry') ||
-      lowerQuery.includes('necklace') ||
-      lowerQuery.includes('bracelet') ||
-      lowerQuery.includes('earring') ||
-      lowerQuery.includes('ring')
-    ) {
-      return 'Jewelry';
-    } else if (
-      lowerQuery.includes('shirt') ||
-      lowerQuery.includes('blouse') ||
-      lowerQuery.includes('top') ||
-      lowerQuery.includes('tee') ||
-      lowerQuery.includes('sweater')
-    ) {
-      return 'Tops';
-    } else if (
-      lowerQuery.includes('pant') ||
-      lowerQuery.includes('jean') ||
-      lowerQuery.includes('trouser')
-    ) {
-      return 'Bottoms';
-    } else if (
-      lowerQuery.includes('watch') ||
-      lowerQuery.includes('sunglasses') ||
-      lowerQuery.includes('scarf') ||
-      lowerQuery.includes('belt') ||
-      lowerQuery.includes('hat')
-    ) {
-      return 'Accessories';
-    } else {
-      return 'Luxury Fashion';
+  /**
+   * Parse reviews count from string to number
+   */
+  private parseReviews(reviews: string | number): number {
+    if (typeof reviews === 'number') return reviews;
+    if (typeof reviews === 'string') {
+      const parsed = parseInt(reviews);
+      return isNaN(parsed) ? 0 : parsed;
     }
-  }
-
-  // 🔥 NEW: Get highest resolution image available
-  private getHighResImage(item: any): string {
-    // Try different image sources in order of quality
-    // Farfetch API may return images in different formats
-
-    // Option 1: Try to get the largest image from images array
-    if (Array.isArray(item.images) && item.images.length > 0) {
-      // Some APIs have size variants like 'large', 'xlarge', 'original'
-      const largeImage =
-        item.images[0]?.largeUrl ||
-        item.images[0]?.xlUrl ||
-        item.images[0]?.large ||
-        item.images[0]?.url_large ||
-        item.images[0]?.url;
-
-      if (largeImage) {
-        // If URL contains size parameters, try to maximize them
-        return this.upscaleImageUrl(largeImage);
-      }
-    }
-
-    // Option 2: Check for dedicated image fields
-    const imageUrl =
-      item.imageUrl?.large ||
-      item.image_url?.large ||
-      item.largeImageUrl ||
-      item.image?.url ||
-      item.imageUrl ||
-      item.image_url ||
-      item.thumbnail ||
-      '';
-
-    return this.upscaleImageUrl(imageUrl);
-  }
-
-  // 🔥 NEW: Upscale image URL if it has size parameters
-  private upscaleImageUrl(url: string): string {
-    if (!url) return '';
-
-    // Farfetch images often have size parameters like w=300 or width=300
-    // Replace with larger sizes for better quality
-    let upscaled = url
-      .replace(/[?&]w=\d+/g, '?w=1000') // Width parameter
-      .replace(/[?&]width=\d+/g, '?width=1000')
-      .replace(/[?&]h=\d+/g, '&h=1000') // Height parameter
-      .replace(/[?&]height=\d+/g, '&height=1000')
-      .replace(/[?&]size=\d+/g, '?size=1000')
-      .replace(/_\d+x\d+\./g, '_1000x1000.') // Some use _300x300.jpg format
-      .replace(/\/thumb\//g, '/large/') // Replace thumb directory with large
-      .replace(/\/small\//g, '/large/')
-      .replace(/\/medium\//g, '/large/');
-
-    // Clean up double question marks if any
-    upscaled = upscaled.replace(/\?\?/g, '?').replace(/\?&/g, '?');
-
-    return upscaled;
-  }
-
-  // 🔥 NEW: Calculate how relevant the product is to the search query
-  private calculateRelevance(item: any, query: string): number {
-    const queryLower = query.toLowerCase();
-    const queryWords = queryLower.split(' ').filter((w) => w.length > 2);
-
-    const productName = (item.name || '').toLowerCase();
-    const productDesc = (item.shortDescription || '').toLowerCase();
-    const productBrand = (item.brand?.name || item.brand || '').toLowerCase();
-    const productCategory = (item.category || '').toLowerCase();
-
-    let score = 0;
-
-    // Check if query words appear in product name (highest weight)
-    queryWords.forEach((word) => {
-      if (productName.includes(word)) score += 0.3;
-    });
-
-    // Check if query words appear in description (medium weight)
-    queryWords.forEach((word) => {
-      if (productDesc.includes(word)) score += 0.15;
-    });
-
-    // Check if query words appear in category (medium weight)
-    queryWords.forEach((word) => {
-      if (productCategory.includes(word)) score += 0.1;
-    });
-
-    // Brand match (low weight, but still relevant)
-    queryWords.forEach((word) => {
-      if (productBrand.includes(word)) score += 0.05;
-    });
-
-    // Bonus: Exact phrase match
-    if (productName.includes(queryLower)) score += 0.4;
-
-    return Math.min(score, 1.0); // Cap at 1.0
+    return 0;
   }
 }

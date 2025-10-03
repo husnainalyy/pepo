@@ -482,6 +482,223 @@ Return exactly ${limit} products. NO markdown, NO explanations, ONLY JSON array.
     }
   }
 
+  /**
+   * Detect if a query is fashion-related using OpenAI
+   */
+  async detectFashionQuery(query: string): Promise<ApiResponse<boolean>> {
+    try {
+      const response = await this.openai.chat.completions.create({
+        model: 'gpt-4o',
+        messages: [
+          {
+            role: 'system',
+            content: `You are a fashion categorization assistant. Determine if a search query is related to fashion/clothing/apparel.
+
+Fashion-related queries include:
+- Clothing items (shirts, dresses, pants, jackets, etc.)
+- Accessories (bags, shoes, jewelry, watches, etc.)
+- Fashion brands and designers
+- Style-related terms (outfit, fashion, style, etc.)
+- Materials used in fashion (leather, silk, denim, etc.)
+
+Non-fashion queries include:
+- Electronics, gadgets, tech products
+- Home goods, furniture, appliances
+- Books, media, entertainment
+- Food, beverages, consumables
+- Tools, hardware, automotive
+- Health, beauty, personal care (unless specifically fashion accessories)
+
+Return ONLY a JSON object with this exact format:
+{"isFashion": true/false, "confidence": 0.0-1.0, "reasoning": "brief explanation"}`,
+          },
+          {
+            role: 'user',
+            content: `Is this query fashion-related? "${query}"`,
+          },
+        ],
+        temperature: 0.1,
+        max_tokens: 200,
+      });
+
+      const content = response.choices[0]?.message?.content;
+      if (!content) {
+        return {
+          success: false,
+          error: 'No response content from OpenAI',
+          source: this.source,
+        };
+      }
+
+      try {
+        const cleanContent = content
+          .trim()
+          .replace(/```json\s*/g, '')
+          .replace(/```\s*/g, '');
+        
+        const parsed = JSON.parse(cleanContent);
+        
+        return {
+          success: true,
+          data: parsed.isFashion === true,
+          source: this.source,
+        };
+      } catch (parseError) {
+        // Fallback to simple keyword detection
+        const fashionKeywords = [
+          'shirt', 'dress', 'pants', 'jacket', 'coat', 'sweater', 'cardigan',
+          'jeans', 'skirt', 'shorts', 'shoes', 'boots', 'sneakers', 'heels',
+          'sandals', 'bag', 'purse', 'handbag', 'backpack', 'wallet', 'suit',
+          'blazer', 'tuxedo', 'gown', 'leather', 'denim', 'silk', 'cotton',
+          'wool', 'clothing', 'apparel', 'fashion', 'outfit', 'style', 'jewelry',
+          'watch', 'bracelet', 'necklace', 'ring', 'earrings', 'sunglasses'
+        ];
+        
+        const lowerQuery = query.toLowerCase();
+        const isFashion = fashionKeywords.some(keyword => lowerQuery.includes(keyword));
+        
+        return {
+          success: true,
+          data: isFashion,
+          source: this.source,
+        };
+      }
+    } catch (error) {
+      return {
+        success: false,
+        error: `Failed to detect fashion query: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        source: this.source,
+      };
+    }
+  }
+
+  /**
+   * Generate SerpAPI keywords for fashion queries (luxury/moderate/cheap tiers)
+   */
+  async generateFashionKeywords(query: string): Promise<ApiResponse<{
+    luxury: string[];
+    moderate: string[];
+    cheap: string[];
+  }>> {
+    try {
+      const response = await this.openai.chat.completions.create({
+        model: 'gpt-4o',
+        messages: [
+          {
+            role: 'system',
+            content: `You are a fashion search optimization assistant. Generate 10 search keywords for each price tier that will find unique products on different websites.
+
+For each tier, create keywords that:
+- Target different brands and retailers
+- Use varied terminology and synonyms
+- Include specific product details (colors, materials, styles)
+- Will return products from 30+ different websites when searched
+
+Return ONLY a JSON object with this exact format:
+{
+  "luxury": ["keyword1", "keyword2", ...],
+  "moderate": ["keyword1", "keyword2", ...],
+  "cheap": ["keyword1", "keyword2", ...]
+}
+
+Each array should have exactly 10 keywords.`,
+          },
+          {
+            role: 'user',
+            content: `Generate fashion search keywords for: "${query}"`,
+          },
+        ],
+        temperature: 0.7,
+        max_tokens: 1000,
+      });
+
+      const content = response.choices[0]?.message?.content;
+      if (!content) {
+        return {
+          success: false,
+          error: 'No response content from OpenAI',
+          source: this.source,
+        };
+      }
+
+      try {
+        const cleanContent = content
+          .trim()
+          .replace(/```json\s*/g, '')
+          .replace(/```\s*/g, '');
+        
+        const parsed = JSON.parse(cleanContent);
+        
+        // Ensure we have the right structure
+        if (!parsed.luxury || !parsed.moderate || !parsed.cheap) {
+          throw new Error('Invalid response structure');
+        }
+        
+        return {
+          success: true,
+          data: {
+            luxury: Array.isArray(parsed.luxury) ? parsed.luxury.slice(0, 10) : [],
+            moderate: Array.isArray(parsed.moderate) ? parsed.moderate.slice(0, 10) : [],
+            cheap: Array.isArray(parsed.cheap) ? parsed.cheap.slice(0, 10) : [],
+          },
+          source: this.source,
+        };
+      } catch (parseError) {
+        // Fallback keywords
+        const fallbackKeywords = {
+          luxury: [
+            `${query} luxury designer`,
+            `${query} high end premium`,
+            `${query} designer brand`,
+            `${query} couture fashion`,
+            `${query} luxury brand`,
+            `${query} premium quality`,
+            `${query} designer collection`,
+            `${query} luxury fashion`,
+            `${query} high fashion`,
+            `${query} designer style`
+          ],
+          moderate: [
+            `${query} mid range`,
+            `${query} affordable quality`,
+            `${query} popular brand`,
+            `${query} mainstream fashion`,
+            `${query} quality brand`,
+            `${query} mid tier`,
+            `${query} standard quality`,
+            `${query} reliable brand`,
+            `${query} mid price`,
+            `${query} quality fashion`
+          ],
+          cheap: [
+            `${query} budget`,
+            `${query} cheap affordable`,
+            `${query} low cost`,
+            `${query} discount`,
+            `${query} budget friendly`,
+            `${query} inexpensive`,
+            `${query} value`,
+            `${query} economical`,
+            `${query} low price`,
+            `${query} budget brand`
+          ]
+        };
+        
+        return {
+          success: true,
+          data: fallbackKeywords,
+          source: this.source,
+        };
+      }
+    } catch (error) {
+      return {
+        success: false,
+        error: `Failed to generate fashion keywords: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        source: this.source,
+      };
+    }
+  }
+
   async generateSearchTerms(query: string): Promise<ApiResponse<string[]>> {
     try {
       const response = await this.openai.chat.completions.create({
