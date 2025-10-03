@@ -1,0 +1,604 @@
+{
+  "timestamp": "2025-10-03T23:09:27.962Z",
+  "query": "JBL Tune 510BT Wireless On-Ear Headphones",
+  "type": "immersive-product",
+  "data": {
+    "search_metadata": {
+      "id": "68e057a5f607a91504318075",
+      "status": "Success",
+      "json_endpoint": "https://serpapi.com/searches/3d4711748541314a/68e057a5f607a91504318075.json",
+      "created_at": "2025-10-03 23:09:25 UTC",
+      "processed_at": "2025-10-03 23:09:25 UTC",
+      "google_immersive_product_url": "https://www.google.com/async/oapv?uule=w+CAIQICIaQXVzdGluLFRleGFzLFVuaXRlZCBTdGF0ZXM&yv=3&ei=oFfgaPTSDu2EwbkP55HB-QQ&q=wireless+headphones&gl=us&hl=en&cs=1&async=catalogid:2347064995073400427,gpcid:8923815917477540893,headlineOfferDocid:8980052539253953488,rds:PC_8923815917477540893|PROD_PC_8923815917477540893,imageDocid:14280193152023383946,isp:true,query:wireless%20headphones,mid:576462725722160398,pvt:hg,_fmt:jspb",
+      "raw_html_file": "https://serpapi.com/searches/3d4711748541314a/68e057a5f607a91504318075.html",
+      "prettify_html_file": "https://serpapi.com/searches/3d4711748541314a/68e057a5f607a91504318075.prettify",
+      "total_time_taken": 1.67
+    },
+    "search_parameters": {
+      "engine": "google_immersive_product",
+      "page_token": "eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjM0NzA2NDk5NTA3MzQwMDQyNyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6Ijg5ODAwNTI1MzkyNTM5NTM0ODgiLCJpbWFnZURvY2lkIjoiMTQyODAxOTMxNTIwMjMzODM5NDYiLCJyZHMiOiJQQ184OTIzODE1OTE3NDc3NTQwODkzfFBST0RfUENfODkyMzgxNTkxNzQ3NzU0MDg5MyIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiODkyMzgxNTkxNzQ3NzU0MDg5MyIsIm1pZCI6IjU3NjQ2MjcyNTcyMjE2MDM5OCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIn0="
+    },
+    "product_results": {
+      "thumbnails": [
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQbB79nYQCCX9utdw2JJ4Sg6uU26TRBYBo3B79ipCBU6gGgPcSl8xxMCTHbcUBcyy8bhWE0tRxJU71Z5xhZTiMO1x4Ng3VLs1iJWVINYjRDwTzeiCZhnR1WHA",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSOuIAcdPrMb8uesOqFxs8yq9Q4GMmJC2NOAv5rkI0IetCNqxifstXAnSvT6PSvM2MqAYyjmeqsy2MDcvjWKkVpjowX2vGI1ZeYif8bwTGD-026Pt369ZBsMfI",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS-t-4TsOGHkhsoElJMOi4ciHNciccRxoQIuTpGrVcyZL_KNBJyir_uU0QtMGlBAM7yXoafb1nzotDBZYRpi6KH45zLt9p219eHkQv1-DBn-3PrZljF0EYx",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQKA-WXVvMQZsrtUfStoW4b92hET3lSwx56ROwhk6YkGa-ZeCjAoWR1Xh1kGDsSPYWBlefI6Lf3bwJT3ho0ABDgL-qA6Q7RjdKmWDBRG5OXTrNSTDfR2yYIPw",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTUrXGC5K8Rh-_dz3GzvLdx1gN7lyk0B1lgPiWN5ZQ5xtHZ-d90uuMOLs2SJ8Fu16g4gxQSzIhp4ElcxtYii8ukbGSJq2zlsC5fM3hgwVXrKq_bfYT7H_n26Q",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQIddChIZbHU6YR1xS3gVh7U96VWuoy6KDDcYYkNjnBtIj-P55Msb78dipS9SfMy7eK2JiEAhPQPpXe5MQMceKYPn1VjIT5BLS_PQ3xjXNF_YnqAnFEoEGg2yod",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRt9Fvhu__DQp3OjoygDuvqXk6vjTk4d5hADVxhfW1hT7RZMRfpQSB2s9DZCXY4-LD94aFR4sW953qaCyBHxcokfI1ynTxcOm1F-3SIXMkDqlWKxQzyRQNNtIM",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTBZM0wYZK2fdRYxR4blSkv5xiQmzqODrwK5K1r8d9ZnSdCOCNeG9ntHlot3Mh5kHHsKh9JSGqSISkO9l2tgJ0zr6EmZKmD63CvysOyQnJZ29imIxBYnK2tQA",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSk7Nf40ZybC8SLfiV2W85pzEm2WAwWXjizrZQGQ6pgI0iCM9_M44zJyZiTv12RMB50gD8sUQafrxuHyam_71vhMJ-Erk6kiNWKiue60F4eIb4wk3FXfTQV-g",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRb1E7ZSbEwrloFOS03teEAv0PbYjdHjKegduJlNE3APfPl2t2OuiRs-4y-F0uf1lF92rOcJvSkBCrZBqtPMmGmL6tx0cXgT6S5Z8vKC57TkeNU2X7HZionqQ",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTTCoOrlAb-Kwgllbh6Fw5_-F0tJq90QHjlFPMFWKckzDeZHxhvRX0uLaj1xkHBu4yoIgAWabwVJgSQbDIGRkXj267QzQpXGWm47r14PZM"
+      ],
+      "title": "JBL Tune 510BT Wireless On-Ear Headphones",
+      "brand": "JBL",
+      "reviews": 19700,
+      "rating": 4.4,
+      "price_range": "$28-$40",
+      "stores": [
+        {
+          "name": "JBL",
+          "logo": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.jbl.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.jbl.com/on-ear-headphones/JBLT510BTWHTAM.html",
+          "title": "JBL Tune 510BT Wireless On-Ear Headphones - White",
+          "rating": 4.5,
+          "reviews": 297,
+          "payment_methods": "PayPal, Amazon Pay, Klarna accepted",
+          "tag": "Most popular",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery between Oct 10 – 16",
+            "30-day returns"
+          ],
+          "price": "$49.95",
+          "extracted_price": 49.95,
+          "shipping": "Free",
+          "total": "$49.95",
+          "extracted_total": 49.95
+        },
+        {
+          "name": "Walmart - Seller",
+          "logo": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.walmart.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.walmart.com/ip/JBL-Tune-510BT-Wireless-on-ear-headphones-White/250887552?wmlspartner=wlpa&selectedSellerId=101303177&selectedOfferId=E3C081DB408837BC938BEA37AA894696&conditionGroupCode=1",
+          "title": "Jbl Tune 510bt - Wireless on-ear headphones - Pure Bass. Zero Cables. - White",
+          "payment_methods": "PayPal, Affirm accepted",
+          "tag": "Best price",
+          "details_and_offers": ["In stock online", "Delivery $4.99"],
+          "discount": "27% off",
+          "price": "$35.98",
+          "extracted_price": 35.98,
+          "original_price": "$49.95",
+          "extracted_original_price": 49.95,
+          "shipping": "+ $4.99",
+          "shipping_extracted": 4.99,
+          "total": "$40.97",
+          "extracted_total": 40.97
+        },
+        {
+          "name": "Harman Audio",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.harmanaudio.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.harmanaudio.com/jbl/JBLT510BTWHTAM.html?srsltid=AfmBOopc-4aeZ4LK-2BqX2w6gzEnninHMiggwa6Z7ehvuvy9MjBicMxU9ys",
+          "title": "JBL Tune 510BT Wireless On-Ear headphones - White",
+          "rating": 5,
+          "reviews": 11,
+          "payment_methods": "PayPal, Klarna accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery between Oct 7 – 10",
+            "30-day returns"
+          ],
+          "price": "$49.95",
+          "extracted_price": 49.95,
+          "shipping": "Free",
+          "total": "$49.95",
+          "extracted_total": 49.95
+        }
+      ],
+      "stores_next_page_token": "qIjkj3ica15aklmSk3pT08vJRyGkNC9VwdTQwClEITyzKDUntbhYwT9P1zWxSMEjNTGlICM_L7V4SXF-USbz4ty8fC4AsaYWNw",
+      "about_the_product": {
+        "description": "The Tune 510BT Wireless On-Ear Headphones from JBL are packed with features to give you a complete portable audio experience without the need to interact with your mobile devices. Bluetooth technology lets you stream your favorite music, podcasts, and more through 32mm dynamic drivers. When paired with your smartphone, you can use integrated controls and built-in microphone to take hands-free calls. To give voice commands to Siri or Google Assistant through the mic, simply press the multi-function button to activate them. The Tune 510BT headphones can even automatically switch between devices thanks to multi-point support. Long Battery Life and Quick Charging On a full charge, the Tune 510BT headphones can last for up to 40 hours for multi-day audio entertainment. A full charge only takes 2 hours, but if you're in a rush, a quick 5-minute charge can provide up to 2 hours of playback. Multi-Point Connection With multi-point support, these headphones can pair with two different devices at the same time. This gives you the ability to quickly switch between them when needed. For example, listen to a movie on a tablet, but then automatically switch over to your smartphone to answer a call. Comfortable and Portable With such a long battery life, JBL has ensured the Tune 510BT headphones will be comfortable during long listening sessions by using lightweight materials, a padded headband, and soft ear cushions. The headphones can also be folded, letting you more easily take them with you while traveling or commuting to work.",
+        "features": [
+          {
+            "title": "Fit Style",
+            "value": "On-ear"
+          },
+          {
+            "title": "Recommended Fit",
+            "value": "On-ear"
+          },
+          {
+            "title": "With Earpads",
+            "value": "Yes"
+          },
+          {
+            "title": "Adjustable Headband",
+            "value": "Yes"
+          },
+          {
+            "title": "Ear Pad Material",
+            "value": "soft ear cushions"
+          },
+          {
+            "title": "Sound Output",
+            "value": "Pure Bass Sound"
+          },
+          {
+            "title": "Frequency Response",
+            "value": "20Hz-20kHz"
+          },
+          {
+            "title": "Driver Size",
+            "value": "32 mm"
+          },
+          {
+            "title": "Headphone Driver Technology",
+            "value": "Dynamic"
+          },
+          {
+            "title": "Bass Effects",
+            "value": "Yes"
+          },
+          {
+            "title": "Impedance",
+            "value": "32 ohms"
+          },
+          {
+            "title": "Headphone Sensitivity",
+            "value": "95 dB/mW"
+          },
+          {
+            "title": "Battery Performance",
+            "value": "2 hours (extra with 5-minute recharge), 2 hours (recharge), 40 hours (listen wirelessly)"
+          },
+          {
+            "title": "Max Battery Life",
+            "value": "40 hours"
+          },
+          {
+            "title": "With Rechargeable Battery",
+            "value": "Yes"
+          },
+          {
+            "title": "Recharge Time",
+            "value": "2 hours"
+          },
+          {
+            "title": "With Fast Charge",
+            "value": "Yes"
+          },
+          {
+            "title": "Power Capacity",
+            "value": "450 mAh"
+          },
+          {
+            "title": "With Charging Case",
+            "value": "NO"
+          },
+          {
+            "title": "Microphone Features",
+            "value": "Built-In"
+          },
+          {
+            "title": "Microphone Included",
+            "value": "Yes"
+          },
+          {
+            "title": "Microphones Included",
+            "value": "1"
+          },
+          {
+            "title": "Microphone Mount Type",
+            "value": "on ear cup"
+          },
+          {
+            "title": "Connectivity",
+            "value": "Bluetooth, Wireless"
+          },
+          {
+            "title": "Wireless Type",
+            "value": "Bluetooth"
+          },
+          {
+            "title": "Bluetooth Version",
+            "value": "5.0"
+          },
+          {
+            "title": "Wired Connection",
+            "value": "No"
+          },
+          {
+            "title": "Transmission Range",
+            "value": "10 m"
+          },
+          {
+            "title": "Multipoint Pairing",
+            "value": "Yes"
+          },
+          {
+            "title": "With In-cord Volume Control",
+            "value": "Yes"
+          },
+          {
+            "title": "Style",
+            "value": "On-ear"
+          },
+          {
+            "title": "Earcup Style",
+            "value": "Over the Ear"
+          },
+          {
+            "title": "Weight",
+            "value": "lightweight"
+          },
+          {
+            "title": "Dimensions",
+            "value": "8.98 x 8.74 x 2.09 inches"
+          },
+          {
+            "title": "Headphone Cup Type",
+            "value": "Supra-aural"
+          },
+          {
+            "title": "Material",
+            "value": "Plastic"
+          },
+          {
+            "title": "Depth",
+            "value": "1.89 in"
+          },
+          {
+            "title": "Headband Style",
+            "value": "Adjustable"
+          },
+          {
+            "title": "Height",
+            "value": "8.78 in"
+          },
+          {
+            "title": "Width",
+            "value": "8.78 in"
+          },
+          {
+            "title": "Foldable",
+            "value": "Yes"
+          },
+          {
+            "title": "Water Protection",
+            "value": "Not Water Resistant"
+          },
+          {
+            "title": "Assistant Support",
+            "value": "Google Assistant, Siri, Yes"
+          },
+          {
+            "title": "Remote Control Function",
+            "value": "control sound, manage calls"
+          },
+          {
+            "title": "Recommended Use",
+            "value": "Music"
+          },
+          {
+            "title": "Top Use Cases",
+            "value": "Personal, Wireless use"
+          },
+          {
+            "title": "Typical Users",
+            "value": "Music Lovers"
+          },
+          {
+            "title": "Suitable For",
+            "value": "DJ, Live Monitoring, Studio Monitoring"
+          },
+          {
+            "title": "Noise Canceling",
+            "value": "Yes"
+          },
+          {
+            "title": "Included Accessories",
+            "value": "Type-C USB cable"
+          },
+          {
+            "title": "Special Features",
+            "value": "Bass Effects"
+          },
+          {
+            "title": "Factual Concept Attribute",
+            "value": "Lightweight"
+          },
+          {
+            "title": "Factual Concept Type",
+            "value": "Portability"
+          },
+          {
+            "title": "Release Date",
+            "value": "2021-08-09, Apr 03, 2023"
+          }
+        ]
+      },
+      "top_insights": [
+        {
+          "title": "Sound Quality (Bass, Treble)",
+          "subtitle": "20-20000 Hz, Dynamic Technology, Built-in",
+          "items": [
+            {
+              "key_point": "Good sound quality",
+              "snippet": "The sound quality is also very good. Its noise cancelling feature, perfect bass sound, fast charging & long battery life make it all worth it. Thank you seller",
+              "date": "2y",
+              "source": "lazada.com.ph"
+            },
+            {
+              "key_point": "Good bass",
+              "snippet": "Performance:Deep and Punchy Bass\n\nFor the price, the JBL Tune 520BT is an excellent choice for bass lovers. While it lacks extras like noise cancellation, the",
+              "date": "9mo",
+              "source": "shopee.ph"
+            },
+            {
+              "key_point": "Quality microphone",
+              "snippet": "I use these mostly for phone calls and music. Mic clarity is good and so is sound. Battery life is excellent. For my purposes these are good value for the cost!",
+              "user": "Solegem",
+              "date": "4y",
+              "source": "walmart.ca"
+            },
+            {
+              "key_point": "Good call quality",
+              "snippet": "I love my new headset. Shipped super quick. Well packed. They work great. Good quality sound and good for zoom call as well. Battery lasts for days.",
+              "user": "isa.iza84",
+              "date": "3y",
+              "source": "ebay.com"
+            }
+          ]
+        },
+        {
+          "title": "Battery Life",
+          "subtitle": "40 hr standby run time, 2 hours",
+          "items": [
+            {
+              "key_point": "Long battery life",
+              "snippet": "-battery life seems to be good so far\n-audio quality is about expected\n-they take a C type charger\n-comfortable after a bit\n-blue tooth range is pretty good",
+              "user": "Russ",
+              "date": "2y",
+              "source": "walmart.com"
+            },
+            {
+              "key_point": "Charges quickly",
+              "snippet": "Performance:Goods\nBest Feature:Fast charge long used\nProduct Quality:Goods\n\nGood quality. Sulit bayad and legit. Thanks seller ❤️👌🏿",
+              "user": "seanhipolito",
+              "date": "2y",
+              "source": "shopee.ph"
+            }
+          ]
+        }
+      ],
+      "ratings": [
+        {
+          "stars": 1,
+          "amount": 634
+        },
+        {
+          "stars": 2,
+          "amount": 288
+        },
+        {
+          "stars": 3,
+          "amount": 536
+        },
+        {
+          "stars": 4,
+          "amount": 6932
+        },
+        {
+          "stars": 5,
+          "amount": 11310
+        }
+      ],
+      "reviews_images": [
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRFNNB413K7kAPOwly4KHXMIgMLCNbHiBwFirPZsnjo1sz5wv5RKVbSGjm3YicahD8srQQ71EKBLqh5B4ZMC6AP3a-lOv22-A",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRfqDSTka0_QRqqpk-H4ryWb0J3eKeQeTPOB53SPljFvlwvvTWLSjI2qU9YMl6fKSaTU_rWIrDe-c6BQYD82J9mJTZ2Nqvi_Q",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTL-dAviFbcy0733YpGjNbPMEQ_93cH4W9qEJiHm6OFWwDwm8xTTq-GhIkOLX2UL-i6F3SX5CrDfWCACdQnhLh22u5ZWNPv",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSDS9nJGNCMfg4_zPl-KhZDA34s371EkV8L4sownl3SJaTxQvo9jwDmlClf08hgyIdq5So8xm_FQI9FsvIjGOpsAu9Imt2R",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSnGRwP_EqLHzGPl_-soOKjpU7t6sbDunGeryODcU4DaYy5K8PYlEEGzXy-YfkSBOLH66YIyfGSO1nR_YnhPx7rl7P92fsc",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRo9Tnp87_rBJ7ctUPOcHWwGL8G8t4MVVJpJ4ciou3Hn-n-dLNjY7RRWTUestvQDy2RrHDOh_tfOQksDCvurLoX50l1bpJfag",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTb9Chii3RLMnm9gDVnEcUPj2hWd34B8Lbm0_vu8yIkCG6haaH9Y1huFJmggePw_vcWDnW2mVo2iz7Gb9cOxiyipxyUM5PvDg",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTDwLFdDgRYYDL-WSDGFw_21TxMpQ-i3qxQtOoeDozrLwEqUjyOB06C7fX2vHN8LWQx82V9tckDuCFYROx05x3mo7Xqn2qy7Q",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRxeUj9Iw3hauSUvrWNSzelNBcUlofVjiGVQAiiqLBE3gZNbfn0DLqMR_mxeXclZizpXeMggm6YqKWGiAsa354tse3UHjRM",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSWeHmZc93L7pmA5hLj7KqDsc7g--R48ecxV-hCM1JwfqyM_C3OZrvUq0I5FeTkbAjdJuMHgS9sy-J4zgY23meUh-DgL6VU"
+      ],
+      "user_reviews": [
+        {
+          "text": "First of all, I've been a musician for 40 years. Sound quality and loudness is what I am ultimately looking for. Of course these headphones have great sound especially the bass. Loudness? That's were these fell way short. Also, the cans, (very round muffs), were not only uncomfortable, but also let way to much outside noise in which ultimately ruined the playback experience. As a rule I love most all jbl products. Foremost their speakers! These fell way short of my expectations and I would not recommend buying them. That's just my humble opinion.",
+          "user_name": "James",
+          "source": "walmart.com",
+          "rating": 3,
+          "date": "a month ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK1dnWVxBg_JNlHFd4onOhGYDguOz0FbD7EIViTmO38nfG5CabFtdWYAyIsG4ItT5NfLbg=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "Okay—wouldn't recommend",
+          "text": "These headphones were gifted to me by my dad last January, it's okay. Great sound quality for the most part, however the sound quality gets noticeably worse when on audio calls, I had to connect these phones to my computer and disable the audio channel that the headphones automatically switch to when a call happens, so it wasn't really much of an issue for me since I was able to solve that issue myself. These headphones are quite small, I had to extend them to the largest they could be for it to fit my head, even then they would get very uncomfortable, even a bit painful/irritating on my ears to wear after a few hours. You eventually get used to it after a while of having it though. These headphones lasted me around a year or so, the hinge on the left side of the headphones broke a week ago which sucks. I did like these headphones aside from its flaws. I did look up ways to get it repaired, and apparently it's very common for the hinges on these headphones to break upon seeing other people's experiences with their JBL headphones breaking on Reddit. These headphones are nice however, they're durable (other than the hinges) and I will buy headphones from JBL in the future, just not this model.",
+          "user_name": "gpr7",
+          "source": "JBL",
+          "rating": 3,
+          "date": "4 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK0dKAPCYtDiKpOSbx4Zfv36Jj34d_gkyUV4AkMxjN4QAVE9orAV05PfVGmPRDCghXYdQg=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "Nice but not reliable..",
+          "text": "I liked the sound. construction and material.\nThe sound was not bad;\nBut, it kept disconnecting from Bluetooth.\nTried it on multiple devices ( phones and TVs)\nand had the same issue.\nAnother minor annoyance, was the indicator light:\nToo Faint. Hard to tell whether it was on or off.\nHad to return it; I wanted a replacement but the website doesn't give that option- only gives refund..too bad.",
+          "user_name": "anonymous",
+          "source": "walmart.com",
+          "rating": 3,
+          "date": "6 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK0ANBGGlH-b4vWpGJFwIy1mPnPtU8fc__xiV-15BbSiWjkyzcH3RmV_0AXMs2XPN1JtkQ=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRFNNB413K7kAPOwly4KHXMIgMLCNbHiBwFirPZsnjo1sz5wv5RKVbSGjm3YicahD8srQQ71EKBLqh5B4ZMC6AP3a-lOv22-A",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRfqDSTka0_QRqqpk-H4ryWb0J3eKeQeTPOB53SPljFvlwvvTWLSjI2qU9YMl6fKSaTU_rWIrDe-c6BQYD82J9mJTZ2Nqvi_Q",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTL-dAviFbcy0733YpGjNbPMEQ_93cH4W9qEJiHm6OFWwDwm8xTTq-GhIkOLX2UL-i6F3SX5CrDfWCACdQnhLh22u5ZWNPv"
+          ]
+        },
+        {
+          "text": "Product Quality:Premium Feel!\nPerformance:Good Bass!\nBest Feature:Bass and Comfortability!\n\nI got mine, and here are some of my thoughts on this product!\n\n🎯 Comfortability: 10/10\n🎯 Bass: 9.5/10\n🎯 Background Noise: 8.5/10\n🎯 Audibility Range (Person's POV [Next to You]): 6.5/10\n🎯 Built-In Microphone: 2/10\n\nWoah! All the reviews on this product did not lie at all! The bass on this one is insane! It's so good! I bought this not for everyday use but for traveling use and purposes. I did not regret buying this instead of the JBL 710BT because I noticed the ear pads are leather-type and tend to become hot when worn. I also did not regret I chose the smaller size ear pads and not over-ear pads because I will sweat a lot.\n\nIt's a premium feel and matte finish. I think the ear pads of this headphone will wear out first because it's thin. It might need to change from time to time. All in all, the sound quality and bass are good!",
+          "source": "shopee.ph",
+          "rating": 5,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK10f3_LqMu0EW50k0Emy8v12ycPlM6cnBt-pXseAtmz5-JWv3znN8khztoJ3WxDAmrFOA=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSDS9nJGNCMfg4_zPl-KhZDA34s371EkV8L4sownl3SJaTxQvo9jwDmlClf08hgyIdq5So8xm_FQI9FsvIjGOpsAu9Imt2R",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSnGRwP_EqLHzGPl_-soOKjpU7t6sbDunGeryODcU4DaYy5K8PYlEEGzXy-YfkSBOLH66YIyfGSO1nR_YnhPx7rl7P92fsc",
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRo9Tnp87_rBJ7ctUPOcHWwGL8G8t4MVVJpJ4ciou3Hn-n-dLNjY7RRWTUestvQDy2RrHDOh_tfOQksDCvurLoX50l1bpJfag"
+          ]
+        },
+        {
+          "text": "I was skeptical at first with this shop since they offer the JBL Tune 510BT for only 1,850 pesos and other stores sold them for 2,500 to 3,300 pesos but I trusted the reviews and I'm so glad I did!\n\nI registered them on the JBL website and I immediately checked the audio quality, it's sooo good. Definitely worth the money. The bass goes hard. The battery life is good too. I listen to music and play video games constantly and I've only charged it once so far.\n\nThis is my first time having headphones so I researched well. A lot of people rave about Lenovo/IKF/Rockspace headphones but I understood that JBL is a top brand compared to them.\n\nThe only thing that's not 10/10 perfect for me is the shape of the headband since it's a bit squared off but when my hair is down, I think it's just fine. It's up to preference. Very aesthetic, especially in white!",
+          "source": "shopee.ph",
+          "rating": 5,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK10f3_LqMu0EW50k0Emy8v12ycPlM6cnBt-pXseAtmz5-JWv3znN8khztoJ3WxDAmrFOA=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTb9Chii3RLMnm9gDVnEcUPj2hWd34B8Lbm0_vu8yIkCG6haaH9Y1huFJmggePw_vcWDnW2mVo2iz7Gb9cOxiyipxyUM5PvDg"
+          ]
+        },
+        {
+          "text": "Best Feature:Pure Bass Sound\nProduct Quality:Comfortable for listening sessions\nPerformance:Deep and Punchy Bass\n\nFor the price, the JBL Tune 520BT is an excellent choice for bass lovers. While it lacks extras like noise cancellation, the sound quality and battery life more than make up for it. Highly recommended for anyone looking for affordable, bass-forward wireless headphones! Verdict: 5/5 stars!",
+          "source": "shopee.ph",
+          "rating": 5,
+          "date": "9 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK10f3_LqMu0EW50k0Emy8v12ycPlM6cnBt-pXseAtmz5-JWv3znN8khztoJ3WxDAmrFOA=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTDwLFdDgRYYDL-WSDGFw_21TxMpQ-i3qxQtOoeDozrLwEqUjyOB06C7fX2vHN8LWQx82V9tckDuCFYROx05x3mo7Xqn2qy7Q"
+          ]
+        },
+        {
+          "title": "Headphones review",
+          "text": "I like this product the color is cute, the price is good but there’s only one thing that irritated me and even made me consider returning it, which is the thing around the ears, it’s small it doesn’t cover your full ear I guess the design is very old but I much prefer the bigger earphones as they don’t pressure on the ear itself, and the mic button you can’t put volume down or up or mute and unmute.",
+          "user_name": "h9nno",
+          "source": "jbl.com",
+          "rating": 3,
+          "date": "4 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2An3hT7BPfhL2G8MscO47s18uQUzsSM6kXQn_nydb04J2XEMmGJGWjQXis_hTgmxh0Nw=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRxeUj9Iw3hauSUvrWNSzelNBcUlofVjiGVQAiiqLBE3gZNbfn0DLqMR_mxeXclZizpXeMggm6YqKWGiAsa354tse3UHjRM",
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSWeHmZc93L7pmA5hLj7KqDsc7g--R48ecxV-hCM1JwfqyM_C3OZrvUq0I5FeTkbAjdJuMHgS9sy-J4zgY23meUh-DgL6VU"
+          ]
+        }
+      ],
+      "more_options": [
+        {
+          "title": "JBL On-Ear Headphones Tune 520BT Wireless",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTz-CNuENBqAObIdSP2doPLFFjLfhwTltZJv9-Q7CY4_HHZyo-AVKWzF8FYtgTORX5WdkdLLCtEBNuSa0lVDfQMiHgFkqFnHL3JV0mkf-NVulHw-RXKysWohw",
+          "price": "$59.95",
+          "extracted_price": 59.95,
+          "reviews": 8000,
+          "rating": 4.6,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTE0Mzg2NjUxNTE1MjA1NjcwOTYiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxMTMyNzExMjM0NjY1MjU5MzIwIiwiaW1hZ2VEb2NpZCI6IjM4NjIwMzAzMjY0OTg5Mjc0NDEiLCJyZHMiOiJQQ18xMTUwMDAxNDU2NDM4Njk4ODA0OXxQUk9EX1BDXzExNTAwMDE0NTY0Mzg2OTg4MDQ5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMTUwMDAxNDU2NDM4Njk4ODA0OSIsIm1pZCI6IjU3NjQ2MjUxODU1OTc1NDEzMiIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "Sony WH-CH520 Wireless On-Ear Headphones with Microphone",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRT4fbqeKfDySDo3ntIrAASWNdwO3WQQe0Lq9SzeHmhF0bIipPSstJAClX1m7V9GdJYbQbPLM2eNy_KM3mKqfAuYcdVQXXi",
+          "price": "$49.99",
+          "extracted_price": 49.99,
+          "original_price": "$100",
+          "extracted_original_price": 100,
+          "reviews": 9000,
+          "rating": 4.8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjI5MTgwNDg4MDEwNzE2NDA4NCIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjEzNjcxMDM5OTQ1Mzc4MDk5Mjg1IiwiaW1hZ2VEb2NpZCI6IjEzODE3MjkzNDcyMDYzMzkxMzk5IiwicmRzIjoiUENfNzQ1MTM1OTUwMzk5MjAzMTg3OXxQUk9EX1BDXzc0NTEzNTk1MDM5OTIwMzE4NzkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6Ijc0NTEzNTk1MDM5OTIwMzE4NzkiLCJtaWQiOiI1NzY0NjI0NDYyNjY3OTc5MzAiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Skullcandy Crusher Evo Wireless Over-Ear Headphones",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR6DGdpSRSXvCuX5TYBluzMhKh8ZHiPma06bS5hhaDj0dQHC_vGkXRDkYOV_B6pem8R5ETTpLnFnWnB3pkgr79tr6qbTqb5GqhLQEjTLCaaH-3MExb7nJuuUA",
+          "price": "$64.90",
+          "extracted_price": 64.9,
+          "reviews": 5000,
+          "rating": 4.7,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMzgyNjAxMTU2MTkzMzkwMjg3OSIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjU4NzA3Nzg4OTg4NDY5MjA1MDEiLCJpbWFnZURvY2lkIjoiODc5MTE5ODU1NzQ0NDU5MjE3OSIsInJkcyI6IlBDXzYxNzE4MTY1NjUxMTIwMTc3NjR8UFJPRF9QQ182MTcxODE2NTY1MTEyMDE3NzY0IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiI2MTcxODE2NTY1MTEyMDE3NzY0IiwibWlkIjoiNTc2NDYyNTYxNjIwMTI3ODQ5IiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Marshall Major V Wireless On-Ear Headphones",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT2AK6744-rCDIYYRHaPzO9P8ZYGtEXVz00NGDCzcg8j5vnnCXrTIclOvi0GQSZk411-kJxrK-R7crQLDeI5nrkjj83Rte4X7msVvqG1yu-7WiLN1nLjjh7Xg",
+          "price": "$99.99",
+          "extracted_price": 99.99,
+          "original_price": "$170",
+          "extracted_original_price": 170,
+          "reviews": 2000,
+          "rating": 4.8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTI1OTEzNzc0OTExMTA0NTUxOTgiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxMzM2MTQ2MTQ2Njg4MTE4ODIzOSIsImltYWdlRG9jaWQiOiIxMjg3MzYzMDM4MTkzNTU2OTc3MyIsInJkcyI6IlBDXzE3MDM3NDM4NzE4NDk3MjQ0NTkyfFBST0RfUENfMTcwMzc0Mzg3MTg0OTcyNDQ1OTIiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjE3MDM3NDM4NzE4NDk3MjQ0NTkyIiwibWlkIjoiNTc2NDYyNzgyMzUzMDAwNTY1IiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "JLab Studio 2 Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQR2DIaueCYZhs4Veh-dEPQzXVI8HixZhEfTj53taGi6LVrdmc5QDeFUl0XtsoWFNPJuQhWpCC4BVuYTS2vXbOH6sEYWmj2iFSW8aLL8CkZwl23e_5SCcU6dA",
+          "price": "$29.88",
+          "extracted_price": 29.88,
+          "reviews": 21,
+          "rating": 4.3,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTMzNDAwNTU3NTAwNjMwNzY3NjMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxMTc1NzYyNzQ5MDQ2ODgzODkzNyIsImltYWdlRG9jaWQiOiI4NTU1MTI2MDQzMDc4NTM4Njc0IiwicmRzIjoiUENfMTc5ODI0MjM2MjEyNjgyNTEzNTF8UFJPRF9QQ18xNzk4MjQyMzYyMTI2ODI1MTM1MSIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTc5ODI0MjM2MjEyNjgyNTEzNTEiLCJtaWQiOiI1NzY0NjI4MzQ2OTE0MDc2NzkiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "HyperGear Vibe Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSb9Wr6uqovKlWdA3mPeQQdx7GnF-TiWZf1Zhj20II25YbwnMEVzjVpJWPyhcNQ3hxtvEfQW94W1Y1c8LLUq-CiVI9CPM2tE3v6qQ-dgdK6gSD_PIfPYyQ",
+          "price": "$16.99",
+          "extracted_price": 16.99,
+          "reviews": 26,
+          "rating": 4.5,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY2NDEzODY2NDMwNTMwMDkzOTIiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2MDA5OTI0NDQ3NTg5MzMxODE3IiwiaW1hZ2VEb2NpZCI6IjE1NTA5MzA0MTExODYzMjAyMDk2IiwicmRzIjoiUENfMjU2Mzg2NDczMDg0Mzc0Njk3NXxQUk9EX1BDXzI1NjM4NjQ3MzA4NDM3NDY5NzUiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjI1NjM4NjQ3MzA4NDM3NDY5NzUiLCJtaWQiOiI1NzY0NjI4MDkwMDg1MTE1NDQiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        }
+      ],
+      "variants": [
+        {
+          "title": "Color",
+          "items": [
+            {
+              "name": "Any Color",
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjM0NzA2NDk5NTA3MzQwMDQyNyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6Ijg5ODAwNTI1MzkyNTM5NTM0ODgiLCJpbWFnZURvY2lkIjoiMTQyODAxOTMxNTIwMjMzODM5NDYiLCJyZHMiOiJQQ184OTIzODE1OTE3NDc3NTQwODkzfFBST0RfUENfODkyMzgxNTkxNzQ3NzU0MDg5MyIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiODkyMzgxNTkxNzQ3NzU0MDg5MyIsIm1pZCI6IjU3NjQ2MjcyNTcyMjE2MDM5OCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiIn0%3D"
+            },
+            {
+              "name": "White",
+              "selected": true,
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjM0NzA2NDk5NTA3MzQwMDQyNyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6Ijg5ODAwNTI1MzkyNTM5NTM0ODgiLCJpbWFnZURvY2lkIjoiMTQyODAxOTMxNTIwMjMzODM5NDYiLCJyZHMiOiJQQ184OTIzODE1OTE3NDc3NTQwODkzfFBST0RfUENfODkyMzgxNTkxNzQ3NzU0MDg5MyIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiODkyMzgxNTkxNzQ3NzU0MDg5MyIsIm1pZCI6IjU3NjQ2MjcyNTcyMjE2MDM5OCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiIn0%3D"
+            },
+            {
+              "name": "Blue",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjM0NzA2NDk5NTA3MzQwMDQyNyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6Ijg5ODAwNTI1MzkyNTM5NTM0ODgiLCJpbWFnZURvY2lkIjoiMTQyODAxOTMxNTIwMjMzODM5NDYiLCJyZHMiOiJQQ184OTIzODE1OTE3NDc3NTQwODkzfFBST0RfUENfODkyMzgxNTkxNzQ3NzU0MDg5MyIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiODkyMzgxNTkxNzQ3NzU0MDg5MyIsIm1pZCI6IjU3NjQ2MjcyNTcyMjE2MDM5OCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdnSXp1NW1FTlB1WmcifQ%3D%3D"
+            },
+            {
+              "name": "Black-Z",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjM0NzA2NDk5NTA3MzQwMDQyNyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6Ijg5ODAwNTI1MzkyNTM5NTM0ODgiLCJpbWFnZURvY2lkIjoiMTQyODAxOTMxNTIwMjMzODM5NDYiLCJyZHMiOiJQQ184OTIzODE1OTE3NDc3NTQwODkzfFBST0RfUENfODkyMzgxNTkxNzQ3NzU0MDg5MyIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiODkyMzgxNTkxNzQ3NzU0MDg5MyIsIm1pZCI6IjU3NjQ2MjcyNTcyMjE2MDM5OCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdvSXp1NW1FSTYtLWQwRCJ9"
+            },
+            {
+              "name": "White-Z",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjM0NzA2NDk5NTA3MzQwMDQyNyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6Ijg5ODAwNTI1MzkyNTM5NTM0ODgiLCJpbWFnZURvY2lkIjoiMTQyODAxOTMxNTIwMjMzODM5NDYiLCJyZHMiOiJQQ184OTIzODE1OTE3NDc3NTQwODkzfFBST0RfUENfODkyMzgxNTkxNzQ3NzU0MDg5MyIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiODkyMzgxNTkxNzQ3NzU0MDg5MyIsIm1pZCI6IjU3NjQ2MjcyNTcyMjE2MDM5OCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdvSXp1NW1FTjJJd3UwRCJ9"
+            },
+            {
+              "name": "Blue-Z",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjM0NzA2NDk5NTA3MzQwMDQyNyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6Ijg5ODAwNTI1MzkyNTM5NTM0ODgiLCJpbWFnZURvY2lkIjoiMTQyODAxOTMxNTIwMjMzODM5NDYiLCJyZHMiOiJQQ184OTIzODE1OTE3NDc3NTQwODkzfFBST0RfUENfODkyMzgxNTkxNzQ3NzU0MDg5MyIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiODkyMzgxNTkxNzQ3NzU0MDg5MyIsIm1pZCI6IjU3NjQ2MjcyNTcyMjE2MDM5OCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdvSXp1NW1FUEt6dy0wRCJ9"
+            }
+          ]
+        }
+      ]
+    },
+    "related_searches": [
+      {
+        "query": "jbl wireless headphones",
+        "link": "https://www.google.com/search?q=jbl+wireless+headphones&hl=en&gl=us&cs=1"
+      },
+      {
+        "query": "jbl on-ear headphones on sale",
+        "link": "https://www.google.com/search?q=jbl+on-ear+headphones+on+sale&hl=en&gl=us&cs=1"
+      },
+      {
+        "query": "wireless headphones with google assistant",
+        "link": "https://www.google.com/search?q=wireless+headphones+with+google+assistant&hl=en&gl=us&cs=1"
+      },
+      {
+        "query": "siri compatible noise canceling headphones",
+        "link": "https://www.google.com/search?q=siri+compatible+noise+canceling+headphones&hl=en&gl=us&cs=1"
+      }
+    ]
+  }
+}

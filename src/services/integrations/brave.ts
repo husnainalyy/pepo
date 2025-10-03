@@ -83,12 +83,7 @@ export class BraveSearchIntegration extends BaseApiIntegration {
       throw new Error('BRAVE_API_KEY environment variable is required');
     }
 
-    super(
-      'https://api.search.brave.com/res/v1',
-      apiKey,
-      'Brave Search',
-      15000
-    );
+    super('https://api.search.brave.com/res/v1', apiKey, 'Brave Search', 15000);
   }
 
   protected addAuthentication(config: any): void {
@@ -98,7 +93,10 @@ export class BraveSearchIntegration extends BaseApiIntegration {
     };
   }
 
-  async searchProducts(query: string, count = 20): Promise<ApiResponse<Product[]>> {
+  async searchProducts(
+    query: string,
+    count = 20
+  ): Promise<ApiResponse<Product[]>> {
     try {
       const products: Product[] = [];
       const productsPerType = Math.max(5, Math.floor(count / 4)); // At least 5 per type
@@ -113,8 +111,14 @@ export class BraveSearchIntegration extends BaseApiIntegration {
 
       for (const searchType of searchTypes) {
         try {
-          const searchResults = await this.performSearch(searchType.query, productsPerType);
-          const typedProducts = this.transformToProducts(searchResults, searchType.type);
+          const searchResults = await this.performSearch(
+            searchType.query,
+            productsPerType
+          );
+          const typedProducts = this.transformToProducts(
+            searchResults,
+            searchType.type
+          );
           products.push(...typedProducts);
         } catch (error) {
           console.warn(`Failed to search for ${searchType.type}:`, error);
@@ -124,8 +128,14 @@ export class BraveSearchIntegration extends BaseApiIntegration {
 
       // If we don't have enough products, do a general search
       if (products.length < count) {
-        const generalResults = await this.performSearch(query, count - products.length);
-        const generalProducts = this.transformToProducts(generalResults, 'general');
+        const generalResults = await this.performSearch(
+          query,
+          count - products.length
+        );
+        const generalProducts = this.transformToProducts(
+          generalResults,
+          'general'
+        );
         products.push(...generalProducts);
       }
 
@@ -142,7 +152,10 @@ export class BraveSearchIntegration extends BaseApiIntegration {
     }
   }
 
-  private async performSearch(query: string, count: number): Promise<BraveSearchResult[]> {
+  private async performSearch(
+    query: string,
+    count: number
+  ): Promise<BraveSearchResult[]> {
     const params = {
       q: query,
       count: Math.min(count, 20), // Brave API max is 20 per request
@@ -153,10 +166,13 @@ export class BraveSearchIntegration extends BaseApiIntegration {
       text_format: 'Raw',
     };
 
-    const response = await this.makeRequest<BraveSearchResponse>('/web/search', {
-      method: 'GET',
-      params,
-    });
+    const response = await this.makeRequest<BraveSearchResponse>(
+      '/web/search',
+      {
+        method: 'GET',
+        params,
+      }
+    );
 
     if (!response.success || !response.data) {
       throw new Error(response.error || 'Failed to fetch search results');
@@ -164,7 +180,7 @@ export class BraveSearchIntegration extends BaseApiIntegration {
 
     // Extract results from different sections
     const allResults: BraveSearchResult[] = [];
-    
+
     if (response.data.web?.results) {
       allResults.push(...response.data.web.results);
     }
@@ -178,13 +194,18 @@ export class BraveSearchIntegration extends BaseApiIntegration {
     return allResults.slice(0, count);
   }
 
-  private transformToProducts(results: BraveSearchResult[], category: string): Product[] {
+  private transformToProducts(
+    results: BraveSearchResult[],
+    category: string
+  ): Product[] {
     return results
-      .filter(result => this.isValidProduct(result))
+      .filter((result) => this.isValidProduct(result))
       .map((result, index) => {
         const price = this.extractPrice(result.description || result.title);
         const brand = this.extractBrand(result.title, result.description);
-        const imageUrl = result.thumbnail?.src || this.extractImageFromDescription(result.description);
+        const imageUrl =
+          result.thumbnail?.src ||
+          this.extractImageFromDescription(result.description);
 
         return {
           id: `brave_${Date.now()}_${index}`,
@@ -227,11 +248,11 @@ export class BraveSearchIntegration extends BaseApiIntegration {
 
   private isValidProduct(result: BraveSearchResult): boolean {
     if (!result.title || !result.url) return false;
-    
+
     // Filter out non-product results
     const title = result.title.toLowerCase();
     const description = (result.description || '').toLowerCase();
-    
+
     // Skip if it's clearly not a product
     const nonProductKeywords = [
       'wikipedia',
@@ -251,9 +272,9 @@ export class BraveSearchIntegration extends BaseApiIntegration {
       'how to',
       'tutorial',
     ];
-    
-    return !nonProductKeywords.some(keyword => 
-      title.includes(keyword) || description.includes(keyword)
+
+    return !nonProductKeywords.some(
+      (keyword) => title.includes(keyword) || description.includes(keyword)
     );
   }
 
@@ -267,57 +288,81 @@ export class BraveSearchIntegration extends BaseApiIntegration {
 
   private extractPrice(text: string): number {
     if (!text) return 0;
-    
+
     // Look for price patterns
     const priceRegex = /\$(\d+(?:\.\d{2})?)/g;
     const matches = text.match(priceRegex);
-    
+
     if (matches && matches.length > 0) {
-      const prices = matches.map(match => parseFloat(match.replace('$', '')));
+      const prices = matches.map((match) => parseFloat(match.replace('$', '')));
       return Math.max(...prices); // Return highest price found
     }
-    
+
     return 0;
   }
 
   private extractBrand(title: string, description: string): string {
     const text = `${title} ${description}`.toLowerCase();
-    
+
     // Check all brand tiers
     const allBrands = [
       ...this.fashionBrands.luxury,
       ...this.fashionBrands.normal,
       ...this.fashionBrands.cheap,
     ];
-    
+
     for (const brand of allBrands) {
       if (text.includes(brand.toLowerCase())) {
         return brand;
       }
     }
-    
+
     return 'Unknown';
   }
 
   private categorizeProduct(title: string, description: string): string {
     const text = `${title} ${description}`.toLowerCase();
-    
-    if (text.includes('shirt') || text.includes('blouse') || text.includes('top')) {
+
+    if (
+      text.includes('shirt') ||
+      text.includes('blouse') ||
+      text.includes('top')
+    ) {
       return 'tops';
-    } else if (text.includes('pants') || text.includes('jeans') || text.includes('trousers')) {
+    } else if (
+      text.includes('pants') ||
+      text.includes('jeans') ||
+      text.includes('trousers')
+    ) {
       return 'bottoms';
     } else if (text.includes('dress') || text.includes('gown')) {
       return 'dresses';
-    } else if (text.includes('shoes') || text.includes('sneakers') || text.includes('boots')) {
+    } else if (
+      text.includes('shoes') ||
+      text.includes('sneakers') ||
+      text.includes('boots')
+    ) {
       return 'footwear';
-    } else if (text.includes('bag') || text.includes('purse') || text.includes('handbag')) {
+    } else if (
+      text.includes('bag') ||
+      text.includes('purse') ||
+      text.includes('handbag')
+    ) {
       return 'bags';
-    } else if (text.includes('jewelry') || text.includes('necklace') || text.includes('ring')) {
+    } else if (
+      text.includes('jewelry') ||
+      text.includes('necklace') ||
+      text.includes('ring')
+    ) {
       return 'jewelry';
-    } else if (text.includes('makeup') || text.includes('cosmetic') || text.includes('skincare')) {
+    } else if (
+      text.includes('makeup') ||
+      text.includes('cosmetic') ||
+      text.includes('skincare')
+    ) {
       return 'beauty';
     }
-    
+
     return 'accessories';
   }
 
@@ -331,20 +376,37 @@ export class BraveSearchIntegration extends BaseApiIntegration {
   private extractTags(title: string, description: string): string[] {
     const text = `${title} ${description}`.toLowerCase();
     const tags: string[] = [];
-    
+
     const tagKeywords = [
-      'vintage', 'new', 'sale', 'discount', 'limited', 'exclusive',
-      'premium', 'luxury', 'affordable', 'trendy', 'classic',
-      'casual', 'formal', 'party', 'work', 'everyday',
-      'summer', 'winter', 'spring', 'fall', 'seasonal',
+      'vintage',
+      'new',
+      'sale',
+      'discount',
+      'limited',
+      'exclusive',
+      'premium',
+      'luxury',
+      'affordable',
+      'trendy',
+      'classic',
+      'casual',
+      'formal',
+      'party',
+      'work',
+      'everyday',
+      'summer',
+      'winter',
+      'spring',
+      'fall',
+      'seasonal',
     ];
-    
-    tagKeywords.forEach(keyword => {
+
+    tagKeywords.forEach((keyword) => {
       if (text.includes(keyword)) {
         tags.push(keyword);
       }
     });
-    
+
     return tags;
   }
 
@@ -359,7 +421,7 @@ export class BraveSearchIntegration extends BaseApiIntegration {
 
   private removeDuplicates(products: Product[]): Product[] {
     const seen = new Set<string>();
-    return products.filter(product => {
+    return products.filter((product) => {
       const key = `${product.title}_${product.brand}_${product.price}`;
       if (seen.has(key)) {
         return false;
@@ -370,21 +432,27 @@ export class BraveSearchIntegration extends BaseApiIntegration {
   }
 
   // Method to search with brand targeting
-  async searchWithBrandTargeting(query: string, count = 20): Promise<ApiResponse<Product[]>> {
+  async searchWithBrandTargeting(
+    query: string,
+    count = 20
+  ): Promise<ApiResponse<Product[]>> {
     try {
       const products: Product[] = [];
       const productsPerTier = Math.max(5, Math.floor(count / 3));
 
       // Search each brand tier
       const tiers = ['luxury', 'normal', 'cheap'] as const;
-      
+
       for (const tier of tiers) {
         const brands = this.fashionBrands[tier];
         const randomBrand = brands[Math.floor(Math.random() * brands.length)];
         const brandQuery = `${query} ${randomBrand}`;
-        
+
         try {
-          const searchResults = await this.performSearch(brandQuery, productsPerTier);
+          const searchResults = await this.performSearch(
+            brandQuery,
+            productsPerTier
+          );
           const typedProducts = this.transformToProducts(searchResults, tier);
           products.push(...typedProducts);
         } catch (error) {
@@ -394,8 +462,14 @@ export class BraveSearchIntegration extends BaseApiIntegration {
 
       // Fill remaining slots with general search
       if (products.length < count) {
-        const generalResults = await this.performSearch(query, count - products.length);
-        const generalProducts = this.transformToProducts(generalResults, 'general');
+        const generalResults = await this.performSearch(
+          query,
+          count - products.length
+        );
+        const generalProducts = this.transformToProducts(
+          generalResults,
+          'general'
+        );
         products.push(...generalProducts);
       }
 

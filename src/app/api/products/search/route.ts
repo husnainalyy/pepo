@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ProductService } from '@/services/productService';
+import { SearchHistoryService } from '@/services/searchHistoryService';
+import { getCurrentUser } from '@/lib/auth';
 import { SearchParams } from '@/types/product';
 
 export async function POST(request: NextRequest) {
@@ -30,6 +32,21 @@ export async function POST(request: NextRequest) {
     const result = await productService.searchProducts(searchParams);
 
     if (result.success && Array.isArray(result.data)) {
+      // Get current user for saving search history
+      const user = await getCurrentUser();
+
+      // Save search results to database (async, don't wait)
+      if (result.data.length > 0) {
+        SearchHistoryService.saveSearchResults(
+          searchParams.query,
+          result.data,
+          user?.userId,
+          Date.now() // Simple search time measurement
+        ).catch((error) => {
+          console.error('Error saving search history:', error);
+        });
+      }
+
       return NextResponse.json({
         success: true,
         data: result.data,
@@ -90,6 +107,21 @@ export async function GET(request: NextRequest) {
     const result = await productService.searchProducts(searchParams);
 
     if (result.success && Array.isArray(result.data)) {
+      // Get current user for saving search history
+      const user = await getCurrentUser();
+
+      // Save search results to database (async, don't wait)
+      if (result.data.length > 0) {
+        SearchHistoryService.saveSearchResults(
+          searchParams.query,
+          result.data,
+          user?.userId,
+          Date.now() // Simple search time measurement
+        ).catch((error) => {
+          console.error('Error saving search history:', error);
+        });
+      }
+
       return NextResponse.json({
         success: true,
         data: result.data,

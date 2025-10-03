@@ -1,0 +1,157 @@
+{
+  "timestamp": "2025-10-03T23:09:43.463Z",
+  "query": "wireless headphones",
+  "type": "final-results",
+  "data": {
+    "totalProducts": 6,
+    "totalReceived": 6,
+    "filteredOut": 0,
+    "successRate": "100.0%",
+    "products": [
+      {
+        "name": "Chibi Music Boy Vinyl Sticker",
+        "description": "Chibi Music Boy Vinyl Sticker",
+        "category": "Handmade",
+        "price": 1,
+        "brand": "TidaMeyersArtStuffs",
+        "link": "https://www.etsy.com/listing/858638605/chibi-music-boy-vinyl-sticker",
+        "image": "https://i.etsystatic.com/22856196/r/il/9896b1/5216562862/il_372x296.5216562862_i5me.jpg",
+        "rating": 0,
+        "reviews": 0,
+        "source": "etsy",
+        "rawData": {
+          "listingId": "858638605",
+          "shopId": 22856196,
+          "shopName": "TidaMeyersArtStuffs",
+          "bestseller": true,
+          "originalPrice": 1,
+          "discount": "",
+          "currency": "$",
+          "linkSource": "etsy_direct",
+          "isDirectRetailerLink": true,
+          "retailerName": "Etsy"
+        }
+      },
+      {
+        "name": "Wireless Earbuds Ear Pods SVG PNG DXF Layered by Color Cut File  Silhouette Clip Art Vector Graphic Icon Headphones Smartphone Music",
+        "description": "Wireless Earbuds Ear Pods SVG PNG DXF Layered by Color Cut File  Silhouette Clip Art Vector Graphic Icon Headphones Smartphone Music",
+        "category": "Handmade",
+        "price": 1,
+        "brand": "SouthForkSVG",
+        "link": "https://www.etsy.com/listing/1141105441/wireless-earbuds-ear-pods-svg-png-dxf",
+        "image": "https://i.etsystatic.com/30285451/r/il/6e3054/3583577925/il_372x296.3583577925_lojq.jpg",
+        "rating": 0,
+        "reviews": 0,
+        "source": "etsy",
+        "rawData": {
+          "listingId": "1141105441",
+          "shopId": 30285451,
+          "shopName": "SouthForkSVG",
+          "bestseller": true,
+          "originalPrice": 1,
+          "discount": "",
+          "currency": "$",
+          "linkSource": "etsy_direct",
+          "isDirectRetailerLink": true,
+          "retailerName": "Etsy"
+        }
+      },
+      {
+        "name": "3D Headset Charm, Gaming Headset Charm, Sports Headset, Music Headset Charm, Charm-Pendant-25x18mm Ships from Ohio 1, 5, 10, 20 pc lots",
+        "description": "3D Headset Charm, Gaming Headset Charm, Sports Headset, Music Headset Charm, Charm-Pendant-25x18mm Ships from Ohio 1, 5, 10, 20 pc lots",
+        "category": "Handmade",
+        "price": 1.25,
+        "brand": "CraftyMakesYouHappy",
+        "link": "https://www.etsy.com/listing/1259752335/3d-headset-charm-gaming-headset-charm",
+        "image": "https://i.etsystatic.com/31731262/r/il/a7272a/6915721523/il_372x296.6915721523_id8c.jpg",
+        "rating": 0,
+        "reviews": 0,
+        "source": "etsy",
+        "rawData": {
+          "listingId": "1259752335",
+          "shopId": 31731262,
+          "shopName": "CraftyMakesYouHappy",
+          "bestseller": true,
+          "originalPrice": 1.25,
+          "discount": "",
+          "currency": "$",
+          "linkSource": "etsy_direct",
+          "isDirectRetailerLink": true,
+          "retailerName": "Etsy"
+        }
+      },
+      {
+        "name": "Gaming Headset Earphones SVG Vector Cut File and PNG Transparent Background Sublimation Clip Art Instant Download",
+        "description": "Gaming Headset Earphones SVG Vector Cut File and PNG Transparent Background Sublimation Clip Art Instant Download",
+        "category": "Handmade",
+        "price": 1.49,
+        "brand": "ClipClipFinds",
+        "link": "https://www.etsy.com/listing/1176115326/gaming-headset-earphones-svg-vector-cut",
+        "image": "https://i.etsystatic.com/26950043/r/il/347d93/4676508831/il_372x296.4676508831_7vrd.jpg",
+        "rating": 0,
+        "reviews": 0,
+        "source": "etsy",
+        "rawData": {
+          "listingId": "1176115326",
+          "shopId": 26950043,
+          "shopName": "ClipClipFinds",
+          "bestseller": true,
+          "originalPrice": 1.49,
+          "discount": "",
+          "currency": "$",
+          "linkSource": "etsy_direct",
+          "isDirectRetailerLink": true,
+          "retailerName": "Etsy"
+        }
+      },
+      {
+        "name": "Wireless Earbuds Ear Pods SVG PNG\\  Layered by Color Cut File Silhouette\\ Clip Art Vector Graphic Icon Headphones Smartphone Music",
+        "description": "Wireless Earbuds Ear Pods SVG PNG\\  Layered by Color Cut File Silhouette\\ Clip Art Vector Graphic Icon Headphones Smartphone Music",
+        "category": "Handmade",
+        "price": 1.57,
+        "brand": "Brushstrokesartz",
+        "link": "https://www.etsy.com/listing/1836447238/wireless-earbuds-ear-pods-svg-png",
+        "image": "https://i.etsystatic.com/38819373/r/il/9d46c4/6531086352/il_372x296.6531086352_hjrd.jpg",
+        "rating": 0,
+        "reviews": 0,
+        "source": "etsy",
+        "rawData": {
+          "listingId": "1836447238",
+          "shopId": 38819373,
+          "shopName": "Brushstrokesartz",
+          "bestseller": true,
+          "originalPrice": 3.92,
+          "discount": "60%",
+          "currency": "$",
+          "linkSource": "etsy_direct",
+          "isDirectRetailerLink": true,
+          "retailerName": "Etsy"
+        }
+      },
+      {
+        "name": "2 Animated Stream Decoration Animal: Kawaii Cozy Brown Bear Headphone, Lo-fi Aesthetic Bunny Bluetooth Gaming Wireless Twitch Overlay Add-on",
+        "description": "2 Animated Stream Decoration Animal: Kawaii Cozy Brown Bear Headphone, Lo-fi Aesthetic Bunny Bluetooth Gaming Wireless Twitch Overlay Add-on",
+        "category": "Handmade",
+        "price": 1.59,
+        "brand": "SunnyMotions",
+        "link": "https://www.etsy.com/listing/1545634698/2-animated-stream-decoration-animal",
+        "image": "https://i.etsystatic.com/27274351/r/il/f7077f/5258645034/il_372x296.5258645034_lqp9.jpg",
+        "rating": 0,
+        "reviews": 0,
+        "source": "etsy",
+        "rawData": {
+          "listingId": "1545634698",
+          "shopId": 27274351,
+          "shopName": "SunnyMotions",
+          "bestseller": true,
+          "originalPrice": 1.59,
+          "discount": "",
+          "currency": "$",
+          "linkSource": "etsy_direct",
+          "isDirectRetailerLink": true,
+          "retailerName": "Etsy"
+        }
+      }
+    ]
+  }
+}

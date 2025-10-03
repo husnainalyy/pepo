@@ -1,0 +1,2726 @@
+{
+  "timestamp": "2025-10-03T23:09:28.484Z",
+  "query": "Beyerdynamic Aventho 300 Wireless Headphones",
+  "type": "immersive-product",
+  "data": {
+    "search_metadata": {
+      "id": "68e057a5f0114ac149f7b815",
+      "status": "Success",
+      "json_endpoint": "https://serpapi.com/searches/503479323670a0be/68e057a5f0114ac149f7b815.json",
+      "created_at": "2025-10-03 23:09:25 UTC",
+      "processed_at": "2025-10-03 23:09:25 UTC",
+      "google_immersive_product_url": "https://www.google.com/async/oapv?uule=w+CAIQICIaQXVzdGluLFRleGFzLFVuaXRlZCBTdGF0ZXM&yv=3&ei=oFfgaPTSDu2EwbkP55HB-QQ&q=wireless+headphones&gl=us&hl=en&cs=1&async=catalogid:12106625753308278018,gpcid:769272824426065119,headlineOfferDocid:1489159865681352797,rds:PC_769272824426065119|PROD_PC_769272824426065119,imageDocid:6204322762439124131,isp:true,query:wireless%20headphones,mid:576462803942646173,pvt:hg,_fmt:jspb",
+      "raw_html_file": "https://serpapi.com/searches/503479323670a0be/68e057a5f0114ac149f7b815.html",
+      "prettify_html_file": "https://serpapi.com/searches/503479323670a0be/68e057a5f0114ac149f7b815.prettify",
+      "total_time_taken": 1.39
+    },
+    "search_parameters": {
+      "engine": "google_immersive_product",
+      "page_token": "eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTIxMDY2MjU3NTMzMDgyNzgwMTgiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxNDg5MTU5ODY1NjgxMzUyNzk3IiwiaW1hZ2VEb2NpZCI6IjYyMDQzMjI3NjI0MzkxMjQxMzEiLCJyZHMiOiJQQ183NjkyNzI4MjQ0MjYwNjUxMTl8UFJPRF9QQ183NjkyNzI4MjQ0MjYwNjUxMTkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6Ijc2OTI3MjgyNDQyNjA2NTExOSIsIm1pZCI6IjU3NjQ2MjgwMzk0MjY0NjE3MyIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIn0="
+    },
+    "product_results": {
+      "thumbnails": [
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTgnKB5VTbPb6hGiwPoGZUJ8a_TNTntKJrs7Y051n5Rr1s8LA-M_RP4iWLO7Sl0ROBg4S8kSnBYwJKKIUjoaJlhhF8CVfEIEiekwVAVyh8hb4HTA4F7V9y9VAk",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR-S4Hj2SBEkCeV1em4xZvoTTIYZ16a0nRV-cGc3v7bWp1E55SKr897Z64m7aFRosvC-pFyRWT73-j0bN5PNjUksgcRAKsOb6Msc9ZccL8",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTCxwjGgZAwLRD0J7YZEGcM8fqn_j5NR8jPkgqVfMoWi9T8YOcB7n7OQ-2cItekWBkTR0S4Rz-oqd4mS1ltwr8HVxoXLxXOoSN-XDiVtvJs_Er1nJpy2VXwew",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRhJAT9wrMXI7qHoHhtcCIDofcYDdM5re-r2TPNK396wWgjUK3m-6vZ3__o6MTeUqT_iJVPleW5oKauHeOe6XvlGys94WXMN6NJl5GehuAkafr-hk9pezMYbg",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTrXfyncAMPvt7fZdqO2qbJcfeb1Y06daTLecHcgtvQZuCsXx_t6sNBlwViX5irRMCuxc29XBNUJsyUUuBcn8b5v5yvfCaMnjDsZ0Cd9oUF9t421xiQbpJpKw",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRwHG8fVvsA1OPMbKyb26MXRp026JHOFQr1Fq5TVJyjmVA7xu_Z6LDqzuKFvpb29VdDDgFdhRTAQDw6oudYmcyR1G-V4tN_YXg8Ym9r0hlAKlFSFASnj9Sk",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSLwIlyT4ApqAfZAW728d9CmY1j1-emGD8VzgFVwKkqL2h85mx5-WAYvoefZetnXjUEIbeZhxo67vvI63mEZlPAkR6iAOTdD1hxirfYVHc",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTjcsuRLbc8hlBH7FLu9f0Er81rCymOflvm-cwW4HD8vwtZcSEY_eBKYXbwo0oEybnXF395adBJrbkeLTmpyZBZ3SDmYxeZU6EcMEPZqgEVEeH4qvYA66WW",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSHQ5pi4syKWHty4zFsRQq8vTIygRXTk0p9rDVsHPx10rZao7StO6wm4wNAQjJjF28WhCremvd774Y6iWDCeGr96D9ZONFvHqOIHTmLlO0",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSKx3PA0vsmXb1sUdtCoCChouEJqxwJ7jiKosjY8zcAdpfYAdj9VecT6p0R9yUSy_nxM_DLJV6Z-AO_mzJ-IMh_1BMXh2848NZWFEMvwUOafv9qpVxrxWAcig",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSrDed8JsGJT8HaLT4tZFD4pjNC6AFGa8YDVy4J4O8Z7HpS3WsoMoVmQZTgBCsbaTg_wxVcrQh4BpazGlkE8xD2NVCLsQLJ2rrLmh8A5cA8",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRh76nKCpZlk7voZqWFmyvUaZEYuJMXDDXLGWQdeib1_Zu_jfAX0DadD4UWWoIqPsirBCrBJ1ff9L2mb8EueKQVzVvX6fk0JpuaXneaRqsVHxeAawY-mPf5xA",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSqLkaoMQo50dzy7yYEheEibsQ2DR9aM-qMzazOcYzLI2_rppTxtygtYed-wFm3aB2lOovrs_9WFSBRAFtgZaDqVBHnrjJTsqLE8UUsFJbRXVucFqlOh4dJ",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSQSABeRHCJ993e_ubBTfE3h_Wx-l_OjduF8jimufhTMwaeBHqox74sg0fdJAMssHcrz_janqREKS1NP1EfsXTTnlsnMQ7K2Apfor2xXlodSOTV-AA4ZMFxxQ",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTmKnTvjFKQUYKlI0piYq4Mt58GQNn-OZw4TiDJCvFBhoj87NYfegQbBL73TqbrgD2YsKcv-iiixkxrLpkQJ395WjdP0s4mF8dTY60HvKBv6r-GF46EqqCx"
+      ],
+      "title": "Beyerdynamic Aventho 300 Wireless Headphones",
+      "brand": "beyerdynamic",
+      "reviews": 17,
+      "rating": 4.5,
+      "price_range": "$400-$400",
+      "stores": [
+        {
+          "name": "beyerdynamic.com",
+          "logo": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://north-america.beyerdynamic.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://north-america.beyerdynamic.com/p/aventho-300-nordic-grey?srsltid=AfmBOooM-unzEB9Y50WrV_Jam5O_C3NjcsGC4LZuK4D4gpQo12rkbZU7ZtM",
+          "title": "Beyerdynamic Studio Headphone - AVENTHO 300 NORDIC GREY",
+          "details_and_offers": [
+            "In stock online",
+            "Delivery $15",
+            "14-day returns"
+          ],
+          "price": "$399.99",
+          "extracted_price": 399.99,
+          "shipping": "+ $15.00",
+          "shipping_extracted": 15,
+          "total": "$414.99",
+          "extracted_total": 414.99
+        },
+        {
+          "name": "Sweetwater",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.sweetwater.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.sweetwater.com/store/detail/AventhoNGry--beyerdynamic-aventho-300-wireless-headphones-nordic-gray?srsltid=AfmBOooXn4NwECapSEr28W1tarVpjHs8ay9ZvvB9BwJ58tpWqd2h4UckzTk",
+          "title": "Beyerdynamic Aventho 300 Wireless Headphones - Nordic Gray",
+          "rating": 4.9,
+          "reviews": 23809,
+          "payment_methods": "PayPal, Affirm accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery by Wed",
+            "30-day returns"
+          ],
+          "price": "$399.99",
+          "extracted_price": 399.99,
+          "shipping": "Free",
+          "total": "$399.99",
+          "extracted_total": 399.99
+        },
+        {
+          "name": "Walmart - Seller",
+          "logo": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.walmart.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.walmart.com/ip/beyerdynamic-AVENTHO-300-Wireless-Over-Ear-Headphones-with-ANC-Dolby-Atmos-and-Head-Tracking-Nordic-Grey/16010905483?wmlspartner=wlpa&selectedSellerId=101004913&selectedOfferId=E2B46DF44E0C34DD9F9923C615C232CB&conditionGroupCode=1",
+          "title": "Beyerdynamic Aventho 300 Wireless Over-Ear Headphones with Anc, Dolby Atmos and Head Tracking (Nordic Grey), Gray",
+          "payment_methods": "PayPal, Affirm accepted",
+          "details_and_offers": ["In stock online", "Free delivery"],
+          "price": "$399.99",
+          "extracted_price": 399.99,
+          "shipping": "Free",
+          "total": "$399.99",
+          "extracted_total": 399.99
+        }
+      ],
+      "stores_next_page_token": "GH3nuXica15aklmSk3pTxym1MrUopTIvMTczWcGxLDWvJCNfwdjAQCE8syg1J7W4WMEjNTGlICM_L7V4SXF-USbz4ty8fC4AOjoYvA",
+      "about_the_product": {
+        "title": "AVENTHO 300: Wireless over-ear headphones with ANC | beyerdynamic",
+        "link": "https://north-america.beyerdynamic.com/p/aventho-300",
+        "displayed_link": "north-america.beyerdynamic.com",
+        "icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://north-america.beyerdynamic.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL&nfrp=2",
+        "description": "The Aventho 300 is a wireless over-ear headphone with a closed design. The foldable design makes them ideal for travelling as well as for use at home. Stellar.45 drivers manufactured in Germany ensure crystal-clear, detailed sound. High-quality audio codecs such as aptX Lossless and aptX Adaptive round off the sound experience. Dolby Atmos with Dolby Head TrackingTM technology enables spatial audio with a particularly spatial sound. Thanks to powerful, adaptive hybrid ANC, background noise is reduced to a minimum. If required, the transparency mode allows you to perceive your surroundings. Integrated microphones ensure clear conversations during phone calls and block out background noise. Multipoint Bluetooth 5.4 allows music to be played from different sources. If the Aventho 300 is taken off and put on again while listening to music, the automatic pause and play function is activated. The ergonomic design and high-quality materials offer outstanding wearing comfort. The ear cups are moulded to the human ear for an excellent fit. The soft memory foam headband with fontanel cut-out adapts to the shape of the head. Tap the control surface to control playback, adjust the volume, answer or end calls and call up the voice assistant. Music playback or device control can be customised using the free beyerdynamic app. A 5-band equaliser makes it possible to set individual sound preferences. Software updates are also available via the app. The Aventho 300 is easily charged using the USB-C cable supplied. The battery life is up to 50 hours with ANC switched on.",
+        "features": [
+          {
+            "title": "Max Battery Life",
+            "value": "50 hours (ANC on)"
+          },
+          {
+            "title": "Rechargeable",
+            "value": "Yes"
+          },
+          {
+            "title": "Recharge Time",
+            "value": "2 hours"
+          },
+          {
+            "title": "Fast Charge",
+            "value": "Yes"
+          },
+          {
+            "title": "Mic",
+            "value": "Yes"
+          },
+          {
+            "title": "Int Mic",
+            "value": "Yes"
+          },
+          {
+            "title": "Mic Count",
+            "value": "6"
+          },
+          {
+            "title": "Det Mic",
+            "value": "No"
+          },
+          {
+            "title": "Noise Canc Mic",
+            "value": "No"
+          },
+          {
+            "title": "Mic Mount",
+            "value": "Integrated"
+          },
+          {
+            "title": "Mic Tech",
+            "value": "MEMS"
+          },
+          {
+            "title": "Ret Mic",
+            "value": "No"
+          },
+          {
+            "title": "Over-ear",
+            "value": "Yes"
+          },
+          {
+            "title": "Earpads",
+            "value": "Yes"
+          },
+          {
+            "title": "In-Ear",
+            "value": "No"
+          },
+          {
+            "title": "Driver Size",
+            "value": "45 mm"
+          },
+          {
+            "title": "Freq Response",
+            "value": "5 Hz - 22 kHz"
+          },
+          {
+            "title": "Driver Tech",
+            "value": "Dynamic"
+          },
+          {
+            "title": "Diaphragm Size",
+            "value": "45 mm"
+          },
+          {
+            "title": "Wireless Type",
+            "value": "Bluetooth"
+          },
+          {
+            "title": "BT Version",
+            "value": "5.4"
+          },
+          {
+            "title": "Wired Conn",
+            "value": "3.5mm jack, USB-C"
+          },
+          {
+            "title": "Trans Range",
+            "value": "15 m"
+          },
+          {
+            "title": "RF Range",
+            "value": "2.4GHz"
+          },
+          {
+            "title": "Style",
+            "value": "Over-Ear"
+          },
+          {
+            "title": "Cup Type",
+            "value": "Circumaural"
+          },
+          {
+            "title": "Earcup Style",
+            "value": "Closed-back"
+          },
+          {
+            "title": "Foldable",
+            "value": "Yes"
+          },
+          {
+            "title": "Material",
+            "value": "Metal, Plastic"
+          },
+          {
+            "title": "Water Prot",
+            "value": "No"
+          },
+          {
+            "title": "Weight",
+            "value": "319 g (without cable)"
+          },
+          {
+            "title": "Ear Pad Mat",
+            "value": "Memory Foam"
+          },
+          {
+            "title": "Noise Canceling",
+            "value": "Yes"
+          },
+          {
+            "title": "Surround Sound",
+            "value": "Dolby Atmos"
+          },
+          {
+            "title": "Assist Support",
+            "value": "Yes"
+          },
+          {
+            "title": "Charging Case",
+            "value": "No"
+          },
+          {
+            "title": "Remote Ctrl",
+            "value": "No"
+          },
+          {
+            "title": "Adaptive EQ",
+            "value": "Yes"
+          },
+          {
+            "title": "Bass Effects",
+            "value": "Yes"
+          },
+          {
+            "title": "Det Cable",
+            "value": "No"
+          },
+          {
+            "title": "Touch Controls",
+            "value": "Yes"
+          },
+          {
+            "title": "In-cord Ctrl",
+            "value": "No"
+          },
+          {
+            "title": "Incl Acc",
+            "value": "Carrying case"
+          },
+          {
+            "title": "For Gaming",
+            "value": "No"
+          },
+          {
+            "title": "Rec Use",
+            "value": "Music listening"
+          },
+          {
+            "title": "Use w<wbr>/<wbr> Phones",
+            "value": "Yes"
+          },
+          {
+            "title": "Body Part Use",
+            "value": "Ears"
+          },
+          {
+            "title": "For Kids",
+            "value": "No"
+          },
+          {
+            "title": "Occ Style",
+            "value": "Studio"
+          },
+          {
+            "title": "Typ Users",
+            "value": "Audiophiles, Professionals"
+          }
+        ]
+      },
+      "top_insights": [
+        {
+          "title": "Sound Quality (Bass, Timbre)",
+          "subtitle": "On-ear",
+          "items": [
+            {
+              "snippet": "The sound quality is fantastic with a clean, polished sound and massive bass.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The bass is thick and heavy, making kick drums, low synths, and basslines have an extra boost.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "This contrasts nicely with its more forward bass response, giving room for its low end frequencies to develop and complement",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "and I will show you guys what I'm talking about so with the Aventto 300 you can see that there is a bit of a bass bump there in the midbase.",
+              "timestamp": "From 5:18",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQpTrPNO2h47KOG-Mf-IUQ8RxcLp5nL7s-wd8nAJkiEtKf-AVIbpeNCzzD5ZqNkQSojEReDu5ifrc9y4EGzS5AjZ-2V6ooz_hYIoXkAFbI",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=wNIRZHQVrdE&t=318",
+              "user": "The Headphone Show",
+              "date": "Jan 2025",
+              "source": "YouTube"
+            },
+            {
+              "pros": ["Bass, midrange, and treble are nicely balanced"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://hifiplus.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://hifiplus.com/articles/beyerdynamic-aventho-wireless-headphones/",
+              "date": "5y",
+              "source": "Hi-Fi+",
+              "title": "Beyerdynamic Aventho Wireless headphones - hi-fi+"
+            },
+            {
+              "pros": ["Great sound quality", "Hi-res audio via aptX Adaptive"],
+              "cons": ["Spatial audio is just OK"],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.androidcentral.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.androidcentral.com/accessories/headphones/beyerdynamic-aventho-300-review",
+              "date": "4mo",
+              "source": "Android Central",
+              "title": "Beyerdynamic Aventho 300 review: Falling short of the best"
+            },
+            {
+              "snippet": "are totally obscured by just a absolutely wacky frequency response.",
+              "timestamp": "From 3:27",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQpTrPNO2h47KOG-Mf-IUQ8RxcLp5nL7s-wd8nAJkiEtKf-AVIbpeNCzzD5ZqNkQSojEReDu5ifrc9y4EGzS5AjZ-2V6ooz_hYIoXkAFbI",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=wNIRZHQVrdE&t=207",
+              "user": "The Headphone Show",
+              "date": "Jan 2025",
+              "source": "YouTube"
+            },
+            {
+              "snippet": "so in general I would say that the mids here are actually solid all the way up until you get to around uh the ear gain region.",
+              "timestamp": "From 6:03",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQpTrPNO2h47KOG-Mf-IUQ8RxcLp5nL7s-wd8nAJkiEtKf-AVIbpeNCzzD5ZqNkQSojEReDu5ifrc9y4EGzS5AjZ-2V6ooz_hYIoXkAFbI",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=wNIRZHQVrdE&t=363",
+              "user": "The Headphone Show",
+              "date": "Jan 2025",
+              "source": "YouTube"
+            },
+            {
+              "pros": ["Latest STELLAR.45 drivers"],
+              "cons": ["High price"],
+              "icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.headphonecheck.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.headphonecheck.com/test/beyerdynamic-aventho-300/",
+              "date": "2w",
+              "source": "headphonecheck.com",
+              "title": "Beyerdynamic Aventho 300 Review"
+            },
+            {
+              "pros": [
+                "Exceptional sound clarity with German-made STELLAR.45 drivers",
+                "Impressive 50-hour battery life with ANC enabled"
+              ],
+              "icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.vra.net&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.vra.net/best-bluetooth-headphones/",
+              "date": "6mo",
+              "source": "VRA NET",
+              "title": "Best Bluetooth Headphones for Every Budget in 2025"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            }
+          ]
+        },
+        {
+          "title": "Design (Ear Cups, Headband)",
+          "subtitle": "11.3 oz, Closed",
+          "items": [
+            {
+              "pros": ["Foldable for portability"],
+              "cons": ["A little heavy", "£359 is far from affordable"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.goodhousekeeping.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.goodhousekeeping.com/uk/product-reviews/tech/a63673208/beyerdynamic-aventho-300-review/",
+              "date": "7mo",
+              "source": "Good Housekeeping",
+              "title": "Why Beyerdynamic’s Aventho 300 are the ideal headphones for work, travel and everything in between"
+            },
+            {
+              "snippet": "and I think the design language that they've gone for here um is just really solid across the board it does also have a cup swivel all the way.",
+              "timestamp": "From 1:21",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQpTrPNO2h47KOG-Mf-IUQ8RxcLp5nL7s-wd8nAJkiEtKf-AVIbpeNCzzD5ZqNkQSojEReDu5ifrc9y4EGzS5AjZ-2V6ooz_hYIoXkAFbI",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=wNIRZHQVrdE&t=81",
+              "user": "The Headphone Show",
+              "date": "Jan 2025",
+              "source": "YouTube"
+            },
+            {
+              "pros": ["Versatile wireless and wired connection options"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.pcmag.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.pcmag.com/reviews/beyerdynamic-aventho-300",
+              "date": "5mo",
+              "source": "PCMag",
+              "title": "Beyerdynamic Aventho 300 Review: Excellent Sound, OK Noise Cancellation"
+            },
+            {
+              "pros": ["Amazing battery life", "Call quality is also solid"],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.androidcentral.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.androidcentral.com/accessories/headphones/beyerdynamic-aventho-300-review",
+              "date": "4mo",
+              "source": "Android Central",
+              "title": "Beyerdynamic Aventho 300 review: Falling short of the best"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "naturally on the side of the face, though the amount the headband can extend seems like it might not be enough for big heads",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            }
+          ]
+        },
+        {
+          "title": "Comfort (Earpads, Headband)",
+          "items": [
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "pros": ["Comfortable to wear"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.goodhousekeeping.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.goodhousekeeping.com/uk/product-reviews/tech/a63673208/beyerdynamic-aventho-300-review/",
+              "date": "7mo",
+              "source": "Good Housekeeping",
+              "title": "Why Beyerdynamic’s Aventho 300 are the ideal headphones for work, travel and everything in between"
+            },
+            {
+              "pros": [
+                "Ergonomic design for wearing comfort",
+                "Lightweight materials"
+              ],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.forbes.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.forbes.com/sites/marksparrow/2024/09/05/beyerdynamic-shows-new-wireless-headphones-and-earbuds-at-ifa-2024/",
+              "date": "1y",
+              "source": "Forbes",
+              "title": "Beyerdynamic Shows New Wireless Headphones And Earbuds At IFA 2024"
+            },
+            {
+              "cons": [
+                "Metal headband can feel cold initially",
+                "Somewhat heavy at 11.3 ounces"
+              ],
+              "icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.vra.net&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.vra.net/best-bluetooth-headphones/",
+              "date": "6mo",
+              "source": "VRA NET",
+              "title": "Best Bluetooth Headphones for Every Budget in 2025"
+            },
+            {
+              "cons": [
+                "Sounds like your average pair of Beyerdynamic headphones"
+              ],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=CksG-o8KMs4",
+              "date": "10mo",
+              "source": "YouTube",
+              "title": "Beyerdynamic AVENTHO 300 Headphones Review - I'm Not Mad, Just Disappointed."
+            },
+            {
+              "snippet": "naturally on the side of the face, though the amount the headband can extend seems like it might not be enough for big heads",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "naturally on the side of the face, though the amount the headband can extend seems like it might not be enough for big heads",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            }
+          ]
+        },
+        {
+          "title": "Connectivity (Bluetooth, Type)",
+          "subtitle": "Wireless, Bluetooth",
+          "items": [
+            {
+              "snippet": "The headphones connect over Bluetooth 5.4 and support a respectable set of codecs.",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://au.pcmag.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://au.pcmag.com/headphones/110887/beyerdynamic-aventho-300",
+              "source": "PCMag",
+              "title": "Beyerdynamic Aventho 300 - Review 2025"
+            },
+            {
+              "snippet": "of battery life for travel, along with capable noise control modes and a brilliant sound quality that makes them a great fit",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.goodhousekeeping.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.goodhousekeeping.com/uk/product-reviews/tech/a63673208/beyerdynamic-aventho-300-review/",
+              "source": "Good Housekeeping",
+              "title": "Why Beyerdynamic’s Aventho 300 are the ideal headphones for work, travel and everything in between"
+            },
+            {
+              "snippet": "a 3.5mm wired connection for a tethered option, with the included cable that clicks into a 3.5mm socket on the headphones",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "They support the SBC, AAC, and aptX Adaptive (including Lossless) Bluetooth codecs, giving Android devices an inherent",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.androidcentral.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.androidcentral.com/accessories/headphones/beyerdynamic-aventho-300-review",
+              "source": "Android Central",
+              "title": "Beyerdynamic Aventho 300 review: Falling short of the best"
+            },
+            {
+              "pros": [
+                "Excellent Connectivity: Bluetooth 5.4 with Multipoint, wide codec support",
+                "Sound Quality: Precise imaging, immersive soundstage, warm mids, and Dolby"
+              ],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://thegreatestsong.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://thegreatestsong.com/beyerdynamic-aventho-300-review/",
+              "date": "1mo",
+              "source": "The Greatest Song",
+              "title": "Beyerdynamic Aventho 300 Review - Immersive Sound on-the-go"
+            },
+            {
+              "snippet": "and also its connectivity with the app uh so the ANC quality on this headphone.",
+              "timestamp": "From 8:59",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQpTrPNO2h47KOG-Mf-IUQ8RxcLp5nL7s-wd8nAJkiEtKf-AVIbpeNCzzD5ZqNkQSojEReDu5ifrc9y4EGzS5AjZ-2V6ooz_hYIoXkAFbI",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=wNIRZHQVrdE&t=539",
+              "user": "The Headphone Show",
+              "date": "Jan 2025",
+              "source": "YouTube"
+            },
+            {
+              "pros": ["Impressive battery life of up to 50 hours"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://wifihifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://wifihifi.com/ifa-2024-beyerdynamic-aventho-300-headphones-amiron-300-earbuds-to-line/",
+              "date": "1y",
+              "source": "Wifi Hifi Magazine",
+              "title": "beyerdynamic Aventho 300 Headphones, Amiron 300 Earbuds"
+            },
+            {
+              "pros": [
+                "Excel when it comes to connection quality and variety",
+                "Exceptional battery life"
+              ],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-review-128644/",
+              "date": "10mo",
+              "source": "SoundGuys",
+              "title": "Beyerdynamic AVENTHO 300 review"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            }
+          ]
+        },
+        {
+          "title": "Noise Cancellation",
+          "items": [
+            {
+              "snippet": "cut a lot of noise out of a loud cafe and reduce low droning noises, but a good deal of ambient sound still passes through",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://au.pcmag.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://au.pcmag.com/headphones/110887/beyerdynamic-aventho-300",
+              "source": "PCMag",
+              "title": "Beyerdynamic Aventho 300 - Review 2025"
+            },
+            {
+              "pros": ["Balanced, even-handed sound with impressive midrange"],
+              "cons": ["ANC isn't the best at this level"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "date": "7mo",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "pros": [
+                "Very good isolation from external noise",
+                "Range is very good"
+              ],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://basic-tutorials.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://basic-tutorials.com/reviews/gadget-reviews/beyerdynamic-aventho-300-test/",
+              "date": "10mo",
+              "source": "Basic Tutorials",
+              "title": "beyerdynamic AVENTHO 300 test: Noble ANC headphones"
+            },
+            {
+              "snippet": "so ANC level 4 seems to be the most ANC.",
+              "timestamp": "From 11:26",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQpTrPNO2h47KOG-Mf-IUQ8RxcLp5nL7s-wd8nAJkiEtKf-AVIbpeNCzzD5ZqNkQSojEReDu5ifrc9y4EGzS5AjZ-2V6ooz_hYIoXkAFbI",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=wNIRZHQVrdE&t=686",
+              "user": "The Headphone Show",
+              "date": "Jan 2025",
+              "source": "YouTube"
+            },
+            {
+              "snippet": "space they significantly underperform when it comes to distortion.",
+              "timestamp": "From 0:24",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR84imPf1BLYlvUnBlIG_wL0lPac6ynLqx9zUfADQ-9jqMXQqZIMfvIqnGKaNe0ITpzoUEIT8zAlsMWof9uUEORyT10rft1ZcDJ-0gf",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=eV-l_dPVxU0&t=24",
+              "user": "SoundGuys",
+              "date": "Feb 2025",
+              "source": "YouTube"
+            },
+            {
+              "cons": ["ANC isn't good enough at this price"],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.androidcentral.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.androidcentral.com/accessories/headphones/beyerdynamic-aventho-300-review",
+              "date": "4mo",
+              "source": "Android Central",
+              "title": "Beyerdynamic Aventho 300 review: Falling short of the best"
+            },
+            {
+              "pros": [
+                "Intelligent ANC will intuitively adjust to ambient spaces"
+              ],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.gearnews.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.gearnews.com/beyerdynamic-aventho-300-and-amiron-300/",
+              "date": "1y",
+              "source": "Gearnews.com",
+              "title": "Beyerdynamic AVENTHO 300 and AMIRON 300: Lifestyle ANC Headphones and Earbuds - gearnews.com"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            }
+          ]
+        },
+        {
+          "title": "Features",
+          "items": [
+            {
+              "snippet": "There headline feature here is the implementation of Spatial Audio, which you can turn on and off with the app.",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "They include six digital MEMS microphones to help capture and process environmental sound.",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://au.pcmag.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://au.pcmag.com/headphones/110887/beyerdynamic-aventho-300",
+              "source": "PCMag",
+              "title": "Beyerdynamic Aventho 300 - Review 2025"
+            },
+            {
+              "snippet": "and the app you do have some EQ functionality.",
+              "timestamp": "From 10:01",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQpTrPNO2h47KOG-Mf-IUQ8RxcLp5nL7s-wd8nAJkiEtKf-AVIbpeNCzzD5ZqNkQSojEReDu5ifrc9y4EGzS5AjZ-2V6ooz_hYIoXkAFbI",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=wNIRZHQVrdE&t=601",
+              "user": "The Headphone Show",
+              "date": "Jan 2025",
+              "source": "YouTube"
+            },
+            {
+              "pros": [
+                "Most of the features one could want including ANC and Dolby Atmos"
+              ],
+              "cons": [
+                "Touchpad for controls is a bit finicky; it's a learning curve"
+              ],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "date": "9mo",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The Aventho also comes with the auto-play feature, where the music will automatically pause when you take them off.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "pros": ["Outstanding battery life"],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.androidcentral.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.androidcentral.com/accessories/headphones/beyerdynamic-aventho-300-review",
+              "date": "4mo",
+              "source": "Android Central",
+              "title": "Beyerdynamic Aventho 300 review: Falling short of the best"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            }
+          ]
+        },
+        {
+          "title": "Durability",
+          "items": [
+            {
+              "snippet": "The robust build and accessibility for it to collapse into its carrying case is very convenient for the frequent traveler who",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "They're built better than the competition as well.",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "key_point": "Quality build",
+              "snippet": "price tag. There are certainly alot to like about this item, such as the noise cancelling. Seems well built and not too heavy over the head. .",
+              "user": "Jay H.",
+              "date": "4mo",
+              "source": "americanmusical.com"
+            },
+            {
+              "pros": ["Durable Build"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://thegreatestsong.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://thegreatestsong.com/beyerdynamic-aventho-300-review/",
+              "date": "1mo",
+              "source": "The Greatest Song",
+              "title": "Beyerdynamic Aventho 300 Review - Immersive Sound on-the-go"
+            },
+            {
+              "pros": ["Extremely durable"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.forbes.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.forbes.com/sites/marksparrow/2024/09/05/beyerdynamic-shows-new-wireless-headphones-and-earbuds-at-ifa-2024/",
+              "date": "1y",
+              "source": "Forbes",
+              "title": "Beyerdynamic Shows New Wireless Headphones And Earbuds At IFA 2024"
+            },
+            {
+              "pros": ["Sound quality is superb for this price point"],
+              "icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.gadgetguy.com.au&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.gadgetguy.com.au/beyerdynamic-aventho-300-review/",
+              "date": "3mo",
+              "source": "GadgetGuy",
+              "title": "Beyerdynamic Aventho 300 review: To be seen and heard"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            }
+          ]
+        },
+        {
+          "title": "Other highlights",
+          "items": [
+            {
+              "snippet": "The Beyerdynamic Aventho 300 sound great with a polished, almost studio-like audio quality while still providing big bass.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "300 Wireless Over-Ear Headphones strike a remarkable balance between superior sound quality, comfort, and thoughtful design",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 Review"
+            },
+            {
+              "pros": [
+                "Capable of your loud music sessions",
+                "Keeps the tight clarity of the singer's voice"
+              ],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gts19l/aventho_300_minireview/",
+              "date": "10mo",
+              "source": "Reddit",
+              "title": "AVENTHO 300, Mini-Review : r/BEYERDYNAMIC"
+            },
+            {
+              "snippet": "With excellent noise cancellation, powerful bass, and colorful highs, the Aventho 300 covers a lot of ground in delivering a",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "pros": ["Nicely made and comfortable to wear"],
+              "cons": ["Class-leading rivals are more entertaining"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "date": "7mo",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "These classy noise-canceling headphones have 50 hours of battery life, great sound, and a comfortable fit.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "cons": ["Harsh treble emphasis"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=CksG-o8KMs4",
+              "date": "10mo",
+              "source": "YouTube",
+              "title": "Beyerdynamic AVENTHO 300 Headphones Review - I'm Not Mad, Just Disappointed."
+            },
+            {
+              "snippet": "The sound is solid, the build is excellent, and the battery life is epic.",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "To achieve this feel, the Bluetooth headphones use aluminum in its swivel joints, memory foam for its ear pads and headband",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more tailored to your ear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "Normally, beyerdynamic takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "Normally, beyerdynamic takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "One thing that was incredibly impressive was the active noise cancellation.",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The ear pads and headband are covered in a faux leather that's not the most breathable, but is comfortable enough.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "You get clean black or gray ear cups with metal hinges that fold elegantly, if a bit awkwardly, into the included hard case.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The ergonomics are solid as the ear cups are angled to sit more naturally on the side of the face, though the amount the",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "These can keep up with most of your noise canceling needs, so long as you're not trying to block out construction noise or",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.wired.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.wired.com/review/beyerdynamic-aventho-300/",
+              "source": "WIRED",
+              "title": "Beyerdynamic Aventho 300 Review: Great Sound, Steep Price"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "in its swivel joints, memory foam for its ear pads and headband, and durable plastic for the ear cups and other features",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://majorhifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://majorhifi.com/beyerdynamic-aventho-300-vs-sony-wh1000-xm5-comparison-review/",
+              "source": "Major HiFi",
+              "title": "Beyerdynamic AVENTHO 300 vs Sony WH1000-XM5 Comparison Review"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "change the way your music sounds when noise canceling is turned on, but the Aventho 300 are more prone to it than most",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "Normally, beyerdynamic takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "They do fall slightly short of the active noise cancellation (ANC) you find with the likes of Bose and Sony flagships.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/wireless-headphones/beyerdynamic-aventho-300-review",
+              "source": "TechRadar",
+              "title": "Beyerdynamic Aventho 300 review: awesome wireless headphones in almost every way"
+            },
+            {
+              "snippet": "Normally, beyerdynamic takes on a circular ear cup shape; with the Aventho, they go for an ergonomic shape that is more",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://audio46.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://audio46.com/blogs/headphones/beyerdynamic-aventho-300-review",
+              "source": "Audio46",
+              "title": "Headphones, Earphones & Audio Gear"
+            },
+            {
+              "snippet": "Now, it's worth noting that all ANC headphones change the way your music sounds when noise canceling is turned on, but the",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.tomsguide.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.tomsguide.com/audio/beyerdynamic-aventho-300-review",
+              "source": "Tom's Guide",
+              "title": "Beyerdynamic Aventho 300 review: Great design, killer battery life"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The headphones also have hybrid active noise canceling and a transparency mode, so they can hold up to listening in a variety",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.soundguys.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.soundguys.com/beyerdynamic-aventho-300-123196/",
+              "source": "SoundGuys",
+              "title": "There's a new flagship Beyerdynamic headphone and it's packed full of tech"
+            },
+            {
+              "snippet": "The premium cans consist of a light metallic frame connecting to a soft foam headband and two plastic earcups, folding away",
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.whathifi.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.whathifi.com/headphones/wireless-headphones/beyerdynamic-aventho-300",
+              "source": "What Hi-Fi?",
+              "title": "Beyerdynamic Aventho 300 review: clear, natural and even-handed headphones, though some listeners may prefer the added dynamism of rivals"
+            }
+          ]
+        }
+      ],
+      "ratings": [
+        {
+          "stars": 1,
+          "amount": 0
+        },
+        {
+          "stars": 2,
+          "amount": 1
+        },
+        {
+          "stars": 3,
+          "amount": 1
+        },
+        {
+          "stars": 4,
+          "amount": 3
+        },
+        {
+          "stars": 5,
+          "amount": 12
+        }
+      ],
+      "reviews_images": [
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRrDUQMDBueGZpEA3XdJK5ymZANugMleQvHh1XPfwsONFtlUAFI9ShbRmXw6N6BLxvyBdCaZH1MdcIhBnxXNdlZDhT-oT4X"
+      ],
+      "user_reviews": [
+        {
+          "title": "Price",
+          "text": "A little less than a month now. . and im still waiting to experience the super high price tag. There are certainly alot to like about this item, such as the noise cancelling. Seems well built and not too heavy over the head. .",
+          "user_name": "Jay H.",
+          "source": "americanmusical.com",
+          "rating": 4,
+          "date": "4 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2NuUXlC0nLAbeRoTFJ3EdzxdCPyp14xCPUtxO7eGHqkiLQiz2fXnug9kQ3SgXcFcpUsg=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "Sound ist super, ANC nicht",
+          "text": "Diese Kopfhörer fühlen sich sehr gut an, man kann sie stundenlang tragen und behält dabei ein Grinsen im Gesicht, weil der Sound so gut ist. Aber wehe es gibt Umgebungsgeräusche - denn das ANC des Aventho bewahrt einen nicht vor ihnen. Es ist einfach unglaublich schade, aber genau das sollte man bei einem ANC Kopfhörer ja erwarten können. Ich habe ihn deshalb wieder zurückgeschickt (direkt bei beyerdynamic bestellt). Ich hoffe sehr, dass beyerdynamic entweder mit einer besseren Version oder einem Softwareupdate raus kommt, ich würde das Teil auch für 500€ kaufen, wenn das ANC ebenfalls topp ist. So long.",
+          "user_name": "nie_wieder_ist_jetzt!",
+          "source": "mediamarkt.de",
+          "rating": 3,
+          "date": "7 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK32vr92FPb-kxIgrU_ca7zFfzMXmn3NCtHeiHqy098J-xQ-_79G7bhIPVFFRCSVmFssng=w40-h40-c0x00000000-cc"
+        },
+        {
+          "text": "Dolby Head TrackingเหมือนAppleเลย Dolby Atmosดูหนังฟังเพลงเสียงเซอร์ราวด์ต่างจากเสียงสเตอริโออย่างชัดเจน และbluetooth 5.4 ANCและ transparency ฟังก์ชั่นเหล่านี้หาจากแบรนด์อื่นแทบไม่ได้เลยครับ\nแอดมินตอบคำถามเร็ว ส่งของไวด้วยครับ",
+          "source": "shopee.co.th",
+          "rating": 5,
+          "date": "6 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK1_rWasqmDl_TpIQJGnFzYFRkK8efWGz6Jl75Gnvbug3DBN7tfnpgy1O9ENnv57kDtJ3Q=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRrDUQMDBueGZpEA3XdJK5ymZANugMleQvHh1XPfwsONFtlUAFI9ShbRmXw6N6BLxvyBdCaZH1MdcIhBnxXNdlZDhT-oT4X"
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "title": "Beyerdynamic Aventho 300 Review - What happened here?",
+          "link": "https://www.youtube.com/watch?v=wNIRZHQVrdE",
+          "source": "YouTube",
+          "channel": "The Headphone Show",
+          "duration": "14:48",
+          "thumbnail": "https://i.ytimg.com/vi/wNIRZHQVrdE/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3mj-Ne7ebLc6ywzil_QidOrNpBTQQ",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcRMSONUw35YZcVhYo5UaegaEcob0r0V8o6zLQ"
+        },
+        {
+          "title": "Beyerdynamic AVENTHO 300 Headphones Review - I’m Not Mad ...",
+          "link": "https://www.youtube.com/watch?v=CksG-o8KMs4",
+          "source": "YouTube",
+          "channel": "SoundGuys",
+          "duration": "9:33",
+          "thumbnail": "https://i.ytimg.com/vi/CksG-o8KMs4/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3m1n2pOPdnBtsQsh3HHqvmtDxgpmg",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcTkEQMS1d9fu_N-qgdPs4RFcBJj7kKVcREDDg"
+        },
+        {
+          "title": "beyerdynamic AVENTHO 300 Over-Ear Wireless Headphones Review",
+          "link": "https://www.youtube.com/watch?v=cwO8A91Xs44",
+          "source": "YouTube",
+          "channel": "Geekanoids",
+          "duration": "6:12",
+          "thumbnail": "https://i.ytimg.com/vi/cwO8A91Xs44/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3loyQbeJOM5c8Q-GYoePlXhCIxjjA",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcTDCu7PSCjW1vfhVms5jXezQhD-CopdCYfX4g"
+        },
+        {
+          "title": "beyerdynamic AVENTHO 300 Headphones | Unboxing & Review",
+          "link": "https://www.youtube.com/watch?v=MI3xdgcjlPQ",
+          "source": "YouTube",
+          "channel": "RonOnTech",
+          "duration": "41:43",
+          "thumbnail": "https://i.ytimg.com/vi/MI3xdgcjlPQ/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3mtiRbAOQIOtkDJ-wb7fGICoZGOUw",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcReE8NoHJu1o_F24hDSKpAWaMEjQ-0nJr23-Q"
+        },
+        {
+          "title": "Beyerdynamic Aventho 300 Wireless Headphones: 5 Things You ...",
+          "link": "https://www.youtube.com/watch?v=2HW2Ac-SlDo",
+          "source": "YouTube",
+          "channel": "Sweetwater Soundcheck",
+          "duration": "4:40",
+          "thumbnail": "https://i.ytimg.com/vi/2HW2Ac-SlDo/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3m97oFqRxr1YhzClduGX-paYZTagg",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcQyerCkMrAJrFJUdWo5YVfcYw88zKofWmpjag"
+        },
+        {
+          "title": "Lovely Beyerdynamic Aventho 300 ANC Headphones REVIEW",
+          "link": "https://www.youtube.com/watch?v=QGGPHtBHvu0",
+          "source": "YouTube",
+          "channel": "Dave Taylor",
+          "duration": "13:29",
+          "thumbnail": "https://i.ytimg.com/vi/QGGPHtBHvu0/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3kGAp4YY2Nmh-rtM9jz345eG6JvXw",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcT9yC9Hr6LvVIvstHSqpPlsutqZHCQNftd-sA"
+        },
+        {
+          "title": "[Review + Samples] ANC headphones with TASTE! beyerdynamic ...",
+          "link": "https://www.youtube.com/watch?v=tpfGyfERmMs",
+          "source": "YouTube",
+          "channel": "DHRME",
+          "duration": "16:32",
+          "thumbnail": "https://i.ytimg.com/vi/tpfGyfERmMs/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3n91_tTR4rDak3ta_Tpl15M6WP7aQ",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcSdO1HpxUn4h57HTpUBGLRTrvVI0OhK_5U7IA"
+        },
+        {
+          "title": "Next to Apple AirPod Max and Bose headphone sound is the ...",
+          "link": "https://www.instagram.com/reel/DPTjoQQjC0D/",
+          "source": "Instagram",
+          "duration": "0:37",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgu_Vj4V7IdkoXINbCtHXm_ahai5MoJHwrZOIjgfudnbR9tQ&s"
+        },
+        {
+          "title": "Gauntlet Series | JBL TOUR ONE M3 Headphones vs ...",
+          "link": "https://www.youtube.com/watch?v=rtw5_r9mWaM",
+          "source": "YouTube",
+          "channel": "RonOnTech",
+          "duration": "25:33",
+          "thumbnail": "https://i.ytimg.com/vi/rtw5_r9mWaM/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3kvFcSs8Eo832M6LacpWcJgSCXNSg",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcQI52x9kGCjvqCkrmQMSod8dEuPB7P-pRK1Vg"
+        },
+        {
+          "title": "YouTube",
+          "link": "https://www.youtube.com/watch?v=KbXmZHD--Io",
+          "source": "YouTube",
+          "channel": "SoundGuys",
+          "duration": "9:00",
+          "thumbnail": "https://i.ytimg.com/vi/KbXmZHD--Io/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3mJOZAxW8I2WQ5GdelPnEThQJ27QQ"
+        },
+        {
+          "title": "Gauntlet Series | Skullcandy AVIATOR 900 ANC Headphones vs ...",
+          "link": "https://www.youtube.com/watch?v=QUQke-Gi0t8",
+          "source": "YouTube",
+          "channel": "RonOnTech",
+          "duration": "19:35",
+          "thumbnail": "https://i.ytimg.com/vi/QUQke-Gi0t8/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3ku0s5aGooQPUfe1CmR9qzXhcLHrQ",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcRt2dtVqUATSV9_Lo_Xszs7SbbKzjQuyD8tcA"
+        },
+        {
+          "title": "What AirPods Max 2 Should’ve Been - beyerdynamic Aventho 300 ...",
+          "link": "https://www.youtube.com/watch?v=akZld-x3hu0",
+          "source": "YouTube",
+          "channel": "Stephen Robles",
+          "duration": "9:24",
+          "thumbnail": "https://i.ytimg.com/vi/akZld-x3hu0/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3mB7Ct-_RDmQon1UuUEUofIAXfS5w",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcSml1WrCs5840ldc2n2okCbEKatPOt0KPM-Qg"
+        }
+      ],
+      "discussions_and_forums": [
+        {
+          "title": "brief comparison between all the bt headphones I tested. : r/HeadphoneAdvice",
+          "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1gu96vm/brief_comparison_between_all_the_bt_headphones_i/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "10 months ago",
+          "comments": 2,
+          "items": [
+            {
+              "snippet": "I got a kick out of you saying that the Bathys are travel friendly considering their size, but they are damn comfortable and sound great (if you like a more neutral sound instead of consumer tuning).",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1gu96vm/comment/mpckis2/",
+              "top_answer": true,
+              "votes": 1
+            },
+            {
+              "snippet": "They are big indeed hahaha. For me, the main thing is that they have a good cc if i travel (they better have that for their price), and if they are comfy on my ears and neck (where my heaphones normally are 90% of the time lol), which they were if i remember correctly. So bulkiness is not really a concern for me (though, everything has it's limits) . They are a lot less bulky than the apollo aswell who were closest in price in my humble comparison so there's that😂😂😂.",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1gu96vm/comment/mpdud64/",
+              "votes": 2
+            },
+            {
+              "snippet": "Best Sound Quality Headphones",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1gu96vm/brief_comparison_between_all_the_bt_headphones_i/#:~:text=Best%20Sound%20Quality%20Headphones"
+            },
+            {
+              "snippet": "beyerdynamic AVENTHO 300 (€399): super analytical, ANC has its moments, but not great overall, good for a producer that only want ls one headphone for everythin",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1gu96vm/brief_comparison_between_all_the_bt_headphones_i/#:~:text=beyerdynamic%20AVENTHO%20300%20(%E2%82%AC399):%20super%20analytical%2C%20ANC,only%20want%20ls%20one%20headphone%20for%20everythin"
+            },
+            {
+              "snippet": "Design is a bit too minimalistic (two unmarked buttons, still dont know what differentiates them), but it looks sick.",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1gu96vm/brief_comparison_between_all_the_bt_headphones_i/#:~:text=Design%20is%20a%20bit%20too%20minimalistic%20(two,what%20differentiates%20them)%2C%20but%20it%20looks%20sick."
+            }
+          ]
+        },
+        {
+          "title": "AVENTHO 300, Mini-Review : r/BEYERDYNAMIC",
+          "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gts19l/aventho_300_minireview/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "10 months ago",
+          "items": [
+            {
+              "snippet": "I would say that the earpads on the Aventho 300 are a bit smaller and really uncomfortable for long sessions.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gts19l/aventho_300_minireview/#:~:text=I%20would%20say%20that%20the%20earpads%20on,smaller%20and%20really%20uncomfortable%20for%20long%20sessions."
+            },
+            {
+              "snippet": "Build Quality: Impressive.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gts19l/aventho_300_minireview/#null"
+            },
+            {
+              "snippet": "They beat the XM4 with a much more representative mid/high--though that high is a tad over pronounced (my first pair of BD ever, and I was ready for this, but i",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gts19l/aventho_300_minireview/#:~:text=They%20beat%20the%20XM4%20with%20a%20much,I%20was%20ready%20for%20this%2C%20but%20i"
+            }
+          ]
+        },
+        {
+          "title": "My Beyerdynamic Aventho 300 review : r/headphones",
+          "link": "https://www.reddit.com/r/headphones/comments/1ihh0v7/my_beyerdynamic_aventho_300_review/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "7 months ago",
+          "items": [
+            {
+              "snippet": "The most versatile headphone I have ever owned.",
+              "link": "https://www.reddit.com/r/headphones/comments/1ihh0v7/my_beyerdynamic_aventho_300_review/#:~:text=The%20most%20versatile%20headphone%20I%20have%20ever%20owned."
+            },
+            {
+              "snippet": "The inside of the right cup actually hurt my ear in the first fifteen minutes that I had them on.",
+              "link": "https://www.reddit.com/r/headphones/comments/1ihh0v7/my_beyerdynamic_aventho_300_review/#:~:text=The%20inside%20of%20the%20right%20cup%20actually,fifteen%20minutes%20that%20I%20had%20them%20on."
+            },
+            {
+              "snippet": "Overall, I'd say these look great, aesthetically, are decently built, and feel sturdy and durable, but, nothing extraordinary either, imho, and, certainly not w",
+              "link": "https://www.reddit.com/r/headphones/comments/1ihh0v7/my_beyerdynamic_aventho_300_review/#:~:text=Overall%2C%20I'd%20say%20these%20look%20great%2C%20aesthetically%2C,extraordinary%20either%2C%20imho%2C%20and%2C%20certainly%20not%20w"
+            }
+          ]
+        },
+        {
+          "title": "I Tested the Aventho 300 Headphones : r/BEYERDYNAMIC",
+          "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1hqb96a/i_tested_the_aventho_300_headphones/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "9 months ago",
+          "items": [
+            {
+              "snippet": "Best Sounding Headphones for Music",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1hqb96a/i_tested_the_aventho_300_headphones/#:~:text=Best%20Sounding%20Headphones%20for%20Music"
+            },
+            {
+              "snippet": "Not perfect but still an exciting listen for ANC cans.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1hqb96a/i_tested_the_aventho_300_headphones/#:~:text=Not%20perfect%20but%20still%20an%20exciting%20listen%20for%20ANC%20cans."
+            },
+            {
+              "snippet": "Relly dull bassy sound with no high/mids.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1hqb96a/i_tested_the_aventho_300_headphones/#:~:text=Relly%20dull%20bassy%20sound%20with%20no%20high/mids."
+            }
+          ]
+        },
+        {
+          "title": "Currently working on Beyerdynamic AVENTHO 300 review, any questions? : r/BEYERDYNAMIC",
+          "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gzusay/currently_working_on_beyerdynamic_aventho_300/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "10 months ago",
+          "comments": 8,
+          "items": [
+            {
+              "snippet": "Sound quality given that they lack the audiogram feature which I greatly enjoyed on the lagoon and still use on airpods. A comparison section of the anc with competitors like Sony xm, airpods max and pro etc. would be great.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gzusay/comment/lyz5j48/",
+              "top_answer": true,
+              "votes": 3
+            },
+            {
+              "snippet": "Hello, thank you, yes. Curious about how Dolby Atmos/ spatial audio with head tracking works with Apple Music, particularly because so few headsets aside from Apple's own products implement the head tracking portion. Thanks!",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gzusay/comment/lyz9a3t/",
+              "votes": 2
+            },
+            {
+              "snippet": "Heya, had them for some days and got strange effects when phoning or taking voice memos, like standing in a 2x2x2m room, like a latency in transparency mode.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gzusay/currently_working_on_beyerdynamic_aventho_300/#:~:text=Heya%2C%20had%20them%20for%20some%20days%20and,room%2C%20like%20a%20latency%20in%20transparency%20mode."
+            },
+            {
+              "snippet": "The headband and earpads are replaceable.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gzusay/currently_working_on_beyerdynamic_aventho_300/#:~:text=The%20headband%20and%20earpads%20are%20replaceable."
+            },
+            {
+              "snippet": "Some audio/video content was not in sync.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gzusay/currently_working_on_beyerdynamic_aventho_300/#:~:text=Some%20audio/video%20content%20was%20not%20in%20sync."
+            }
+          ]
+        },
+        {
+          "title": "Got my Aventho 300! : r/BEYERDYNAMIC",
+          "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gl0lrz/got_my_aventho_300/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "10 months ago",
+          "items": [
+            {
+              "snippet": "Have had mine for a few days after using dt 770s for a few years, ANC does feel good, transparency feels good and yeah the sound is 🔥🔥🔥",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gl0lrz/got_my_aventho_300/#:~:text=Have%20had%20mine%20for%20a%20few%20days,good%20and%20yeah%20the%20sound%20is%20%F0%9F%94%A5%F0%9F%94%A5%F0%9F%94%A5"
+            },
+            {
+              "snippet": "Sound quality wise, I'm not an expert as I said before, but I couldn't feel anything like ``Whoa!'' Pretty average sound which I don't think is 399€ worth.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gl0lrz/got_my_aventho_300/#:~:text=Sound%20quality%20wise%2C%20I'm%20not%20an%20expert,which%20I%20don't%20think%20is%20399%E2%82%AC%20worth."
+            },
+            {
+              "snippet": "Comparing then to my lagoons and not seeing and audio expert, I just can say that they sound clearer, the bass sounds punchy without being annoying.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gl0lrz/got_my_aventho_300/#:~:text=Comparing%20then%20to%20my%20lagoons%20and%20not,the%20bass%20sounds%20punchy%20without%20being%20annoying."
+            }
+          ]
+        },
+        {
+          "title": "Guys Should I get the Aventho 300 when they release or the Amiron wireless?? : r/BEYERDYNAMIC",
+          "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gf0so4/guys_should_i_get_the_aventho_300_when_they/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "11 months ago",
+          "comments": 3,
+          "items": [
+            {
+              "snippet": "I want to know the same questions. Although i remeber reading about the amiron and reports of them having terrible clamping force. Something that would deffo get on my nerves after a while, especially for the price",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gf0so4/comment/luogq35/",
+              "top_answer": true,
+              "votes": 2
+            },
+            {
+              "snippet": "I say aventho 300 because of bluetooth 5.4 and aptx lossless. Although, it so new not so many products with it right now. I haven't tried aptx lossless to see if it stand up to its claims. If it aptx lossless is truly lossless, this should be the way to go for music quality. Amiron is only bluetooth 5.3. Out with the old and in with the new.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1gf0so4/comment/lv4zril/",
+              "votes": 1
+            }
+          ]
+        },
+        {
+          "title": "Aventho wireless firmware update : r/BEYERDYNAMIC",
+          "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/11e7foi/aventho_wireless_firmware_update/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "2 years ago",
+          "items": [
+            {
+              "snippet": "I suspect that high frequency whine is an electrical isolation problem, and not something that can be fixed in firmware.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/11e7foi/aventho_wireless_firmware_update/#:~:text=I%20suspect%20that%20high%20frequency%20whine%20is,something%20that%20can%20be%20fixed%20in%20firmware."
+            }
+          ]
+        },
+        {
+          "title": "Aventho 300 micro cuts : r/BEYERDYNAMIC",
+          "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1i6ryc1/aventho_300_micro_cuts/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "8 months ago",
+          "items": [
+            {
+              "snippet": "I use them with my Pixel 6a over Bluetooth and haven't noticed any significant dropouts if any at all.",
+              "link": "https://www.reddit.com/r/BEYERDYNAMIC/comments/1i6ryc1/aventho_300_micro_cuts/#:~:text=I%20use%20them%20with%20my%20Pixel%206a,any%20significant%20dropouts%20if%20any%20at%20all."
+            }
+          ]
+        }
+      ],
+      "more_options": [
+        {
+          "title": "Beats Solo 4 On-Ear Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRASYbnb-t9IeF5QwsnyuBi2NvwOUQZr0YL-On8ipmhmtUvvE0iEjpgRscXGD4CazTeccWwydZM5R5q1jW-_1q56VDR30h0u14EmT-V-A",
+          "price": "$149.95",
+          "extracted_price": 149.95,
+          "original_price": "$200",
+          "extracted_original_price": 200,
+          "reviews": 6000,
+          "rating": 4.5,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjYzNDExMTMxNTI5NjEyMTk5MiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjY4NTE1MTIxNTg1MDk1Mzk4NSIsImltYWdlRG9jaWQiOiI3OTczMTI1NzMxNDQ1MTcwOSIsInJkcyI6IlBDXzMwNzM3NzMzNDE0NjQ1MTkwODl8UFJPRF9QQ18zMDczNzczMzQxNDY0NTE5MDg5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIzMDczNzczMzQxNDY0NTE5MDg5IiwibWlkIjoiNTc2NDYyODU0NzczNTUyODQyIiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Beats Studio Pro Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSvU7LqJcG_zv3Ys20DQ7lL9TbH4XqG1Shggt-HU7Y1uUQsItpqJfgeO7FUoRySzlzAscZFlLWiB4_MxHaVPU2iVhA2RyAsvo7fmrnGIW-X49vnqARegPYh",
+          "price": "$249.99",
+          "extracted_price": 249.99,
+          "original_price": "$350",
+          "extracted_original_price": 350,
+          "reviews": 9000,
+          "rating": 4.6,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTMwMTQ3NDQzMzc0NjI5MjI0OTIiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2NDE4NTUyMzQyODA2NjM3MjQxIiwiaW1hZ2VEb2NpZCI6IjE1OTc3Njk4MDg5MjU2MDIzMDU2IiwicmRzIjoiUENfNzgyODM2NDk2NTU0OTkwMjY0OXxQUk9EX1BDXzc4MjgzNjQ5NjU1NDk5MDI2NDkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6Ijc4MjgzNjQ5NjU1NDk5MDI2NDkiLCJtaWQiOiI1NzY0NjI4MDE0Njc3OTIxMDIiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Sonos Ace Wireless Noise-Canceling Over-Ear Headphones",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTQE4dDbosukvS11IY93E25sHlL31GhIE3k7HcZKbvp_u0S7Lqm5kNdU9QKymzOgR9rlzi0lc8kz6BZsS8a_Vc55zzDTUlVKtnVsEWRHu4",
+          "price": "$399.00",
+          "extracted_price": 399,
+          "reviews": 2000,
+          "rating": 4.6,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTMxMTM5NTA5OTUyNzUyNzE2MjEiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxNTg2NTc2MzA5NTgyMjg2ODYxNyIsImltYWdlRG9jaWQiOiIxMzU4MTU2OTA2NzM1NzcxNjE3NyIsInJkcyI6IlBDXzEzNjU3MTY3MDM4ODU4OTYwNTk2fFBST0RfUENfMTM2NTcxNjcwMzg4NTg5NjA1OTYiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjEzNjU3MTY3MDM4ODU4OTYwNTk2IiwibWlkIjoiNTc2NDYyNzc3OTg1NjE4MzY0IiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Beats Studio3 Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ4zI3gFnorRTyXMb4BzAN9MuA06OBlbOBgXuIkai0vjWP7MgOTNDf_xTdFHU1ugiUdKer_DJv7JKm0780hUYQsTZhaQAi7zfI696Y1PWPe",
+          "price": "$124.99",
+          "extracted_price": 124.99,
+          "reviews": 9000,
+          "rating": 4.4,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY4NzkwNTkxMjM5NzU4MDg3MTciLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI4MjYzMTkyNDkzMzU4MzIyMTA4IiwiaW1hZ2VEb2NpZCI6IjIyMjczOTc1NjA4ODA5Mzg5MjgiLCJyZHMiOiJQQ18xNzkzNzU4MjA5MjA1NzY1OTU2N3xQUk9EX1BDXzE3OTM3NTgyMDkyMDU3NjU5NTY3IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxNzkzNzU4MjA5MjA1NzY1OTU2NyIsIm1pZCI6IjU3NjQ2MjM3NjEwMzM1MTE5NSIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "Razer Barracuda Wireless Gaming & Mobile Headset",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRxW8I8kOrjJIgAwGBfgISjJNKdSuipJZ9wDTB7AivVwpIRK_GFccZeo4pPUGttFHONx14usMjgGyZX2tqlD3yhwQXVstpAHCWJJzWDwyQyxqsjF2U2tfgu",
+          "price": "$159.99",
+          "extracted_price": 159.99,
+          "reviews": 252,
+          "rating": 3.9,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNTQwNDY3NjQyNzY4NjEyNjA0OSIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjE3MTk0NDIyMzIyMzM5MTEzNTc0IiwiaW1hZ2VEb2NpZCI6IjE2NTY3MTYyNzQyNjgzNTA4Njc0IiwicmRzIjoiUENfMTI3OTA0NTc2Njg1NjI1Njk0MzN8UFJPRF9QQ18xMjc5MDQ1NzY2ODU2MjU2OTQzMyIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTI3OTA0NTc2Njg1NjI1Njk0MzMiLCJtaWQiOiI1NzY0NjI2OTAzMTMyMjQ5MjUiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Marshall Major V Wireless On-Ear Headphones",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRzt1zHgWs4fHpnIpYja7ClhiGpd3Ijg4VJH7bndLoko4IW5kennzyUdC4-tMhMNHpCndxxwdiubEzRcv1yuueltOM9qoPmpvBH8MHuCvZVzCvT599CfW5kwQ",
+          "price": "$146.84",
+          "extracted_price": 146.84,
+          "reviews": 2000,
+          "rating": 4.8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTAyMTAzNDgxODQyOTc4MzUxOTQiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI0MDU4NDMzNzc3Nzc1Nzc4OTEwIiwiaW1hZ2VEb2NpZCI6IjE0MDE5MjA3MTIxOTc5NzI4MzU1IiwicmRzIjoiUENfMTcwMzc0Mzg3MTg0OTcyNDQ1OTJ8UFJPRF9QQ18xNzAzNzQzODcxODQ5NzI0NDU5MiIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTcwMzc0Mzg3MTg0OTcyNDQ1OTIiLCJtaWQiOiI1NzY0NjI3ODIzNTMwMDA1NjUiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        }
+      ],
+      "variants": [
+        {
+          "title": "Color",
+          "items": [
+            {
+              "name": "Any Color",
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTIxMDY2MjU3NTMzMDgyNzgwMTgiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxNDg5MTU5ODY1NjgxMzUyNzk3IiwiaW1hZ2VEb2NpZCI6IjYyMDQzMjI3NjI0MzkxMjQxMzEiLCJyZHMiOiJQQ183NjkyNzI4MjQ0MjYwNjUxMTl8UFJPRF9QQ183NjkyNzI4MjQ0MjYwNjUxMTkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6Ijc2OTI3MjgyNDQyNjA2NTExOSIsIm1pZCI6IjU3NjQ2MjgwMzk0MjY0NjE3MyIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiIn0%3D"
+            },
+            {
+              "name": "Nordic Grey",
+              "selected": true,
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTIxMDY2MjU3NTMzMDgyNzgwMTgiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxNDg5MTU5ODY1NjgxMzUyNzk3IiwiaW1hZ2VEb2NpZCI6IjYyMDQzMjI3NjI0MzkxMjQxMzEiLCJyZHMiOiJQQ183NjkyNzI4MjQ0MjYwNjUxMTl8UFJPRF9QQ183NjkyNzI4MjQ0MjYwNjUxMTkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6Ijc2OTI3MjgyNDQyNjA2NTExOSIsIm1pZCI6IjU3NjQ2MjgwMzk0MjY0NjE3MyIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiIn0%3D"
+            },
+            {
+              "name": "Black (B-Stock)",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTIxMDY2MjU3NTMzMDgyNzgwMTgiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxNDg5MTU5ODY1NjgxMzUyNzk3IiwiaW1hZ2VEb2NpZCI6IjYyMDQzMjI3NjI0MzkxMjQxMzEiLCJyZHMiOiJQQ183NjkyNzI4MjQ0MjYwNjUxMTl8UFJPRF9QQ183NjkyNzI4MjQ0MjYwNjUxMTkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6Ijc2OTI3MjgyNDQyNjA2NTExOSIsIm1pZCI6IjU3NjQ2MjgwMzk0MjY0NjE3MyIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdvSXp1NW1FS2Fidk1ZRiJ9"
+            }
+          ]
+        }
+      ]
+    },
+    "related_searches": [
+      {
+        "query": "beyerdynamic gaming headsets",
+        "link": "https://www.google.com/search?cs=1&q=beyerdynamic+gaming+headsets&hl=en&gl=us"
+      },
+      {
+        "query": "beyerdynamic studio headphones on sale",
+        "link": "https://www.google.com/search?cs=1&q=beyerdynamic+studio+headphones+on+sale&hl=en&gl=us"
+      },
+      {
+        "query": "wireless headphones with wireless",
+        "link": "https://www.google.com/search?cs=1&q=wireless+headphones+with+wireless&hl=en&gl=us"
+      },
+      {
+        "query": "on-ear headphones with google assistant",
+        "link": "https://www.google.com/search?cs=1&q=on-ear+headphones+with+google+assistant&hl=en&gl=us"
+      },
+      {
+        "query": "wireless over-ear headphones",
+        "link": "https://www.google.com/search?cs=1&q=wireless+over-ear+headphones&hl=en&gl=us"
+      },
+      {
+        "query": "amazon alexa compatible gaming headsets",
+        "link": "https://www.google.com/search?cs=1&q=amazon+alexa+compatible+gaming+headsets&hl=en&gl=us"
+      }
+    ]
+  }
+}

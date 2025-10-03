@@ -1,0 +1,109 @@
+{
+  "timestamp": "2025-10-03T23:09:43.455Z",
+  "query": "wireless headphones",
+  "type": "rapidapi-products",
+  "data": [
+    {
+      "title": "Chibi Music Boy Vinyl Sticker",
+      "listingId": "858638605",
+      "price": {
+        "salePrice": "1.00",
+        "originalPrice": "1.00",
+        "discount": "",
+        "deliveryInfo": "",
+        "currency": "$"
+      },
+      "rating": "",
+      "shopId": 22856196,
+      "bestseller": true,
+      "shopName": "TidaMeyersArtStuffs",
+      "imageUrl": "https://i.etsystatic.com/22856196/r/il/9896b1/5216562862/il_372x296.5216562862_i5me.jpg",
+      "productUrl": "https://www.etsy.com/listing/858638605/chibi-music-boy-vinyl-sticker"
+    },
+    {
+      "title": "Wireless Earbuds Ear Pods SVG PNG DXF Layered by Color Cut File  Silhouette Clip Art Vector Graphic Icon Headphones Smartphone Music",
+      "listingId": "1141105441",
+      "price": {
+        "salePrice": "1.00",
+        "originalPrice": "1.00",
+        "discount": "",
+        "deliveryInfo": "",
+        "currency": "$"
+      },
+      "rating": "",
+      "shopId": 30285451,
+      "bestseller": true,
+      "shopName": "SouthForkSVG",
+      "imageUrl": "https://i.etsystatic.com/30285451/r/il/6e3054/3583577925/il_372x296.3583577925_lojq.jpg",
+      "productUrl": "https://www.etsy.com/listing/1141105441/wireless-earbuds-ear-pods-svg-png-dxf"
+    },
+    {
+      "title": "3D Headset Charm, Gaming Headset Charm, Sports Headset, Music Headset Charm, Charm-Pendant-25x18mm Ships from Ohio 1, 5, 10, 20 pc lots",
+      "listingId": "1259752335",
+      "price": {
+        "salePrice": "1.25",
+        "originalPrice": "1.25",
+        "discount": "",
+        "deliveryInfo": "",
+        "currency": "$"
+      },
+      "rating": "",
+      "shopId": 31731262,
+      "bestseller": true,
+      "shopName": "CraftyMakesYouHappy",
+      "imageUrl": "https://i.etsystatic.com/31731262/r/il/a7272a/6915721523/il_372x296.6915721523_id8c.jpg",
+      "productUrl": "https://www.etsy.com/listing/1259752335/3d-headset-charm-gaming-headset-charm"
+    },
+    {
+      "title": "Gaming Headset Earphones SVG Vector Cut File and PNG Transparent Background Sublimation Clip Art Instant Download",
+      "listingId": "1176115326",
+      "price": {
+        "salePrice": "1.49",
+        "originalPrice": "1.49",
+        "discount": "",
+        "deliveryInfo": "",
+        "currency": "$"
+      },
+      "rating": "",
+      "shopId": 26950043,
+      "bestseller": true,
+      "shopName": "ClipClipFinds",
+      "imageUrl": "https://i.etsystatic.com/26950043/r/il/347d93/4676508831/il_372x296.4676508831_7vrd.jpg",
+      "productUrl": "https://www.etsy.com/listing/1176115326/gaming-headset-earphones-svg-vector-cut"
+    },
+    {
+      "title": "Wireless Earbuds Ear Pods SVG PNG\\  Layered by Color Cut File Silhouette\\ Clip Art Vector Graphic Icon Headphones Smartphone Music",
+      "listingId": "1836447238",
+      "price": {
+        "salePrice": "1.57",
+        "originalPrice": "3.92",
+        "discount": "60%",
+        "deliveryInfo": "",
+        "currency": "$"
+      },
+      "rating": "",
+      "shopId": 38819373,
+      "bestseller": true,
+      "shopName": "Brushstrokesartz",
+      "imageUrl": "https://i.etsystatic.com/38819373/r/il/9d46c4/6531086352/il_372x296.6531086352_hjrd.jpg",
+      "productUrl": "https://www.etsy.com/listing/1836447238/wireless-earbuds-ear-pods-svg-png"
+    },
+    {
+      "title": "2 Animated Stream Decoration Animal: Kawaii Cozy Brown Bear Headphone, Lo-fi Aesthetic Bunny Bluetooth Gaming Wireless Twitch Overlay Add-on",
+      "listingId": "1545634698",
+      "price": {
+        "salePrice": "1.59",
+        "originalPrice": "1.59",
+        "discount": "",
+        "deliveryInfo": "",
+        "currency": "$"
+      },
+      "rating": "",
+      "shopId": 27274351,
+      "bestseller": true,
+      "shopName": "SunnyMotions",
+      "imageUrl": "https://i.etsystatic.com/27274351/r/il/f7077f/5258645034/il_372x296.5258645034_lqp9.jpg",
+      "productUrl": "https://www.etsy.com/listing/1545634698/2-animated-stream-decoration-animal"
+    }
+  ]
+}

@@ -5,25 +5,29 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const query = searchParams.get('q') || 'fashion dress';
-    
+
     console.log(`🧪 Testing Brave Search with query: ${query}`);
-    
+
     const brave = new BraveSearchIntegration();
-    
+
     // Test basic search
     const basicResult = await brave.searchProducts(query, 20);
-    console.log(`✅ Basic search: ${basicResult.success ? 'Success' : 'Failed'}`);
+    console.log(
+      `✅ Basic search: ${basicResult.success ? 'Success' : 'Failed'}`
+    );
     if (basicResult.success) {
       console.log(`📊 Found ${basicResult.data?.length || 0} products`);
     }
-    
+
     // Test brand-targeted search
     const brandResult = await brave.searchWithBrandTargeting(query, 20);
-    console.log(`✅ Brand search: ${brandResult.success ? 'Success' : 'Failed'}`);
+    console.log(
+      `✅ Brand search: ${brandResult.success ? 'Success' : 'Failed'}`
+    );
     if (brandResult.success) {
       console.log(`📊 Found ${brandResult.data?.length || 0} products`);
     }
-    
+
     return NextResponse.json({
       success: true,
       query,
@@ -39,7 +43,6 @@ export async function GET(request: NextRequest) {
       },
       sampleProducts: basicResult.data?.slice(0, 3) || [],
     });
-    
   } catch (error) {
     console.error('❌ Brave test error:', error);
     return NextResponse.json(

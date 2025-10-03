@@ -1,0 +1,424 @@
+{
+  "timestamp": "2025-10-03T23:09:27.462Z",
+  "query": "Soundplay Foldable Wireless Headphones",
+  "type": "immersive-product",
+  "data": {
+    "search_metadata": {
+      "id": "68e057a5ad9ecfa20dbc6cc7",
+      "status": "Success",
+      "json_endpoint": "https://serpapi.com/searches/78267fa4573f42be/68e057a5ad9ecfa20dbc6cc7.json",
+      "created_at": "2025-10-03 23:09:25 UTC",
+      "processed_at": "2025-10-03 23:09:25 UTC",
+      "google_immersive_product_url": "https://www.google.com/async/oapv?uule=w+CAIQICIaQXVzdGluLFRleGFzLFVuaXRlZCBTdGF0ZXM&yv=3&ei=oFfgaPTSDu2EwbkP55HB-QQ&q=wireless+headphones&gl=us&hl=en&cs=1&async=catalogid:13645164142488801963,gpcid:14580532573920022357,headlineOfferDocid:2298576123375343527,rds:PC_14580532573920022357|PROD_PC_14580532573920022357,imageDocid:6731407795262323362,isp:true,query:wireless%20headphones,pvt:hg,_fmt:jspb",
+      "raw_html_file": "https://serpapi.com/searches/78267fa4573f42be/68e057a5ad9ecfa20dbc6cc7.html",
+      "prettify_html_file": "https://serpapi.com/searches/78267fa4573f42be/68e057a5ad9ecfa20dbc6cc7.prettify",
+      "total_time_taken": 1.09
+    },
+    "search_parameters": {
+      "engine": "google_immersive_product",
+      "page_token": "eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTM2NDUxNjQxNDI0ODg4MDE5NjMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIyMjk4NTc2MTIzMzc1MzQzNTI3IiwiaW1hZ2VEb2NpZCI6IjY3MzE0MDc3OTUyNjIzMjMzNjIiLCJyZHMiOiJQQ18xNDU4MDUzMjU3MzkyMDAyMjM1N3xQUk9EX1BDXzE0NTgwNTMyNTczOTIwMDIyMzU3IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxNDU4MDUzMjU3MzkyMDAyMjM1NyIsIm1pZCI6IiIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIn0="
+    },
+    "product_results": {
+      "thumbnails": [
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR2s-Otb_aTaO2qsQjZdcv7322XX_6_PLEPBzGm0hqP_SzGlb51ioYF24FtENSF8SRTqU7BIS-WeuSduIg1ldWHjypLMEiqVRTTGdYIQuGC9XKl9bMo1c9Xjw",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTUQO-N_jiHGudkBQazBB5BEIQKphQMcWVZEuBofIHBVVLH_ewsgC7iQirB0_4eBt9lmLg_ij3tJrKFYRTrbLyELe-gEVEnc5bhj--S2iPBVuPsfqVz3YYb0w",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSuChAuqWA10C1dydXqJGphTPntK-Az1ELEzYdnTUHtx8LkA7DFj1KUVrVRnFJiA6aWMj8DUes-QIaOc_kMgQt_3kLwUMsKPjfT_Qv26g",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR98ZGfaPZvCfOLNC7dVfbKo7Mu2PNDiHgNVCRa-d_TTHgLHGZQnngJaPPWSI83ZB6o6Sq5eB22jO9cdoPY83vZozY-fzfa9UEble5TdF8",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcS64K8RRmgNAtJbcOA_hFPOKeUX19XoAPNp0MOzHWbMCnuNyKTZ9gS4WxfjDN3CK4_KbEhSVRk2nJ97cRrLDZuibKN1qxEcSdvJS6rXQvA",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT9LI34dMutUB5FeqaSPMvTmUrWyT6yl0i1dgS3NKWi11KSHmf-koUlNGsC8H3o81FUXkxol-ldF1O8xKTS8WCqqlpm4qPLhKiTuywqnxDP6pxRFx-mS2OuBg",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQRtOIMpVk4kaneC25fUM2IUzSbwe-qDBtk6zT1zB-9I4BVz6PTWpdeOmi4rryYDTQam9ztWoRjfBSsKPup0qoekqluBktkG701aavtZZU",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTt6tJzrcfmTy1g8BhqYpO-PdfuUbAWcAtZXmaqRepwv6s8-tBh4m7E3cWRad4bnY0FzPubq93nPuNKJBEbdpLGeUouWuZco-jHV7jSrzLi"
+      ],
+      "title": "Soundplay Foldable Wireless Headphones",
+      "brand": "Tzumi",
+      "reviews": 428,
+      "rating": 4.5,
+      "price_range": "$15-$15",
+      "stores": [
+        {
+          "name": "Walmart",
+          "logo": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.walmart.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.walmart.com/ip/SoundPlay-Foldable-Wireless-Headphones-Bluetooth-Over-Ear-Headset-with-Built-in-Mic-White/1204293269?wl13=3169&selectedSellerId=0&wmlspartner=wlpa",
+          "title": "Soundplay Foldable Wireless Headphones, Bluetooth Over-Ear Headset with Built-in Mic",
+          "rating": 4.3,
+          "reviews": 5017,
+          "payment_methods": "PayPal, Affirm accepted",
+          "tag": "Best price",
+          "details_and_offers": [
+            "In stock online and nearby",
+            "Delivery $6.99",
+            "Free 90-day returns"
+          ],
+          "price": "$14.88",
+          "extracted_price": 14.88,
+          "shipping": "+ $6.99",
+          "shipping_extracted": 6.99,
+          "total": "$21.87",
+          "extracted_total": 21.87
+        },
+        {
+          "name": "Tzumi",
+          "logo": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://tzumi.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://tzumi.com/product/soundplay-over-ear-headphones/?bvstate=pg:3/ct:r&srsltid=AfmBOooL4X1W8wZWkEVBC_bN_N-J6ETh5hJ9roS9BrHtQsWTRpnsOILR2PA",
+          "title": "Soundplay Over Ear Headphones",
+          "payment_methods": "PayPal, Google Pay, Amazon Pay & more accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery between Mon - Thu",
+            "14-day returns"
+          ],
+          "price": "$29.99",
+          "extracted_price": 29.99,
+          "shipping": "Free",
+          "total": "$29.99",
+          "extracted_total": 29.99
+        },
+        {
+          "name": "eBay - service.dai-14",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.ebay.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.ebay.com/itm/405966031763?chn=ps&mkevt=1&mkcid=28&google_free_listing_action=view_item&srsltid=AfmBOoqyNNkKO4_oKAr8cI5QTgDRZbysFOy_MliB3vDm5n0TH_uv6e-h-GY",
+          "title": "Soundplay Wireless Bluetooth Headphones – Foldable, Over-ear, With Mic",
+          "payment_methods": "PayPal, Google Pay accepted",
+          "details_and_offers": ["In stock online", "Free delivery"],
+          "price": "$22.54",
+          "extracted_price": 22.54,
+          "shipping": "Free",
+          "total": "$22.54",
+          "extracted_total": 22.54
+        }
+      ],
+      "stores_next_page_token": "P8soDnica15aklmSk3pTLTi_NC-lICexUsEtPyclMSknVSE8syg1J7W4WMEjNTGlICM_L7V4SXF-USbz4ty8fC4Av1kXKg",
+      "about_the_product": {
+        "description": "Listen to music without interruptions with the SoundPlay Foldable Wireless Headphones! With up to 20 hours of playback time, these foldable headphones let you enjoy your favorite tracks all day long. Featuring Bluetooth and AUX compatibility, they provide high-def sound for an immersive audio experience. USB rechargeable, lightweight, and designed for all-day wear, the SoundPlay Foldable Wireless Headphones are the perfect everyday audio companions!",
+        "features": [
+          {
+            "title": "Fit Style",
+            "value": "Over-ear"
+          },
+          {
+            "title": "Recommended Fit",
+            "value": "Over-ear"
+          },
+          {
+            "title": "Battery Performance",
+            "value": "Up to 20 hours of music playback and talk time on a full charge"
+          },
+          {
+            "title": "Max Battery Life",
+            "value": "20 hours"
+          },
+          {
+            "title": "With Rechargeable Battery",
+            "value": "Yes"
+          },
+          {
+            "title": "Recharge Time",
+            "value": "USB rechargeable"
+          },
+          {
+            "title": "Power Capacity",
+            "value": "300 mAh"
+          },
+          {
+            "title": "Connectivity",
+            "value": "Bluetooth, Wireless"
+          },
+          {
+            "title": "Wireless Type",
+            "value": "Bluetooth"
+          },
+          {
+            "title": "Bluetooth Version",
+            "value": "5.0"
+          },
+          {
+            "title": "Wired Connection",
+            "value": "Yes"
+          },
+          {
+            "title": "Transmission Range",
+            "value": "30 ft"
+          },
+          {
+            "title": "With In-cord Volume Control",
+            "value": "YES"
+          },
+          {
+            "title": "Microphone Features",
+            "value": "Built-in Mic"
+          },
+          {
+            "title": "Microphone Included",
+            "value": "Yes"
+          },
+          {
+            "title": "Microphone Mount Type",
+            "value": "Built-in"
+          },
+          {
+            "title": "Sound Output",
+            "value": "HD sound"
+          },
+          {
+            "title": "Sound Stage",
+            "value": "immersive"
+          },
+          {
+            "title": "Total Harmonic Distortion",
+            "value": "3%"
+          },
+          {
+            "title": "Headphone Sensitivity",
+            "value": "96 dB +/- 5 dB"
+          },
+          {
+            "title": "Style",
+            "value": "Over-ear"
+          },
+          {
+            "title": "Earcup Style",
+            "value": "Closed-back"
+          },
+          {
+            "title": "Weight",
+            "value": "8 oz (226.8 grams)"
+          },
+          {
+            "title": "Dimensions",
+            "value": "depth: 3.15 in (8 cm), height: 7.71 in (19.6 cm), width: 7.12 in (18.1 cm)"
+          },
+          {
+            "title": "Headphone Cup Type",
+            "value": "Circumaural"
+          },
+          {
+            "title": "Depth",
+            "value": "3.00 in"
+          },
+          {
+            "title": "Headband Style",
+            "value": "Headband"
+          },
+          {
+            "title": "Height",
+            "value": "7.30 in"
+          },
+          {
+            "title": "Width",
+            "value": "5.00 in"
+          },
+          {
+            "title": "Foldable",
+            "value": "Yes"
+          },
+          {
+            "title": "Recommended Use",
+            "value": "Casual Listening"
+          },
+          {
+            "title": "Top Use Cases",
+            "value": "everyday"
+          },
+          {
+            "title": "Suitable For",
+            "value": "everyday"
+          },
+          {
+            "title": "Remote Control Function",
+            "value": "Play/pause, Track skipping, Volume control"
+          },
+          {
+            "title": "Included Accessories",
+            "value": "AUX cable, USB-C charging cable"
+          },
+          {
+            "title": "Special Features",
+            "value": "Foldable"
+          },
+          {
+            "title": "Cable Length",
+            "value": "3 ft"
+          },
+          {
+            "title": "Factual Concept Attribute",
+            "value": "Headphone Feature"
+          },
+          {
+            "title": "Factual Concept Type",
+            "value": "Headphones"
+          }
+        ]
+      },
+      "ratings": [
+        {
+          "stars": 1,
+          "amount": 33
+        },
+        {
+          "stars": 2,
+          "amount": 11
+        },
+        {
+          "stars": 3,
+          "amount": 18
+        },
+        {
+          "stars": 4,
+          "amount": 25
+        },
+        {
+          "stars": 5,
+          "amount": 341
+        }
+      ],
+      "reviews_images": [
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSgdSNvABjZADWnc9m0J-3fpg3uuqnu64JeNNnV5eG1j98u72D8VYweUuShT2blpeQ8hmjpw59VzP481r8CGOYDgLT0g3qF",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRqubqEgiO99itAkd_AaOaEYoxvWxFeiM7fXvQwcFxVqXon9MpqJ8WdpvXQxtZl8PxyfvsYKh5iswdun2baa1aVWVGtfcJ00g",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT91iypYdGgRKjafZcjBL0I-rYraC2mtJIyUgc0z5HCOlXerdm9WLd2yrTFhikA1oeWIlJhi6HsG30MKXdR4Kkpek1R33BmAg",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT24VbjlSaKhckLqbD7qZBgZaAPIy9WMkuKoyN4Nrp6TwAtA079TE0CWQ5Pr28NAbpe9Va620VtT9_mSNftNYgBBShhWP0x",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcST5L9-3jBUdzzG9txWAqisYp5OhF18gkjqGjhbzyFzNV9OPcETDri7qHQwZKPNQEWbqfDqmbbSYQ6lqzouIvQOCYs3NILG",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRUbEmPdVwqO_Lp9PflkVUpQypuWChu9ntIi4yUKA0Ofop500vMjBelVtdfy5eT9Ld5TaMkQLNeXWGPAf-Nt3Xb_sQYLf_Bkg",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQqjuZlt0HY8IheBT5O5JRJ-ZtF0ewpAHw5qXcUhuookgyFajmmiWxgdj0x2O299vLTDlrk8UBqAPKNFzl79GX-q6tySmyUpQ",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR2EOiJn2SndhVJrvY7YNsZoL0dsCUqGAJoLf4WeGtBfw2Y-ByRu_TfCGnAeJvXHSM465_H8o5AihidkHn_k74Kerf9RP_Spw"
+      ],
+      "user_reviews": [
+        {
+          "title": "Buy them.",
+          "text": "This is an honest review.\nI was wanting the air max’s but I refuse to pay the price. These headphones are loud, yes others can hear your music outside of your headphones. When the Ai says “disconnected/connected” it’s honestly not that loud. I will say they do not hurt my ears when I wear these. You will have to be careful with them, don’t manhandle them because they will break. They don’t feel cheap but they also don’t feel expensive, if that makes any sense. Mine haven’t broke, but I’m not working out in them and being rough with them. I’m simply listening to music and watching TikTok’s. They do come with a cord if you didn’t want them to be wireless. I will say FaceTime it’s not that loud but I’ve only FaceTimed one person while wearing the headphones and it wasn’t loud and I was hearing a weird sound, but that also could be that persons phone or where they were located.\nI’m giving them a 4 star just because they do the job and the sound quality is on point.\nIf you want a dupe for the expensive headphones I’d buy these, well worth it in my opinion.",
+          "user_name": "Shana",
+          "source": "walmart.com",
+          "rating": 4,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2C8qMcjx88BKjkl7xU12cy2GmhJsQN_ikVxAxYP2GeZMtJBHdo119yIvo09qUJtMg_ww=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "not worth price",
+          "text": "youll get the exact same quality headphones at 5 and below, these are garbage. the sound is terrible, and you cant use them while they are charging ive had cheaper headphones that i could use while charging and when the battery gets low instead of 1 or 2 audio notifications to alert you it constnalty says ever 15 second for the last bit of life which is like 5-10 min that the battery is low instead of just letting you just wnjoy your music for a few min. dont waste your money theres better headphones for the same price",
+          "user_name": "nellie",
+          "source": "walmart.com",
+          "rating": 1,
+          "date": "7 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2a7-7hLPo2LwXlI7oA_notI4_g3Yv6DsUdOABFY0mJnwl9QPPetoAUCB-QnAy7tXnmog=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "I am SO jazzed and happy I bought these!",
+          "text": "These are comfortable, easy to use, rechargeable bluetooth headphones. The sound is particularly good (I paired them with my iPhone), and I look forward to using them on my next airplane trip. No idea about the built-in microphone though, since I have separate mics for my office. An older child can easily use these.",
+          "user_name": "MJ",
+          "source": "walmart.com",
+          "rating": 4,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK3WY4eX1Mp64ZuBmUhPG5BSQaeG2T3Km1kdIdsASOm5Fq5eDW6zX_wBj8r3THtA0HJfp6I=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSgdSNvABjZADWnc9m0J-3fpg3uuqnu64JeNNnV5eG1j98u72D8VYweUuShT2blpeQ8hmjpw59VzP481r8CGOYDgLT0g3qF"
+          ]
+        },
+        {
+          "title": "good but not durable",
+          "text": "they are good for a cheap pair of headphones but they are not aren't durable. one side earpiece broke after a month and the other just broke (had them 3 months).\nsound still works but can't wear them anymore.",
+          "user_name": "crystal84",
+          "source": "walmart.com",
+          "rating": 3,
+          "date": "3 weeks ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK3LGtt_XN9bZOdKXDf7g2M11-TJZgEuzM9aBVPBThjkgEkRdrlLNQ1t7lDm0XvhJWfD4w=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRqubqEgiO99itAkd_AaOaEYoxvWxFeiM7fXvQwcFxVqXon9MpqJ8WdpvXQxtZl8PxyfvsYKh5iswdun2baa1aVWVGtfcJ00g"
+          ]
+        },
+        {
+          "title": "Good sound, cheap material?",
+          "text": "sound quality is good mabye even a bit 2 loud, i can here my music without having them on. but broke within ten days of casual use. and looking from reviews it’s the same way others broke. seems i was not lucky.",
+          "user_name": "Anna",
+          "source": "walmart.com",
+          "rating": 3,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK12W-svN1W0CkMok8urmETXESgeAqSRgXv89Jrb9wxE1qMGbufHXERnCPF_sk2gnNzR5w=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT91iypYdGgRKjafZcjBL0I-rYraC2mtJIyUgc0z5HCOlXerdm9WLd2yrTFhikA1oeWIlJhi6HsG30MKXdR4Kkpek1R33BmAg",
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT24VbjlSaKhckLqbD7qZBgZaAPIy9WMkuKoyN4Nrp6TwAtA079TE0CWQ5Pr28NAbpe9Va620VtT9_mSNftNYgBBShhWP0x"
+          ]
+        },
+        {
+          "title": "soft and beautiful",
+          "text": "I absolutely love them. they are beautiful they are soft there comfortable in the sound is fantastic.",
+          "user_name": "John",
+          "source": "walmart.com",
+          "rating": 5,
+          "date": "3 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2za3TtdJty1-zBpDO-HE8lOd4wjJ5dH31RSMBVUZXbMOT47SvUqpPKU34okoL609JSsA=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcST5L9-3jBUdzzG9txWAqisYp5OhF18gkjqGjhbzyFzNV9OPcETDri7qHQwZKPNQEWbqfDqmbbSYQ6lqzouIvQOCYs3NILG"
+          ]
+        },
+        {
+          "text": "The headphones are comfortable and the range is really good too but I can hear the music through the headphones especially at full volume.",
+          "user_name": "Jasmine",
+          "source": "walmart.com",
+          "rating": 3,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK3VsX6i3_NalKhXzZDyGnvedE5RmRsQEJgO0rtQetFz1K9vhmXQiNueGUMSHv3E732l8g=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRUbEmPdVwqO_Lp9PflkVUpQypuWChu9ntIi4yUKA0Ofop500vMjBelVtdfy5eT9Ld5TaMkQLNeXWGPAf-Nt3Xb_sQYLf_Bkg",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQqjuZlt0HY8IheBT5O5JRJ-ZtF0ewpAHw5qXcUhuookgyFajmmiWxgdj0x2O299vLTDlrk8UBqAPKNFzl79GX-q6tySmyUpQ",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR2EOiJn2SndhVJrvY7YNsZoL0dsCUqGAJoLf4WeGtBfw2Y-ByRu_TfCGnAeJvXHSM465_H8o5AihidkHn_k74Kerf9RP_Spw"
+          ]
+        }
+      ],
+      "more_options": [
+        {
+          "title": "Onn Wireless On-Ear Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQESLVryosmSzZRLoaxAlmDH1KmAVyTXgzkauKJdtTbef8b2uJUm7N91nS2ZEvUSR_hH-Xcv69VmyXJ5n6cBvdP6SfTKYzNvUdQKbDBrPwpuN78fUea3NMK5h8",
+          "price": "$14.88",
+          "extracted_price": 14.88,
+          "reviews": 2000,
+          "rating": 4,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNTMyMjMyODc1MjE5MDY2MDg4MCIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjE0OTQ5ODAxMDU4NzY1NDI4Mzg4IiwiaW1hZ2VEb2NpZCI6IjE2NTk3MjUzOTM3NjU5MDgyNDczIiwicmRzIjoiUENfMTI2NTM1OTQ3OTY2MTcwODA5Mjl8UFJPRF9QQ18xMjY1MzU5NDc5NjYxNzA4MDkyOSIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTI2NTM1OTQ3OTY2MTcwODA5MjkiLCJtaWQiOiI1NzY0NjI0NTk4NzUxNzk5OTAiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "HyperGear Vibe Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRb3yqekm3llUi_WEzmOlErxj1NbnbYOcCY2RJ_5LsFEmp8NBeZVw3DeEeqXlecpEV6DmR_NSrjwm6SV15wGk9MWhll8rz8McMRvz66UA",
+          "price": "$16.99",
+          "extracted_price": 16.99,
+          "reviews": 26,
+          "rating": 4.5,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY2NDEzODY2NDMwNTMwMDkzOTIiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2MDA5OTI0NDQ3NTg5MzMxODE3IiwiaW1hZ2VEb2NpZCI6IjE1NTA5MzA0MTExODYzMjAyMDk2IiwicmRzIjoiUENfMjU2Mzg2NDczMDg0Mzc0Njk3NXxQUk9EX1BDXzI1NjM4NjQ3MzA4NDM3NDY5NzUiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjI1NjM4NjQ3MzA4NDM3NDY5NzUiLCJtaWQiOiI1NzY0NjI4MDkwMDg1MTE1NDQiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Wireless Bluetooth Over Ear Foldable Stereo Noise Cancelling Headphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTn2NefIgEIcES-EabcizKdunCKusQdnlX1QUJYjf2W_9NAjpachEdy5xPWVm9zpNBQyI1m6y8lnDAEfsuRMEvL201HOR9WhKPA8C4NKQiJLj6KDPVcSiys",
+          "price": "$8.78",
+          "extracted_price": 8.78,
+          "original_price": "$12",
+          "extracted_original_price": 12,
+          "reviews": 3,
+          "rating": 5,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiOTQ0NzQ0Mzg4Njg5ODIwMjAxMiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjU2ODk4Nzc1MzkwNzQ4MzQwOTEiLCJpbWFnZURvY2lkIjoiNTIzMzA2MTY3MjM2MzkyMDM5MCIsInJkcyI6IkNJRF85NDQ3NDQzODg2ODk4MjAyMDEyfFBST0RfQ0lEXzk0NDc0NDM4ODY4OTgyMDIwMTIiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjE0NTgwNTMyNTczOTIwMDIyMzU3IiwibWlkIjpudWxsLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Skullcandy Cassette Wireless On-Ear Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ3XC4lhpYzPrzJHtZ224UaXKxyu8Syy8VMKqRKNfa6nnXRAlafhtkfZlp6wpK-d7W1S4Eq-_-161WkVS-gl_Vl3UXfo8TuwKB4J87e6ZI4fcTUZVwi9cGDAg",
+          "price": "$31.09",
+          "extracted_price": 31.09,
+          "reviews": 592,
+          "rating": 4.2,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY5MjMxNTUxMjEzMDkyMjYxMzciLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxNzM2NDg5NjkxOTcxMDY5NDUzOSIsImltYWdlRG9jaWQiOiIyNTU1ODEyMjA4NDE5ODkyNzYwIiwicmRzIjoiUENfMTU4MjQ5NDU1NDU1NDY4MTgwMzF8UFJPRF9QQ18xNTgyNDk0NTU0NTU0NjgxODAzMSIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTU4MjQ5NDU1NDU1NDY4MTgwMzEiLCJtaWQiOiI1NzY0NjI4NTkwNzI1NTQ2MzQiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "RadioShack Bluetooth Headphones",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQZTfoZACia_Arh1QROa43VjaF2BNO2CF3dubgei8GN2-ohz8wMmWmZQUE0o7_6hTqsmptm_CR0moOYaxqjmWNXQzH9h3_DVNZR6YzzorHK9z-zsp_JTtb5",
+          "price": "$19.79",
+          "extracted_price": 19.79,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTA2OTY4Mjc2NTU3NDYxNTk3NDIiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxNDIzNTc2MzgzOTkzNzgyMDY0MyIsImltYWdlRG9jaWQiOiI1NjM3OTY0NDA3NTIyNzcxNTQ3IiwicmRzIjoiIiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiI0MzM2NzkzMTcwMDYxMzIyODA4IiwibWlkIjoiNTc2NDYyODM5NTAyNjEwNDMwIiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Wireless Bluetooth On-Ear Headphones with Microphone",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQk4wm2fYrfWCKWFthMpPUdyjrh5MMyq7ZYih6juZUBnvRy1ByA8HIfIQl5qv9TU5KBPbLs8EcvuXdkrKWwb-NzhvYyKlWGojN4HlAG69yRJmZhSgxBXJWp",
+          "price": "$26.98",
+          "extracted_price": 26.98,
+          "reviews": 1,
+          "rating": 5,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTM2NDUxNjQxNDI0ODg4MDE5NjMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxMDUyNjc2NzA3ODQzMzg0NTExNiIsImltYWdlRG9jaWQiOiIxMzAwNzU4Mjg5ODA2MDAwNDAwMCIsInJkcyI6IlBDXzE3NDEzNzcyODgyMzY5MzExNDA5fFBST0RfUENfMTc0MTM3NzI4ODIzNjkzMTE0MDkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjE0NTgwNTMyNTczOTIwMDIyMzU3IiwibWlkIjpudWxsLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        }
+      ]
+    }
+  }
+}

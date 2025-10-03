@@ -1,0 +1,546 @@
+{
+  "timestamp": "2025-10-03T23:09:27.693Z",
+  "query": "JVC Air Cushion In Ear Neckband Bluetooth Wireless Headphones",
+  "type": "immersive-product",
+  "data": {
+    "search_metadata": {
+      "id": "68e057a5634a63241a50c5c0",
+      "status": "Success",
+      "json_endpoint": "https://serpapi.com/searches/33a9c1201e5352a1/68e057a5634a63241a50c5c0.json",
+      "created_at": "2025-10-03 23:09:25 UTC",
+      "processed_at": "2025-10-03 23:09:25 UTC",
+      "google_immersive_product_url": "https://www.google.com/async/oapv?uule=w+CAIQICIaQXVzdGluLFRleGFzLFVuaXRlZCBTdGF0ZXM&yv=3&ei=oFfgaPTSDu2EwbkP55HB-QQ&q=wireless+headphones&gl=us&hl=en&cs=1&async=catalogid:16688650942094283897,gpcid:11057382588419764444,headlineOfferDocid:2418114912930532823,rds:PC_11057382588419764444|PROD_PC_11057382588419764444,imageDocid:15015256022928362453,isp:true,query:wireless%20headphones,mid:576462801270281769,pvt:hg,_fmt:jspb",
+      "raw_html_file": "https://serpapi.com/searches/33a9c1201e5352a1/68e057a5634a63241a50c5c0.html",
+      "prettify_html_file": "https://serpapi.com/searches/33a9c1201e5352a1/68e057a5634a63241a50c5c0.prettify",
+      "total_time_taken": 1.35
+    },
+    "search_parameters": {
+      "engine": "google_immersive_product",
+      "page_token": "eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY2ODg2NTA5NDIwOTQyODM4OTciLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIyNDE4MTE0OTEyOTMwNTMyODIzIiwiaW1hZ2VEb2NpZCI6IjE1MDE1MjU2MDIyOTI4MzYyNDUzIiwicmRzIjoiUENfMTEwNTczODI1ODg0MTk3NjQ0NDR8UFJPRF9QQ18xMTA1NzM4MjU4ODQxOTc2NDQ0NCIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTEwNTczODI1ODg0MTk3NjQ0NDQiLCJtaWQiOiI1NzY0NjI4MDEyNzAyODE3NjkiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiJ9"
+    },
+    "product_results": {
+      "thumbnails": [
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRndyxR5xg2VeU57oxQCqkaFqsKAMSpSKn55nClPx2lOcmD9dUDCOcFN-mEtIBBAqlqdsrd5vsNTW15xz9cursKcIZs3C8jB5YEB0jeOXN2bQN2CPR-gs44",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQOB4c12--XSD35fVVFDdYcoWO2-Utlz6hEWEMbOtFYIhXZn8gVs2MnUaHvNCXDN-Hgeunx-SHRru2I5M2Q4HztRIxD3u99gQaBaClKxpWI2IcEk_Aalmkp",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTt6yB9FtrTzfvICKU_xo0lKDbBb6-gSpRNfz1OfBE3Zm-BGyf1HTD2wnp-CM9Q62Dkxtt5rxwb-1-sIVc-5jhODe7IOTZp0wIOucMsOSgrLSzIETXh-Nb_",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTMsfTjif-EfdG-m7P0vm4yAhB-1IggLiIpH8sZQP6_djE4tvdG8oknI06pfCppDnRFvIhW1SBLdjpZdKWZiRKpf0by2AZsXThTcEY8ShA4WRwPogEm8DCDCw",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRkCfuasi3KleAJBHhnsmnG2A_96214mDOHBoHKO3mqNdMbOOZVPtcSA8YEI53kU_PNM9ltykcZEOKPZZ4O30fMKpx2X89vU0j9UCPU3KruPhZSooD6lcDL",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSqC47daG8LgYE637sn8xPDLesr13QOTqGXhdyR--DVlsT9LKAN6p2v3OvFKN-0HA1d36eQTsdqJftscZieC5FVWLfNr-t7CUUF-K_nnns",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ3BuPp3hlULaJkyoxgaYJFd7hRBpZQXhMNogYd5J0hbinwTd-0_pIIBBXJ6VgYaKfqqDJfbAFntxWwnTgD69zdgHU35_BBMuNxMMJ9QLeLOx1EUSsc_5Ly3A",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSTDkD2lDnJKancFQWETR-rZ0AbE8eKa2oEQzLBi7TWdB69WYhjIlIedazqkk_lIpBL5PaWUoflKtNYcCZMh9FlLuMQRCNVTnKsAIEpcgD0",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTFeC0zN7Kz-YIi5pOgLLRIqRMheDSsEDXYUKu9pXlN43MRf31lOfpuMToj9T-XnqAB8R8DZ8nXWZHAvyB6bufQVq-NyKIXIypOJceRKW95",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQoNdLh6ypjHAaBXzwtWyPh9BGd34qaBAGjdl3QC8hYi8sDHI_-2A-FuwDifN4_KY_yWXCxG2gTOvv-hQzrsi1kfpwnx8erXhvBwl3p-Kk",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQw1sppmWty9YCXryxMu-EUSx1Wfasv2RGHSV6IkAdDpCn6Anf7qf2Lk_MYShDIUIWSbtFrYXKbxwGqJ12KJZC2vsPtAptibmmETLzGpNiU",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSR9e2Xgprl3Hh7YtESlj0SibWS42UgAT2KQY4uMGUoZt-8LROkmrxoXSHAC7VpdfaKMOHq9Zv7RsnLQDsQcNPGPTtjwqoWOapYGiP0VFQ",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQz4vamokDMRbO0BIlhpyC2gxA-u4sWPEC2I69UbTU7pX2yDniHdkN72TpdJL1dcvEqHm1DD7XaZV_Xe2DGPRECqk3Bz5MOZGLTWKXgQHWz",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSdmGrlwuVEbuCYf351ukDemldouhWrw3YPVTjKL9c-AyfNVh1DrzFIlNW8aenyyR8kACFwdcNoIFvuAkdd-uIzcNGSwfN15g"
+      ],
+      "title": "JVC Air Cushion In Ear Neckband Bluetooth Wireless Headphones",
+      "brand": "JVC",
+      "reviews": 748,
+      "rating": 4,
+      "price_range": "$56-$62",
+      "stores": [
+        {
+          "name": "Best Buy",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.bestbuy.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.bestbuy.com/product/jvc-air-cushion-in-ear-neckband-bluetooth-wireless-headphones-black/J7GH43939C/sku/6415421?extStoreId=1153",
+          "title": "JVC - Air Cushion In Ear Neckband Bluetooth Wireless Headphones - Black",
+          "rating": 4.5,
+          "reviews": 2528,
+          "payment_methods": "PayPal, Zip accepted",
+          "tag": "Best price",
+          "details_and_offers": [
+            "In stock online and nearby",
+            "Free delivery by Oct 13 on orders $35+",
+            "Free 15-day returns"
+          ],
+          "price": "$59.99",
+          "extracted_price": 59.99,
+          "shipping": "+ $5.49",
+          "shipping_extracted": 5.49,
+          "total": "$65.48",
+          "extracted_total": 65.48
+        },
+        {
+          "name": "Staples",
+          "logo": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.staples.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.staples.com/jvc-wireless-earbuds-bluetooth-black-hafx41wb/product_24645558",
+          "title": "JVC Wireless Earbuds, Bluetooth, Black (HAFX41WB)",
+          "rating": 4.4,
+          "reviews": 312,
+          "payment_methods": "PayPal accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery between Mon - Wed"
+          ],
+          "price": "$60.99",
+          "extracted_price": 60.99,
+          "shipping": "Free",
+          "total": "$60.99",
+          "extracted_total": 60.99
+        },
+        {
+          "name": "Target",
+          "logo": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.target.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.target.com/p/jvc-in-ear-neckband-wireless-bluetooth-headphones-with-microphone-and-air-cushion-support-black/-/A-93462390?TCID=OGS&AFID=google&CPNG=Electronics+-+Target+Plus&adgroup=57-1&srsltid=AfmBOoqhOoYkMyoFRsNlFDjEMG3VTIZJXc_T8WqBVJ_AUYPdJai_imWrBlk",
+          "title": "JVC In-Ear Neckband Wireless Bluetooth Headphones with Microphone and Air Cushion Support (Black)",
+          "rating": 4.6,
+          "reviews": 6169,
+          "payment_methods": "PayPal, Affirm accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery between Sat - Tue",
+            "Free 90-day returns"
+          ],
+          "discount": "24% off",
+          "price": "$62.99",
+          "extracted_price": 62.99,
+          "original_price": "$82.99",
+          "extracted_original_price": 82.99,
+          "shipping": "Free",
+          "total": "$62.99",
+          "extracted_total": 62.99
+        }
+      ],
+      "stores_next_page_token": "uy66tHica15aklmSk3rT1ivMWcExs0jBubQ4IzM_T8EzT8E1sUjBLzU5OykxL0XBKac0tSQ_vyRDITyzKDUntbhYwSM1MaUgIz8vtXhJcX5RJvPi3Lx8LgDfgR58",
+      "about_the_product": {
+        "title": "Pairing | HA-FX41W | User manual",
+        "link": "https://manual3.jvckenwood.com/accessory/headphones/contents/ha-fx41w/en/BONDSYcrnkiwtt.php",
+        "displayed_link": "manual3.jvckenwood.com",
+        "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://manual3.jvckenwood.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL&nfrp=2",
+        "description": "Wireless in-ear headphones for secure and comfortable fit with Air Cushion support structure. In-Ear Headphones with Air Cushion The \"Air Cushion\" support fits comfortably and securely in your ear for long listening enjoyment. Hear your music without interruption thanks to the noise isolation the structure fitting provides. 24-Hour Long Battery Life & Rain Proof (IPX4) Enjoy 24-hour of wireless playback with built-in rechargeable battery. The HA-FX41W is rated IPX4, featuring water resistance to sweat, splashing, and the occasional unexpected rain shower. Integrated 3-Button Remote with Mic The 3-button remote with microphone allows control of volume up/down, play/pause, and answering calls. Voice Assistant compatible feature lets you enjoy the convenience and benefits of digital personal assistants. Casual 3 Color Options with Built-in Magnets The neckband design and stylish colors provide a fresh look. Built-in housing magnets secure the headphones around your neck when not in use helps prevent them from falling off. The tangle-free cable enables you to enjoy hassle-free listening.",
+        "features": [
+          {
+            "title": "Max Battery Life",
+            "value": "24 hours"
+          },
+          {
+            "title": "Rechargeable",
+            "value": "Yes"
+          },
+          {
+            "title": "Recharge Time",
+            "value": "3 hours"
+          },
+          {
+            "title": "Wireless Type",
+            "value": "Bluetooth"
+          },
+          {
+            "title": "BT Version",
+            "value": "5.0"
+          },
+          {
+            "title": "Trans Range",
+            "value": "33 feet (10 m)"
+          },
+          {
+            "title": "On-ear",
+            "value": "No"
+          },
+          {
+            "title": "Over-ear",
+            "value": "No"
+          },
+          {
+            "title": "Earpads",
+            "value": "Yes"
+          },
+          {
+            "title": "In-Ear",
+            "value": "Yes"
+          },
+          {
+            "title": "Mic",
+            "value": "Yes"
+          },
+          {
+            "title": "Mic Count",
+            "value": "1"
+          },
+          {
+            "title": "Det Mic",
+            "value": "No"
+          },
+          {
+            "title": "Mic Mount",
+            "value": "Integrated"
+          },
+          {
+            "title": "Ret Mic",
+            "value": "No"
+          },
+          {
+            "title": "Driver Size",
+            "value": "8.6 mm"
+          },
+          {
+            "title": "Freq Response",
+            "value": "20 - 20000 Hz"
+          },
+          {
+            "title": "Driver Tech",
+            "value": "Dynamic"
+          },
+          {
+            "title": "Impedance",
+            "value": "16 Ω"
+          },
+          {
+            "title": "Magnet Mat",
+            "value": "Neodymium"
+          },
+          {
+            "title": "Style",
+            "value": "In-Ear"
+          },
+          {
+            "title": "Material",
+            "value": "Plastic"
+          },
+          {
+            "title": "Water Prot",
+            "value": "IPX4"
+          },
+          {
+            "title": "Weight",
+            "value": "0.26 lb (113 g)"
+          },
+          {
+            "title": "Depth",
+            "value": "1.339-7.9 in"
+          },
+          {
+            "title": "Ear Pad Mat",
+            "value": "Silicone"
+          },
+          {
+            "title": "Height",
+            "value": "1.5-7.48 in"
+          },
+          {
+            "title": "Width",
+            "value": "5.906-7.48 in"
+          },
+          {
+            "title": "Noise Canceling",
+            "value": "No"
+          },
+          {
+            "title": "Surround Sound",
+            "value": "No"
+          },
+          {
+            "title": "Assist Support",
+            "value": "Yes"
+          },
+          {
+            "title": "Charging Case",
+            "value": "No"
+          },
+          {
+            "title": "Remote Ctrl",
+            "value": "Yes"
+          },
+          {
+            "title": "Adaptive EQ",
+            "value": "No"
+          },
+          {
+            "title": "Bass Effects",
+            "value": "No"
+          },
+          {
+            "title": "Det Cable",
+            "value": "No"
+          },
+          {
+            "title": "Touch Controls",
+            "value": "No"
+          },
+          {
+            "title": "In-cord Ctrl",
+            "value": "Yes"
+          },
+          {
+            "title": "Incl Acc",
+            "value": "Extra ear tips, USB cable"
+          },
+          {
+            "title": "For Gaming",
+            "value": "No"
+          },
+          {
+            "title": "Rec Use",
+            "value": "Calls, Music"
+          },
+          {
+            "title": "Use w<wbr>/<wbr> Phones",
+            "value": "Yes"
+          },
+          {
+            "title": "Body Part Use",
+            "value": "Ears"
+          },
+          {
+            "title": "For Kids",
+            "value": "No"
+          },
+          {
+            "title": "Occ Style",
+            "value": "Sport, Workout"
+          },
+          {
+            "title": "Gift for New Dads",
+            "value": "No"
+          },
+          {
+            "title": "Typ Users",
+            "value": "Casual users"
+          }
+        ]
+      },
+      "top_insights": [
+        {
+          "title": "Sound Quality (Bass, Treble)",
+          "items": [
+            {
+              "key_point": "Good sound quality",
+              "snippet": "The sound quality is very good. It is well balanced with just the right amount of bass and mid-range. I use them with my Samsung tablet when I'm on my exercise",
+              "user": "Lewie70",
+              "date": "4y",
+              "source": "bestbuy.com"
+            },
+            {
+              "pros": ["Excellent sound clearity"],
+              "cons": ["Limited volume"],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.bestbuy.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.bestbuy.com/site/reviews/jvc-air-cushion-in-ear-bluetooth-wireless-headphones-black/6412846",
+              "date": "2w",
+              "source": "Best Buy",
+              "title": "Customer Reviews: JVC Air Cushion In Ear Bluetooth Wireless Headphones Black HAFX22WB"
+            }
+          ]
+        },
+        {
+          "title": "Comfort (Headband, Fit)",
+          "items": [
+            {
+              "key_point": "Comfortable",
+              "snippet": "They’re so comfortable, I forget I have them on. They don’t last more than a year or two, though, with constant use (which is how I used them). But, for the",
+              "user": "Woody",
+              "date": "2y",
+              "source": "bestbuy.com"
+            },
+            {
+              "pros": ["Fit comfortably and securely in the ears"],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.bestbuy.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.bestbuy.com/site/reviews/jvc-air-cushion-in-ear-bluetooth-wireless-headphones-black/6412846",
+              "date": "2w",
+              "source": "Best Buy",
+              "title": "Customer Reviews: JVC Air Cushion In Ear Bluetooth Wireless Headphones Black HAFX22WB"
+            }
+          ]
+        }
+      ],
+      "ratings": [
+        {
+          "stars": 1,
+          "amount": 75
+        },
+        {
+          "stars": 2,
+          "amount": 47
+        },
+        {
+          "stars": 3,
+          "amount": 79
+        },
+        {
+          "stars": 4,
+          "amount": 149
+        },
+        {
+          "stars": 5,
+          "amount": 398
+        }
+      ],
+      "reviews_images": [
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTjKyOKqk_ujKR4SP_uYc8qXj9Qx3sREw8HRr90G2G-1yc11xKz3qfvJRBDBWBxBD6vPHtYVrr2L1xP7rRkXMdscRdnna4Q",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQnh4vSuKero7CsBAn6mH1U7ln39mwf3bJ7w74FNN8H7vW0_Q7aY6kD-7RDioqZpjGYSu8UFzB6b0fAc9cIBCweMowCusuHgQ",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSx9-dLJV8s7R2lEXArxU9TGoqn0uUzBkmrFJ_o02qlmvn-Ys21ztS1OMwJpSExcgLzmxcnHUXeUzKyrsXmKgrOJ4PRZV-A",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRNLjrLUoyOuzVYEzNCaEL-Rmf4TUKGEvr28PWYRxlCowS4PYwiwoxnianK68q45DgDDw4HPcmRk83KzENe5YZW27VCVLSv",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTXf1E1x1dSeERVyKle17F8Sb1y840Qs2LPcDqjJGZTiEMkDhEZVCD6PhywiEyiMt1q3RxnS5E_bGt97RI3sSpqOPvLx74F",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSx5zKoMGRKI5Ukx7jJBueOWY9xHupaDsU9hYHrupnW5NeGgGYN19vMrbCiNwb31xCrrlfyvZiT2SMspFiWTG-aZN4nUdCv"
+      ],
+      "user_reviews": [
+        {
+          "title": "Perfect for anyone who wants the versatility that this provides",
+          "text": "It fits my needs. I can choose to listen to one ear pod and tuck the other in my shirt. Having the necklace form makes this possible. I cannot imagine having something in my ear 24/7 as many I have seen walking around , oblivious to their surroundings.If I'm out and about I feel safer with one ear pod so that I can hear the noises around me.",
+          "user_name": "mamstasik",
+          "source": "ebay.com",
+          "rating": 5,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK3Sem3jWC5bH5Fnj0NDwT9K23ZB1A9933mfwRF7CyIHT5UW0nzE0_010uvUDIr0JZMMiw=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "You can get much better for less",
+          "text": "I use headphones for sleeping, and I bought these to replace an old cheap pair that died after 4 years, I thought I’d splurge a little and get a better brand and see how it goes. The sound was pretty good at first, but over time, that gradually diminished, and now, I need to turn my volume to almost max (my phone won’t let me go full max for safety purposes) just to barely hear it. I tried a set of ear buds I got from a gas station for $4.99 and they have plenty of volume, so it’s not my phone or a settings issue. Also worth noting, these are extremely uncomfortable in the ear after a few hours. They connect good and the battery lasts a decent amount of time, so what could have been a good set of headphones , they dropped the ball on the sound part- which is an important aspect of this product. The stars are for the great sound quality it had at first , battery and connectivity, but the cons of these brought it down to 2 stars. Big disappointment when you consider JVC once had a very reputable name in sound.",
+          "user_name": "Krystof",
+          "source": "bestbuy.com",
+          "rating": 2,
+          "date": "4 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK39HLf4mqZliBp957-jV3OSKr2jYMV5VlqD2hDMUvrJDcbN4f5fWrLwzyKhxYu7KQFVCA=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "TLDR: I hate these earbuds",
+          "text": "When my first pair of earbuds finally wore out, I thought these would be an upgrade. They cost a little bit more and seemed to have a better design, and if the cheap bluetooth earbuds I had bought before managed to last 2 full years of daily use these should be even better. I was an idiot. The audio quality seemed to be equal at first, until I noticed these like to randomly cut out every now and again, only for about a second, but its enough to be an annoyance. Not only this, but I discovered both the left and right earbuds both played the left-side audio, which sucked for both asmr as well as listening to music in sterio. I had put up with these issues, but then I ran into the problem of them shutting off and not turning back on until they are charged despite having battery. This has happened twice before, but the third time it happened I plugged the headphones in for a second, unpluged them, then managed to connect them to my phone. Checked their battery: 60%. Should have been fine. The second I start a video they immediately shut off. I plug them in, but they give little indication they are charging. I've gotten little flashes from the red light saying they are plugged in but it immediately goes out again. I held the button down and they will not turn on. I checked the internet for some way to fix this issue, and discovered the screenshot below. If they aren't up to JVC's standards WHY IN GODS NAME ARE YOU SELLING THEM. Look idk if I'm taking that line out of context, as when I opened the page I couldn't read that stated anywhere though that may just mean it was hidden really well (or I'm an idiot which was stated before to be highly likely). I am so fed uo with these things I made an entire account on here just to leave this one review. May whoever reads this have a better day than I and please for the love of god do not purchase these.",
+          "user_name": "Meephur",
+          "source": "bestbuy.com",
+          "rating": 1,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK0OMLN2myKwJFK8IEa89NQJEhFBaaVAW4xUBc2WxOQVMx1hdX0gh-ozzEBNZO8wPcbuTQ=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTjKyOKqk_ujKR4SP_uYc8qXj9Qx3sREw8HRr90G2G-1yc11xKz3qfvJRBDBWBxBD6vPHtYVrr2L1xP7rRkXMdscRdnna4Q"
+          ]
+        },
+        {
+          "title": "Pleasant Surprise",
+          "text": "I'm hard on headphones, lose em, break em, wear em out. Gym rat here so they get the sweat as well as oops floir-drops. Love these sturdy, simple, great soundind, great earpiece design - stays snug into your ear, paired first time. Did i mention the unbelievable sound quality? I'm not a blogger, not paid in any way. Have spent a ton more money on top of the line other mfgs head phones, always disappointing. These are awesome and so reasonably priced.",
+          "user_name": "JimmyTheWhipp",
+          "source": "bestbuy.com",
+          "rating": 5,
+          "date": "2 years ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK0P2sGdEv_3xhJSqhIikZnxlRzw9ZsybxFFM9Bv2NTwJQRWfGrqO3benCSCerEgY_eQDg=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQnh4vSuKero7CsBAn6mH1U7ln39mwf3bJ7w74FNN8H7vW0_Q7aY6kD-7RDioqZpjGYSu8UFzB6b0fAc9cIBCweMowCusuHgQ"
+          ]
+        },
+        {
+          "title": "Amazing Sound Quality!",
+          "text": "i love my new earphones, they are super lightweight, my music can be heard just so well, and my workouts are longer with my music playing for motivation. Sound quality is excellent. Thank you!",
+          "user_name": "Wbaldo777",
+          "source": "bestbuy.com",
+          "rating": 5,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2bnbAIH47hxa9MTZrjMZWHUwovgTt_ENQFhQQFugwGgtz3-7aIIcfNNOkcS8-h_jW1Tw=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSx9-dLJV8s7R2lEXArxU9TGoqn0uUzBkmrFJ_o02qlmvn-Ys21ztS1OMwJpSExcgLzmxcnHUXeUzKyrsXmKgrOJ4PRZV-A",
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRNLjrLUoyOuzVYEzNCaEL-Rmf4TUKGEvr28PWYRxlCowS4PYwiwoxnianK68q45DgDDw4HPcmRk83KzENe5YZW27VCVLSv"
+          ]
+        },
+        {
+          "title": "Headset rocks",
+          "text": "This Bluetooth headset rocks and i will be so honored to recommend it to anyone who want hear clearly and sound audio",
+          "user_name": "JohnO",
+          "source": "bestbuy.com",
+          "rating": 5,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK1IPmQnb6bPv7n_srNFs9BkJXHXRG-idn7Oeoif-zDFVb0VIBr5BCiMlaBFvjCQ3mIthQ=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTXf1E1x1dSeERVyKle17F8Sb1y840Qs2LPcDqjJGZTiEMkDhEZVCD6PhywiEyiMt1q3RxnS5E_bGt97RI3sSpqOPvLx74F"
+          ]
+        },
+        {
+          "title": "Bluetooth headphones",
+          "text": "Instructions was not in the package had to look up on internet. Learned to work with my music but not the phone.",
+          "user_name": "DianneW",
+          "source": "bestbuy.com",
+          "rating": 3,
+          "date": "a year ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK1SdDJ45kX3hYcy_ZIVjaWGQBNRsh3DDcFDfuCdLaWTMyY_xR5g_YCNOXVaLHj9KLecFQ=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSx5zKoMGRKI5Ukx7jJBueOWY9xHupaDsU9hYHrupnW5NeGgGYN19vMrbCiNwb31xCrrlfyvZiT2SMspFiWTG-aZN4nUdCv"
+          ]
+        }
+      ],
+      "more_options": [
+        {
+          "title": "JLab Go Air Sport True Wireless Earbuds",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTwg6-XVYWOrDoPLW_6O8vxiIZ_K-__qbsR7OsTW_AAYRl75d2Y47J9ObmRvmhJzT9lThXY57rJokYWOKRS6YE_uRNVnXa8Bx1dyOYnqq1wwRWuo3Gfps1s9Q",
+          "price": "$23.99",
+          "extracted_price": 23.99,
+          "original_price": "$30",
+          "extracted_original_price": 30,
+          "reviews": 8000,
+          "rating": 4.1,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY1MjAzMDY0NDQ3NTYwNjUyNjkiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2MTU0OTcwNjI5OTgwODEyNjkyIiwiaW1hZ2VEb2NpZCI6IjE1MDE1MjU2MDIyOTI4MzYyNDUzIiwicmRzIjoiUENfMTQ4MjMyNDE3NzMxNDAwMzkzMzh8UFJPRF9QQ18xNDgyMzI0MTc3MzE0MDAzOTMzOCIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTQ4MjMyNDE3NzMxNDAwMzkzMzgiLCJtaWQiOiI1NzY0NjI3NzU4MTM2MDQ0MjYiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "JLab Go Air Pop True Wireless Earbuds",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQjHc-V5eDK32N9IgErE45bOCaa2aEUGtOaxpRI5IKw75Xgb7mUPwGgVZvzlIrtb20K9sSQRXi9cGwZOS0bIyKkxwtSD3YdFnf_Amei6H8oJk9FpD-8kBPw",
+          "price": "$18.49",
+          "extracted_price": 18.49,
+          "original_price": "$25",
+          "extracted_original_price": 25,
+          "reviews": 9000,
+          "rating": 4.3,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTI0NDQ1MDM0NDA2MDIxNDE0MzYiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxMDI0NTIxOTI1MzQ0MjMwMDEyNCIsImltYWdlRG9jaWQiOiI2NjY5OTc1MTU1Njg5NzQ0Njg5IiwicmRzIjoiUENfOTE0NjQxMTM1MzU3MzExMzgyNnxQUk9EX1BDXzkxNDY0MTEzNTM1NzMxMTM4MjYiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjkxNDY0MTEzNTM1NzMxMTM4MjYiLCJtaWQiOiI1NzY0NjI4MDEyNzAyODE3NjkiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Raycon The Everyday Over Ear Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTgrWk_Z26PXa7xE6p1cuxyile1222LDCIBjE2wLU1MDthonEZ6qHn65R_sn2gzbSJk5XmryWBjV7HtBuhw_-EQRmU_b1c47mX-rmZs-g_4kKNbSl7Jcbhvlg",
+          "price": "$74.99",
+          "extracted_price": 74.99,
+          "original_price": "$100",
+          "extracted_original_price": 100,
+          "reviews": 536,
+          "rating": 4.6,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTgzMTM1NTIxNjA5MjgyOTA3NTMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIyODAwMjg4MTQwNzY3NDEzMzk3IiwiaW1hZ2VEb2NpZCI6IjYwMDIzMjY4NzU5MTk0NzAwMjkiLCJyZHMiOiJQQ181MjQ2NTM4MDk2ODg5Mzc2ODI0fFBST0RfUENfNTI0NjUzODA5Njg4OTM3NjgyNCIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiNTI0NjUzODA5Njg4OTM3NjgyNCIsIm1pZCI6IjU3NjQ2MjQ0NDc4MjE4NjE2OSIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "JVC Fitness True Wireless In-Ear Bluetooth Headphones HAEC75TB",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQlKBQ0PrscuidYz5VajRcn5ld6YLVH_WyEBqP86eM_j4vFgATWYlh4m334fvtV0EKRT17SMRLTMtCyy9cP6hXUi8oOIrLZd0xWuuQz3TQ",
+          "price": "$79.99",
+          "extracted_price": 79.99,
+          "reviews": 2,
+          "rating": 3.5,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTUxNDIzMzUyNDM1MDQ4MDgxOTgiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxMDEyMzY4NzU3OTcyMTYzMjU2OSIsImltYWdlRG9jaWQiOiIxMDU1MTU2NjU0NTA2MDg0NzUwNCIsInJkcyI6IlBDXzExMTM4MjE0NDQ5MzM0Mjc1NjE5fFBST0RfUENfMTExMzgyMTQ0NDkzMzQyNzU2MTkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjExMTM4MjE0NDQ5MzM0Mjc1NjE5IiwibWlkIjoiNTc2NDYyODY0NzE5ODg0MTk1IiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Gabba Goods Wireless Over Ear Bluetooth Headphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR7kiCu1RCDjeKCOdRhvPrXNp1QLD5l-Z65AoHs5eh05W0EF-yV0MzyrJr_sQboa2gtQrE56PyBdvxXYJaz2ue4rOu62o2KP0-5A6xJcR5DhDlkKSISAIxI",
+          "price": "$26.99",
+          "extracted_price": 26.99,
+          "original_price": "$30",
+          "extracted_original_price": 30,
+          "reviews": 6,
+          "rating": 3.3,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNjE2MjcxOTk2MDUzMzUyNTExMSIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjExMzc0NDgzNjYxNTI5MjQ3NDc5IiwiaW1hZ2VEb2NpZCI6Ijg0MjcxNDQ5NTQ0Mjg2NzIxMzAiLCJyZHMiOiJQQ18xNzY0OTU0NjQ2Mzc1NzcxNDIxOXxQUk9EX1BDXzE3NjQ5NTQ2NDYzNzU3NzE0MjE5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxNzY0OTU0NjQ2Mzc1NzcxNDIxOSIsIm1pZCI6IjU3NjQ2MjcwNDYzNTc3MDUxOSIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "JBL Vibe Beam 2 True Wireless Noise Cancelling Earbuds",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRjzdvBYZsnhsaeIglCKHtIXLR2EWmH7NIUrx5TYEKVvYryLnrcHmCqIFmUxXT9vAd8HjISE8KYWwL4DheAZGwek0TKY2FqSOYWrzQ_Ps6wd1GHuVT79bV7",
+          "price": "$64.95",
+          "extracted_price": 64.95,
+          "reviews": 455,
+          "rating": 4.2,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTc0OTUxOTY5ODIxNjk2MzE2OSIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjE0MTE5NTEzNjE0MDE2MTY4MzczIiwiaW1hZ2VEb2NpZCI6IjEyMjc3MTM4OTEyMDE3NjUzMTkyIiwicmRzIjoiUENfNTI3MDc5MjExNDU3ODAwODM4OXxQUk9EX1BDXzUyNzA3OTIxMTQ1NzgwMDgzODkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjUyNzA3OTIxMTQ1NzgwMDgzODkiLCJtaWQiOiI1NzY0NjI4MDEyNzAyODE3NjkiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        }
+      ],
+      "variants": [
+        {
+          "title": "Color",
+          "items": [
+            {
+              "name": "Any Color",
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY2ODg2NTA5NDIwOTQyODM4OTciLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIyNDE4MTE0OTEyOTMwNTMyODIzIiwiaW1hZ2VEb2NpZCI6IjE1MDE1MjU2MDIyOTI4MzYyNDUzIiwicmRzIjoiUENfMTEwNTczODI1ODg0MTk3NjQ0NDR8UFJPRF9QQ18xMTA1NzM4MjU4ODQxOTc2NDQ0NCIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTEwNTczODI1ODg0MTk3NjQ0NDQiLCJtaWQiOiI1NzY0NjI4MDEyNzAyODE3NjkiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6IiJ9"
+            },
+            {
+              "name": "Black",
+              "selected": true,
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY2ODg2NTA5NDIwOTQyODM4OTciLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIyNDE4MTE0OTEyOTMwNTMyODIzIiwiaW1hZ2VEb2NpZCI6IjE1MDE1MjU2MDIyOTI4MzYyNDUzIiwicmRzIjoiUENfMTEwNTczODI1ODg0MTk3NjQ0NDR8UFJPRF9QQ18xMTA1NzM4MjU4ODQxOTc2NDQ0NCIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTEwNTczODI1ODg0MTk3NjQ0NDQiLCJtaWQiOiI1NzY0NjI4MDEyNzAyODE3NjkiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6IiJ9"
+            },
+            {
+              "name": "Green",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY2ODg2NTA5NDIwOTQyODM4OTciLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIyNDE4MTE0OTEyOTMwNTMyODIzIiwiaW1hZ2VEb2NpZCI6IjE1MDE1MjU2MDIyOTI4MzYyNDUzIiwicmRzIjoiUENfMTEwNTczODI1ODg0MTk3NjQ0NDR8UFJPRF9QQ18xMTA1NzM4MjU4ODQxOTc2NDQ0NCIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTEwNTczODI1ODg0MTk3NjQ0NDQiLCJtaWQiOiI1NzY0NjI4MDEyNzAyODE3NjkiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6IkVnb0l6dTVtRU9LUC1kMEQifQ%3D%3D"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

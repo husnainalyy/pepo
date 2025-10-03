@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
-import connectDB from '@/lib/mongodb';
-import SearchHistory from '@/models/SearchHistory';
+import { SearchHistoryService } from '@/services/searchHistoryService';
 
 export async function GET() {
   try {
@@ -11,18 +10,19 @@ export async function GET() {
       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
     }
 
-    await connectDB();
+    const result = await SearchHistoryService.getSearchHistory(user.userId, 20);
 
-    const history = await SearchHistory.find({ userId: user.userId })
-      .sort({ createdAt: -1 })
-      .limit(20)
-      .select('query totalResults searchTime createdAt')
-      .lean();
-
-    return NextResponse.json({
-      success: true,
-      history,
-    });
+    if (result.success) {
+      return NextResponse.json({
+        success: true,
+        history: result.history,
+      });
+    } else {
+      return NextResponse.json(
+        { error: result.error || 'Failed to get search history' },
+        { status: 500 }
+      );
+    }
   } catch (error) {
     console.error('Get search history error:', error);
     return NextResponse.json(

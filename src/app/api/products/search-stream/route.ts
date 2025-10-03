@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ProductService } from '@/services/productService';
 import { StreamingSearchService } from '@/services/streamingSearchService';
+import { SearchHistoryService } from '@/services/searchHistoryService';
 import { SearchParams } from '@/types/product';
 import { getUserFromRequest } from '@/lib/auth';
-import connectDB from '@/lib/mongodb';
-import SearchHistory from '@/models/SearchHistory';
-import Product from '@/models/Product';
 
 export async function POST(request: NextRequest) {
   try {
@@ -64,55 +62,30 @@ export async function POST(request: NextRequest) {
             // Collect products for database storage
             if (result.type === 'products' && result.products) {
               allProducts.push(...result.products);
-
-              // Save products to database immediately (non-blocking)
-              try {
-                await connectDB();
-                for (const product of result.products) {
-                  await Product.findOneAndUpdate(
-                    { link: product.link },
-                    product,
-                    { upsert: true, new: true }
-                  );
-                }
-                console.log(
-                  `💾 Saved ${result.products.length} products to DB`
-                );
-              } catch (dbError) {
-                console.error('⚠️ Error saving products to DB:', dbError);
-              }
             }
 
             // Handle completion
             if (result.type === 'complete') {
-              // Save search history to database
+              // Save search history to database using the service
               try {
-                await connectDB();
-
-                // Get product IDs from database
-                const productIds = [];
-                for (const product of allProducts) {
-                  const existingProduct = await Product.findOne({
-                    link: product.link,
-                  });
-                  if (existingProduct) {
-                    productIds.push(existingProduct._id);
-                  }
-                }
-
-                // Save search history record
                 const searchTime = Date.now() - searchStartTime;
-                await SearchHistory.create({
-                  query: searchParams.query,
-                  results: productIds,
-                  totalResults: allProducts.length,
-                  searchTime,
-                  userId: user.userId,
-                });
-
-                console.log(
-                  `📊 Search history saved: ${allProducts.length} products in ${searchTime}ms`
+                const saveResult = await SearchHistoryService.saveSearchResults(
+                  searchParams.query,
+                  allProducts,
+                  user.userId,
+                  searchTime
                 );
+
+                if (saveResult.success) {
+                  console.log(
+                    `📊 Search history saved: ${allProducts.length} products in ${searchTime}ms`
+                  );
+                } else {
+                  console.error(
+                    '⚠️ Error saving search history:',
+                    saveResult.error
+                  );
+                }
               } catch (dbError) {
                 console.error('⚠️ Error saving search history:', dbError);
               }

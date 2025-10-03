@@ -155,7 +155,14 @@ export class ProductService {
       const results = await Promise.allSettled(apiPromises);
 
       results.forEach((result, index) => {
-        const apiNames = ['poshmark', 'rainforest', 'ebay', 'etsy', 'serpapi', 'brave'];
+        const apiNames = [
+          'poshmark',
+          'rainforest',
+          'ebay',
+          'etsy',
+          'serpapi',
+          'brave',
+        ];
         const apiName = apiNames[index];
 
         if (
@@ -211,7 +218,14 @@ export class ProductService {
       const results = await Promise.allSettled(apiPromises);
 
       results.forEach((result, index) => {
-        const apiNames = ['rainforest', 'ebay', 'target', 'etsy', 'serpapi', 'brave'];
+        const apiNames = [
+          'rainforest',
+          'ebay',
+          'target',
+          'etsy',
+          'serpapi',
+          'brave',
+        ];
         const apiName = apiNames[index];
 
         if (

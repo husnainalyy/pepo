@@ -1,0 +1,2391 @@
+{
+  "timestamp": "2025-10-03T23:09:28.646Z",
+  "query": "JBL Tune 670NC Noise Cancelling Wireless On-Ear Headphones",
+  "type": "immersive-product",
+  "data": {
+    "search_metadata": {
+      "id": "68e057a60ccffb7088d7953a",
+      "status": "Success",
+      "json_endpoint": "https://serpapi.com/searches/bf87929ccd473544/68e057a60ccffb7088d7953a.json",
+      "created_at": "2025-10-03 23:09:26 UTC",
+      "processed_at": "2025-10-03 23:09:26 UTC",
+      "google_immersive_product_url": "https://www.google.com/async/oapv?uule=w+CAIQICIaQXVzdGluLFRleGFzLFVuaXRlZCBTdGF0ZXM&yv=3&ei=oFfgaPTSDu2EwbkP55HB-QQ&q=wireless+headphones&gl=us&hl=en&cs=1&async=catalogid:18053905879691193033,gpcid:10307120160428463139,headlineOfferDocid:6767670096120494247,rds:PC_10307120160428463139|PROD_PC_10307120160428463139,imageDocid:9903745502095431459,isp:true,query:wireless%20headphones,mid:576462461014892404,pvt:hg,_fmt:jspb",
+      "raw_html_file": "https://serpapi.com/searches/bf87929ccd473544/68e057a60ccffb7088d7953a.html",
+      "prettify_html_file": "https://serpapi.com/searches/bf87929ccd473544/68e057a60ccffb7088d7953a.prettify",
+      "total_time_taken": 0.85
+    },
+    "search_parameters": {
+      "engine": "google_immersive_product",
+      "page_token": "eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTgwNTM5MDU4Nzk2OTExOTMwMzMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2NzY3NjcwMDk2MTIwNDk0MjQ3IiwiaW1hZ2VEb2NpZCI6Ijk5MDM3NDU1MDIwOTU0MzE0NTkiLCJyZHMiOiJQQ18xMDMwNzEyMDE2MDQyODQ2MzEzOXxQUk9EX1BDXzEwMzA3MTIwMTYwNDI4NDYzMTM5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMDMwNzEyMDE2MDQyODQ2MzEzOSIsIm1pZCI6IjU3NjQ2MjQ2MTAxNDg5MjQwNCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIn0="
+    },
+    "product_results": {
+      "thumbnails": [
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSsweP5Yebb-3cKzQHoZYwejcKaCuYHtkNfP9O3_GHq3nVlco4aPzV0qbvZqdqkAjya_Rzv8cGwU5d8MFUZ02n0knnnCYEKRw",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTSPEWDVLuyy5-R2jIJ4a6HoegjTLIe5WWyfe-o5D0X-zvQstMGLC_Q8xYKYZMj3HDIU0cmgpvDbF2hr_Yzua2jpwqaVO2_g8owIEWOBg-H",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSlHrfXR416QQ-PIVGOFnf1mfMTFPG5IFH05AhQSpT2ofS5UaCXtQGRSyHj2Z2UjvdO223kN9KsrItxwQfg4hmAYTWeU9DIP88f3bVSSueNngNt9gR98sd_4lE",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTsAiOY4HlmxPA3vJnBsLSaR5QqHbkLF1RycqllwShIx80inhg3YDEPxyiZNAzcprBFY3XeIHuzoGhDJ9n5SKwT9eXHdBsvjyGpo5rZAPpN881OmtflKWi5",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQhefgrso9aCPOFU_Xuo8PQYazwvVt0LMcJT4UItsCSj2sEk1s-2OfNxZiQR3or8FsQYbl2HaQutgcG0iAAjVtGOH6Rld12dMiYuXeqKqE_poQlUMeCTob3ZQ",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR7Hmx7SiQgYfKzPBTCEqJdIx3f-pT4BMV0TTBrr3_E9Aqz9TspV6Mr-ziOC4ZkYuPGU4qePb4XhRvuWXRdJyywfLKUxbmpX8lQtizNVDFQLkRg5-p7fW7UxA",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRIvggP7X-vU8EPUTa5e8zqEUzWAqx0s2dOPTc__iDBSaCYbLoWWEUnHxGQY2gOGi518_u6TwnT9wBAfMnIR4JY69AxDWiQqDu3O-N-6XpMgEsbrb7fCAJe6w",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR_xql0WWWlgPtUsh5PF_WGAbXKA8pSDAh8J2rQ98VDWpJxGuQWV2kRLtrzv7rowTROe5l7SrfMi1ZWd7r1ixMsB1NakgjzO_hNeSe8oOaLzVhHfJ_cGuCQ",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTrV0VLcZ8YgywBEv1lX0nk2ctCl7_nOJk7vTnNtCdZ21xgOkH1UaG3PdHpmp0WAOlo5iNGnfG4Jf5IA8sVrbDhyCoI7zQX875ObkiojPVCRj9q4INkJnyoRQ",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQGfsAzs2gU3ftKkoB0idRE9W21qan2MMAvbva8RW5nr5yJVRbwBdpKPXYIQvm6uPPiM8m7p5uiNh0Pc2LiZ0aWABt4oJMG3iHWp9xIcwtkdyVdY0OmmOCfvg",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQZss5dPXdIOY58M2goK1RdTJhcuyj9n0ALy5S7FNkKhI1WfOkfeE-qhHZOI5lWHOL_PnnKqPioQYnVfEd1yle5dsgyda-P8Cgs5ytf99JvxP9i1ZvTNCSd",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQAALEi49pqlJGibTPo1kA6FgrGnIaRL8WGyFip7JIM7l7DLWcBqzyaI9xVPieLml5hmCX6953ox5O0iI0tlEUcR5kuxc2Jjtk-6gWDnDjguLP_Wa70ZyntxQ",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS3jHKiuPWGom0_rP-N0qcPs8QCRpEmSzANPK630IbutKYsIlFv-6zT_KdJfzIirQXad4reLeB4ncuzQFuPQdnwOrV-R1OucFSikVtmsCxF1oJImmFp5wlh1g",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTc4TxYZWx0a9FqV7Zxo4-K-u4xWvzumOE4bLOJdCcM-FoGIiu5kg70wleYk20TwTNitB-g5Y6ztHX-ZVY1kgsoFPCVFXQFEfOgw22byekkqtO7LJaKLxLqog",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQbwzxMAnz8Qvm-J3rYjGB61wSXBbQQSaQH0EbpexsWMo6eNYVw8yyOylgr509sNxufWR5PDIE4poAPgxriYTm32RZwdNVVCM8Em8JWBy3soCHXSH1ahGs_dA"
+      ],
+      "title": "JBL Tune 670NC Noise Cancelling Wireless On-Ear Headphones",
+      "brand": "JBL",
+      "reviews": 1835,
+      "rating": 4.4,
+      "price_range": "$70-$80",
+      "stores": [
+        {
+          "name": "Target",
+          "logo": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.target.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.target.com/p/jbl-tune-670nc-bluetooth-wireless-on-ear-headphones-white/-/A-90571848?sid=1542S&afid=google&TCID=OGS&CPNG=Electronics&adgroup=8-7",
+          "title": "JBL Tune 670NC Bluetooth Wireless On-Ear Headphones - White: USB-C, 70 Hrs Battery",
+          "rating": 4.6,
+          "reviews": 6169,
+          "payment_methods": "PayPal, Affirm accepted",
+          "tag": "Nearby",
+          "details_and_offers": [
+            "In stock online and nearby",
+            "Free delivery between Oct 8 – 11",
+            "Free 90-day returns"
+          ],
+          "price": "$109.99",
+          "extracted_price": 109.99,
+          "shipping": "Free",
+          "total": "$109.99",
+          "extracted_total": 109.99
+        },
+        {
+          "name": "JBL",
+          "logo": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.jbl.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.jbl.com/on-ear-headphones/JBLT670NCWHTAM.html",
+          "title": "JBL Tune 670NC Headphones - White",
+          "rating": 4.5,
+          "reviews": 297,
+          "payment_methods": "PayPal, Amazon Pay, Klarna accepted",
+          "tag": "Best price",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery between Oct 10 – 16",
+            "30-day returns"
+          ],
+          "price": "$109.95",
+          "extracted_price": 109.95,
+          "shipping": "Free",
+          "total": "$109.95",
+          "extracted_total": 109.95
+        },
+        {
+          "name": "Best Buy",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.bestbuy.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.bestbuy.com/product/jbl-tune-670nc-adaptive-noise-cancelling-wireless-on-ear-headphone-2024-white/J7LXFWXLYX/sku/6572460",
+          "title": "JBL - Tune 670NC Adaptive Noise Cancelling Wireless On-Ear Headphone -2024 - White",
+          "rating": 4.5,
+          "reviews": 2528,
+          "payment_methods": "PayPal, Zip accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery by Oct 13 on orders $35+",
+            "Free 15-day returns"
+          ],
+          "price": "$109.95",
+          "extracted_price": 109.95,
+          "shipping": "+ $5.49",
+          "shipping_extracted": 5.49,
+          "total": "$115.44",
+          "extracted_total": 115.44
+        },
+        {
+          "name": "Harman Audio",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.harmanaudio.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.harmanaudio.com/jbl/JBLT670NCWHTAM.html?srsltid=AfmBOoqqRZajj5Mv0JTlRPtdWdsEpl9RTefyZdLaRZhR45GF_dWaV3Bfj2Q",
+          "title": "JBL Tune 670NC Headphones - White",
+          "rating": 5,
+          "reviews": 11,
+          "payment_methods": "PayPal, Klarna accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery between Oct 7 – 10",
+            "30-day returns"
+          ],
+          "price": "$109.95",
+          "extracted_price": 109.95,
+          "shipping": "Free",
+          "total": "$109.95",
+          "extracted_total": 109.95
+        }
+      ],
+      "stores_next_page_token": "Pgs-8Hica15aklmSk3rTysvJRyGkNC9VwczcwM9ZwS8_szhVwTkxLzk1JyczL10hPLMoNSe1uFjBP0_XNbFIwSM1MaUgIz8vtXhJcX5RJsvi3Lx8LgBg2Rx5",
+      "about_the_product": {
+        "title": "JBL Tune 670NC | Adaptive Noise Cancelling Wireless On-Ear Headphones",
+        "link": "https://www.jbl.com/TUNE670NC.html",
+        "displayed_link": "jbl.com",
+        "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.jbl.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL&nfrp=2",
+        "description": "JBL Tune 670NC On-Ear Heaphones Lightweight, comfortable and great sounding. The JBL Tune 670NC adaptive noise-canceling wireless headset meets all three criteria. Offering up to 70 hours of autonomy, the JBL Tune 670NC will accompany you throughout your week, without the need for recharging. And if you need a quick recharge, 5 minutes is all it takes to give you an extra 3 hours of music. Otherwise, simply plug in the headphones' detachable cable to continue listening. The JBL Tune 670NC connects to two Bluetooth devices simultaneously, so you'll never miss a call while watching a movie on your tablet. Thanks to the free JBL Headphones app, you can adjust the sound to your liking. And voice prompts in your language guide you through the various features. Easily manage your calls and voice assistant from your phone, and use VoiceAware to hear yourself when you speak. On top of all this, you can choose the color that best represents your mood.",
+        "features": [
+          {
+            "title": "Max Battery Life",
+            "value": "44-70 hours (BT+ANC/BT)"
+          },
+          {
+            "title": "Rechargeable",
+            "value": "Yes"
+          },
+          {
+            "title": "Recharge Time",
+            "value": "2 Hours"
+          },
+          {
+            "title": "Fast Charge",
+            "value": "Yes"
+          },
+          {
+            "title": "Power Cap",
+            "value": "690 mAh"
+          },
+          {
+            "title": "On-ear",
+            "value": "Yes"
+          },
+          {
+            "title": "Earpads",
+            "value": "Yes"
+          },
+          {
+            "title": "In-Ear",
+            "value": "No"
+          },
+          {
+            "title": "Mic",
+            "value": "Yes"
+          },
+          {
+            "title": "Mic Count",
+            "value": "1"
+          },
+          {
+            "title": "Det Mic",
+            "value": "No"
+          },
+          {
+            "title": "Mic Sens",
+            "value": "-40 dBV/Pascal"
+          },
+          {
+            "title": "Noise Canc Mic",
+            "value": "Yes"
+          },
+          {
+            "title": "Mic Mount",
+            "value": "Integrated"
+          },
+          {
+            "title": "Ret Mic",
+            "value": "No"
+          },
+          {
+            "title": "Wireless Type",
+            "value": "Bluetooth"
+          },
+          {
+            "title": "BT Version",
+            "value": "5.3"
+          },
+          {
+            "title": "Wired Conn",
+            "value": "3.5mm jack, USB-C"
+          },
+          {
+            "title": "Trans Range",
+            "value": "10 Meters"
+          },
+          {
+            "title": "RF Range",
+            "value": "2.4GHz"
+          },
+          {
+            "title": "Driver Size",
+            "value": "32 mm (1.25\")"
+          },
+          {
+            "title": "Sound Output",
+            "value": "JBL Pure Bass Sound"
+          },
+          {
+            "title": "Freq Response",
+            "value": "20Hz-20kHz"
+          },
+          {
+            "title": "Driver Tech",
+            "value": "Dynamic"
+          },
+          {
+            "title": "Impedance",
+            "value": "32 ohms"
+          },
+          {
+            "title": "Diaphragm Size",
+            "value": "32 mm"
+          },
+          {
+            "title": "Sensitivity",
+            "value": "98 dB"
+          },
+          {
+            "title": "Style",
+            "value": "On-Ear"
+          },
+          {
+            "title": "Cup Type",
+            "value": "Supra-aural"
+          },
+          {
+            "title": "Earcup Style",
+            "value": "Closed-back"
+          },
+          {
+            "title": "Foldable",
+            "value": "Yes"
+          },
+          {
+            "title": "Material",
+            "value": "Plastic"
+          },
+          {
+            "title": "Water Prot",
+            "value": "No Water Resistance Rating, No"
+          },
+          {
+            "title": "Weight",
+            "value": "174 g (6.1 oz)"
+          },
+          {
+            "title": "Depth",
+            "value": "2.87 in"
+          },
+          {
+            "title": "Ear Pad Mat",
+            "value": "Foam"
+          },
+          {
+            "title": "Height",
+            "value": "7.87 in"
+          },
+          {
+            "title": "Width",
+            "value": "6.69 in"
+          },
+          {
+            "title": "Noise Canceling",
+            "value": "Yes"
+          },
+          {
+            "title": "Surround Sound",
+            "value": "No"
+          },
+          {
+            "title": "Assist Support",
+            "value": "Yes"
+          },
+          {
+            "title": "Charging Case",
+            "value": "No"
+          },
+          {
+            "title": "Remote Ctrl",
+            "value": "Yes"
+          },
+          {
+            "title": "Adaptive EQ",
+            "value": "Yes"
+          },
+          {
+            "title": "Bass Effects",
+            "value": "Yes"
+          },
+          {
+            "title": "Det Cable",
+            "value": "Yes"
+          },
+          {
+            "title": "Touch Controls",
+            "value": "No"
+          },
+          {
+            "title": "In-cord Ctrl",
+            "value": "No"
+          },
+          {
+            "title": "Incl Acc",
+            "value": "Audio cable, USB-C charge cable"
+          },
+          {
+            "title": "For Gaming",
+            "value": "No"
+          },
+          {
+            "title": "Rec Use",
+            "value": "Calls, Music listening"
+          },
+          {
+            "title": "Use w<wbr>/<wbr> Phones",
+            "value": "Yes"
+          },
+          {
+            "title": "Body Part Use",
+            "value": "Ears"
+          },
+          {
+            "title": "For Kids",
+            "value": "No"
+          },
+          {
+            "title": "Occ Style",
+            "value": "Casual, Travel"
+          },
+          {
+            "title": "Gift for New Dads",
+            "value": "No"
+          },
+          {
+            "title": "Typ Users",
+            "value": "Casual users"
+          }
+        ]
+      },
+      "top_insights": [
+        {
+          "title": "Sound Quality (EQ, Volume)",
+          "subtitle": "20-20000 Hz, Dynamic Technology, 1",
+          "items": [
+            {
+              "snippet": "The JBL Tune 670NC aren't the strongest when it comes to sound quality, at least not without some tweaking.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "key_point": "Good sound quality",
+              "snippet": "The sound on these are amazing. Noise cancellation is awesome. And charging them is easy and quick. Honestly the other day my husband said. I’ve been calling",
+              "user": "Amanda",
+              "date": "9mo",
+              "source": "walmart.com"
+            },
+            {
+              "key_point": "Good bass",
+              "snippet": "Great bass and fantastic stereo sound! Once you hold the Xtreme 2 you can tell its probably one of the most rigged speakers you can get which is awesome seeing",
+              "date": "5y",
+              "source": "JBL"
+            },
+            {
+              "cons": [
+                "Somehow weak bass",
+                "Stiff competition from precious JBL models and other brands for the similar"
+              ],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.phoneplacekenya.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.phoneplacekenya.com/product/jbl-tune-670-nc/",
+              "date": "2w",
+              "source": "Phone Place Kenya",
+              "title": "JBL Tune 670NC Price in Kenya - Phoneplace"
+            },
+            {
+              "pros": ["High-quality audio transmission", "Less ear fatigue"],
+              "icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://versus.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://versus.com/en/jbl-tune-670nc",
+              "date": "2w",
+              "source": "Versus",
+              "title": "JBL Tune 670NC review | 60 facts and highlights"
+            },
+            {
+              "pros": ["Well-balanced sound"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.ldlc.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.ldlc.com/en/reviews/PB00557804.html",
+              "date": "2w",
+              "source": "LDLC",
+              "title": "JBL Tune 670NC White reviews"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can hear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            }
+          ]
+        },
+        {
+          "title": "Connectivity (Bluetooth, Type)",
+          "subtitle": "Bluetooth",
+          "items": [
+            {
+              "snippet": "Wireless connectivity comes courtesy of Bluetooth 5.3 and there's support for LE Audio and Bluetooth multipoint along with",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "pros": [
+                "Provides for wired connectivity with a 3.5mm jack and audio cable"
+              ],
+              "cons": ["Average in many functionalities"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.phoneplacekenya.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.phoneplacekenya.com/product/jbl-tune-670-nc/",
+              "date": "2w",
+              "source": "Phone Place Kenya",
+              "title": "JBL Tune 670NC Price in Kenya - Phoneplace"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The 670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            }
+          ]
+        },
+        {
+          "title": "Features (EQ, Voice Assistant)",
+          "subtitle": "On-ear, On / Off, 32 ohms microphone",
+          "items": [
+            {
+              "snippet": "Other options include setting up voice assistant support to your favorite and changing around adaptive noise cancelling so",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "pros": [
+                "Quality sound, with elaborate app controls",
+                "Amazing battery life"
+              ],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.bestproducts.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.bestproducts.com/tech/gadgets/g61439205/best-cheap-headphones/",
+              "date": "1y",
+              "source": "Best Products",
+              "title": "The 6 Best Cheap Headphones in 2024, According to Our Audio Expert"
+            },
+            {
+              "pros": ["Supports app, which works pretty well"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.phoneplacekenya.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.phoneplacekenya.com/product/jbl-tune-670-nc/",
+              "date": "2w",
+              "source": "Phone Place Kenya",
+              "title": "JBL Tune 670NC Price in Kenya - Phoneplace"
+            },
+            {
+              "snippet": "and talk through modes with just a touch.",
+              "timestamp": "From 1:22",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcStWJhh87EP7oyKqU4NaSLpFRnNsABOKTEEpGRQSAVe9_jVfMOXVT3WnQ3Udd4BqgzXg0dMH92-5iXgQotWv9f-X72oxKu_nq4_nJ3dnq8",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI&t=82",
+              "user": "Famous Gadgets",
+              "date": "Dec 2024",
+              "source": "YouTube"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "change how much of your voice you can hear during calls and an Auto Power off (30 min, 1hr or 2hr) feature to save on battery",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            }
+          ]
+        },
+        {
+          "title": "Noise Cancellation",
+          "items": [
+            {
+              "pros": ["Very good insulation"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.ldlc.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.ldlc.com/en/reviews/PB00557804.html",
+              "date": "2w",
+              "source": "LDLC",
+              "title": "JBL Tune 670NC White reviews"
+            },
+            {
+              "pros": [
+                "Robust noise cancellation and strong sound",
+                "Working in wired mode is noise cancellation"
+              ],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://provaluedeals.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://provaluedeals.com/headphones/",
+              "date": "4w",
+              "source": "provaluedeals.com",
+              "title": "headphones -best noise canceling headphones for work"
+            },
+            {
+              "snippet": "experience with adaptive noise cancelling these headphones help you block out the chaos.",
+              "timestamp": "From 0:17",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcStWJhh87EP7oyKqU4NaSLpFRnNsABOKTEEpGRQSAVe9_jVfMOXVT3WnQ3Udd4BqgzXg0dMH92-5iXgQotWv9f-X72oxKu_nq4_nJ3dnq8",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI&t=17",
+              "user": "Famous Gadgets",
+              "date": "Dec 2024",
+              "source": "YouTube"
+            },
+            {
+              "pros": [
+                "Noise cancellation works in wired mode",
+                "Powerful sound and reliable noise cancellation"
+              ],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.bestproducts.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.bestproducts.com/tech/gadgets/g61501080/cheap-noise-canceling-headphones-under-100/",
+              "date": "1y",
+              "source": "Best Products",
+              "title": "The Best Noise-Canceling Headphones Under $100, Tested by an Audio Enthusiast"
+            },
+            {
+              "pros": ["Has ANC"],
+              "cons": ["Average ANC performance"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.phoneplacekenya.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.phoneplacekenya.com/product/jbl-tune-670-nc/",
+              "date": "2w",
+              "source": "Phone Place Kenya",
+              "title": "JBL Tune 670NC Price in Kenya - Phoneplace"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            }
+          ]
+        },
+        {
+          "title": "Fit (Ear Cups, Stability)",
+          "subtitle": "Open",
+          "items": [
+            {
+              "snippet": "next to no sound leakage from the earcups, however, and the secure fit means the headphones can be worn while exercising",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The foam ear cups get warm if you wear them for extended periods during hot weather and your ears will feel sweaty.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "design these headphones are as portable as they are comfortable need to stay aware of your surroundings.",
+              "timestamp": "From 1:14",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcStWJhh87EP7oyKqU4NaSLpFRnNsABOKTEEpGRQSAVe9_jVfMOXVT3WnQ3Udd4BqgzXg0dMH92-5iXgQotWv9f-X72oxKu_nq4_nJ3dnq8",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI&t=74",
+              "user": "Famous Gadgets",
+              "date": "Dec 2024",
+              "source": "YouTube"
+            },
+            {
+              "snippet": "experience with adaptive noise cancelling these headphones help you block out the chaos.",
+              "timestamp": "From 0:17",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcStWJhh87EP7oyKqU4NaSLpFRnNsABOKTEEpGRQSAVe9_jVfMOXVT3WnQ3Udd4BqgzXg0dMH92-5iXgQotWv9f-X72oxKu_nq4_nJ3dnq8",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI&t=17",
+              "user": "Famous Gadgets",
+              "date": "Dec 2024",
+              "source": "YouTube"
+            },
+            {
+              "pros": ["Ultra-comfortable earpads"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.ldlc.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.ldlc.com/en/reviews/PB00557804.html",
+              "date": "2w",
+              "source": "LDLC",
+              "title": "JBL Tune 670NC White reviews"
+            },
+            {
+              "pros": ["Lite design"],
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://provaluedeals.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://provaluedeals.com/headphones/",
+              "date": "4w",
+              "source": "provaluedeals.com",
+              "title": "headphones -best noise canceling headphones for work"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            }
+          ]
+        },
+        {
+          "title": "Comfort (Fit, Headband)",
+          "subtitle": "Leatherette, 6.1 oz",
+          "items": [
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The headband is adjustable too without making an awkward clunk.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "key_point": "Comfortable",
+              "snippet": "Great headphones for work. Light and comfortable would recommend",
+              "user": "JosephJ",
+              "date": "1mo",
+              "source": "bestbuy.com"
+            },
+            {
+              "pros": ["Lightweight"],
+              "cons": ["Not as comfy as over-ear cans"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.bestproducts.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.bestproducts.com/tech/gadgets/g61439205/best-cheap-headphones/",
+              "date": "1y",
+              "source": "Best Products",
+              "title": "The 6 Best Cheap Headphones in 2024, According to Our Audio Expert"
+            },
+            {
+              "snippet": "design these headphones are as portable as they are comfortable need to stay aware of your surroundings.",
+              "timestamp": "From 1:14",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcStWJhh87EP7oyKqU4NaSLpFRnNsABOKTEEpGRQSAVe9_jVfMOXVT3WnQ3Udd4BqgzXg0dMH92-5iXgQotWv9f-X72oxKu_nq4_nJ3dnq8",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI&t=74",
+              "user": "Famous Gadgets",
+              "date": "Dec 2024",
+              "source": "YouTube"
+            },
+            {
+              "pros": ["Lightweight, foldable design"],
+              "cons": ["Not comfortable to wear for long periods"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.phoneplacekenya.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.phoneplacekenya.com/product/jbl-tune-670-nc/",
+              "date": "2w",
+              "source": "Phone Place Kenya",
+              "title": "JBL Tune 670NC Price in Kenya - Phoneplace"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            }
+          ]
+        },
+        {
+          "title": "Battery Life",
+          "subtitle": "70 hr standby run time, 2 hours",
+          "items": [
+            {
+              "key_point": "Long battery life",
+              "snippet": "It has very good sound quality and battery life. I recommend to download the app to upgrade the software the ANC also is very good. First I thought it might",
+              "user": "Damoun",
+              "date": "9mo",
+              "source": "bestbuy.ca"
+            },
+            {
+              "pros": ["Decent battery life"],
+              "icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.phoneplacekenya.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.phoneplacekenya.com/product/jbl-tune-670-nc/",
+              "date": "2w",
+              "source": "Phone Place Kenya",
+              "title": "JBL Tune 670NC Price in Kenya - Phoneplace"
+            },
+            {
+              "key_point": "Charges quickly",
+              "snippet": "And charging them is easy and quick. Honestly the other day my husband said. I’ve been calling your name could you not hear me? 🤣 that’s how good they are.",
+              "user": "Amanda",
+              "date": "9mo",
+              "source": "walmart.com"
+            },
+            {
+              "snippet": "the JBL Tune 670C offers an incredible 70 hours of battery.",
+              "timestamp": "From 0:31",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcStWJhh87EP7oyKqU4NaSLpFRnNsABOKTEEpGRQSAVe9_jVfMOXVT3WnQ3Udd4BqgzXg0dMH92-5iXgQotWv9f-X72oxKu_nq4_nJ3dnq8",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI&t=31",
+              "user": "Famous Gadgets",
+              "date": "Dec 2024",
+              "source": "YouTube"
+            },
+            {
+              "snippet": "say goodbye to constant charging.",
+              "timestamp": "From 0:29",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcStWJhh87EP7oyKqU4NaSLpFRnNsABOKTEEpGRQSAVe9_jVfMOXVT3WnQ3Udd4BqgzXg0dMH92-5iXgQotWv9f-X72oxKu_nq4_nJ3dnq8",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI&t=29",
+              "user": "Famous Gadgets",
+              "date": "Dec 2024",
+              "source": "YouTube"
+            },
+            {
+              "snippet": "Up to 70 hours battery life",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "With it switched on, you still get 44 hours and that sense that you'll rarely need to recharge.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Keep ANC switched off and you can easily achieve the 70 hours promised by JBL.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            }
+          ]
+        },
+        {
+          "title": "Other highlights",
+          "items": [
+            {
+              "snippet": "Seventy hours is an outstanding figure and makes stamina one of the 670NC's key attractions, while fast-charging capabilities",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Still, the battery life is phenomenal and the JBL Tune 670NC thrive when it comes to convenience.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "pros": ["Outstanding 88-hour battery life"],
+              "cons": ["Super portable"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.rtings.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.rtings.com/headphones/reviews/jbl/live-670nc-wireless",
+              "date": "1y",
+              "source": "RTINGS.com",
+              "title": "JBL Live 670NC Review"
+            },
+            {
+              "snippet": "The JBL Tune 670C offers an incredible 70 hours of battery.",
+              "timestamp": "From 0:31",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcStWJhh87EP7oyKqU4NaSLpFRnNsABOKTEEpGRQSAVe9_jVfMOXVT3WnQ3Udd4BqgzXg0dMH92-5iXgQotWv9f-X72oxKu_nq4_nJ3dnq8",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.youtube.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI&t=31",
+              "user": "Famous Gadgets",
+              "date": "Dec 2024",
+              "source": "YouTube"
+            },
+            {
+              "pros": ["Fantastic battery life", "Lightweight build"],
+              "cons": ["Retail package could use a storage case"],
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.bestproducts.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.bestproducts.com/tech/gadgets/g61501080/cheap-noise-canceling-headphones-under-100/",
+              "date": "1y",
+              "source": "Best Products",
+              "title": "The Best Noise-Canceling Headphones Under $100, Tested by an Audio Enthusiast"
+            },
+            {
+              "pros": ["Ideal for plane rides"],
+              "icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://versus.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://versus.com/en/jbl-tune-670nc",
+              "date": "1w",
+              "source": "Versus",
+              "title": "JBL Tune 670NC review | 60 facts and highlights"
+            },
+            {
+              "snippet": "Up to 70 hours battery life",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Up to 70 hours battery life",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Up to 70 hours battery life",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "With it switched on, you still get 44 hours and that sense that you'll rarely need to recharge.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "With it switched on, you still get 44 hours and that sense that you'll rarely need to recharge.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "With it switched on, you still get 44 hours and that sense that you'll rarely need to recharge.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "change how much of your voice you can hear during calls and an Auto Power off (30 min, 1hr or 2hr) feature to save on battery",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Up to 70 hours battery life",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is pretty much non-existent",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Keep ANC switched off and you can easily achieve the 70 hours promised by JBL.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "With it switched on, you still get 44 hours and that sense that you'll rarely need to recharge.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "change how much of your voice you can hear during calls and an Auto Power off (30 min, 1hr or 2hr) feature to save on battery",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Keep ANC switched off and you can easily achieve the 70 hours promised by JBL.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Keep ANC switched off and you can easily achieve the 70 hours promised by JBL.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "as you please and is extremely easy to use, while the presets available (Studio, Jazz, Vocal, Bass, Club and Extreme Bass)",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "change how much of your voice you can hear during calls and an Auto Power off (30 min, 1hr or 2hr) feature to save on battery",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "or podcasts and high-frequency attenuation is pretty much non-existent, but overall, ANC performance exceeded my expectations",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "change how much of your voice you can hear during calls and an Auto Power off (30 min, 1hr or 2hr) feature to save on battery",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The 670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "change how much of your voice you can hear during calls and an Auto Power off (30 min, 1hr or 2hr) feature to save on battery",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Keep ANC switched off and you can easily achieve the 70 hours promised by JBL.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Keep ANC switched off and you can easily achieve the 70 hours promised by JBL.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The 670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Keep ANC switched off and you can easily achieve the 70 hours promised by JBL.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Keep ANC switched off and you can easily achieve the 70 hours promised by JBL.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The 670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The 670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "These intrusions became more apparent when listening to more ambient tunes or podcasts and high-frequency attenuation is",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "It's ok but it suffers greatly from the fact these are on-ear headphones so environmental sound leaks in. When trying them on",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can hear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "With it switched on, you still get 44 hours and that sense that you'll rarely need to recharge.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The 670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can hear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can hear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can hear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The JBL Tune 670NC's ANC is fine but it doesn't block out as much as we'd like thanks to the on-ear design.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "670NC has a Video Mode that effectively reduces latency, VoiceAware settings to change how much of your voice you can hear",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "The Tune 670NC are on-ear headphones with excellent battery life and decent noise cancellation but are otherwise",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Bluetooth 5.3 support ensures that you don't need to worry about dropouts and it'll help with battery life too.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            },
+            {
+              "snippet": "The latter gives you free rein to tune the headphones exactly as you please and is extremely easy to use, while the presets",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "Not comfortable during prolonged use",
+              "icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.expertreviews.co.uk&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.expertreviews.co.uk/technology/headphones-audio/jbl-tune-670nc-review",
+              "source": "Expert Reviews",
+              "title": "JBL Tune 670NC review: Middling melodies"
+            },
+            {
+              "snippet": "On paper, they look great too, promising adaptive ANC, Bluetooth 5.3 support, and up to 70 hours of battery life.",
+              "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.techradar.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+              "link": "https://www.techradar.com/audio/headphones/jbl-tune-670nc-review-lightweight-in-both-build-and-sound-quality",
+              "source": "TechRadar",
+              "title": "JBL Tune 670NC review: lightweight in both build and sound quality"
+            }
+          ]
+        }
+      ],
+      "ratings": [
+        {
+          "stars": 1,
+          "amount": 79
+        },
+        {
+          "stars": 2,
+          "amount": 69
+        },
+        {
+          "stars": 3,
+          "amount": 100
+        },
+        {
+          "stars": 4,
+          "amount": 289
+        },
+        {
+          "stars": 5,
+          "amount": 1298
+        }
+      ],
+      "reviews_images": [
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSt4t6-vBedxEwORE2XRWA-4wcHcPzxghPysSqM2l7MN-Gj9Yf6dukam3ENmVms80MVeywdKmL7phaRu85Be5WDL09a_X-UkA",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRsb2brMa09poN2G9Iq0vo6aGF0UQ_lH6KwIjpnmfOYHvq99BdFW0RM87AWj78EJdozwh1982ePBM5zpvpOEFU61kPkWlUS",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRQ6qwBZ_EcNx7H_e4NLyT2XVFVpAni0NJlGEaezVdYSClBGecnl0poUTDA13eqhMpD9YPioc6WJwzKE_7LBLNTTU4mkQxT",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS3kPgVRe7uqgCtW2rZI0ZKTe_XnOhghZdtkR77IaTEMwVobV4ckuXRTQvbtHjqIam2Sot5ZZCamPPOVHS3p8i-4XEqQcIV",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTgSuHmrX-3Why3ppugHc4uxh7vGNphzqynqMt3ePmIGqXMKYYNhb_n81UnvYIa6FNwTLxKq9pvVG9THGXlS7xaunDvTWks",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT-bTzcOoIgygS7oNrlktfiBK2VpLNhQ80ZMYqUNurgS8slORUABT1yjoXP_wGojXoNvYa2xpeO3k6UX0vZN2odgTjRswA9",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRdC40aTq2O8Ryu-hOMdlzYMDX1xV9Mc-Bq5qgKrqAcf3Cnk8lLJGtFRvBlpJ1zKHMn_lZwRkaOnHA6LiYcMZk3hgSBrKw4AA",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQmWXZaIwETI98TXzJmXFNQPv9uzDKPzwqVmhkZCPwRx3h9t_8tVudqwI3LPOp2r5R4DAdHnk6oa__-_lG0eCX2lL-KORaU",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTq8Yi4JpQAhzpuC1etJv4cwEK-S45TcHWt7Yk_10VKZChStXF4Z8LQ9BkY_08SP9bMUSEymRDNJK1-P_0BHhOd-t4GuuztuQ",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQmJMVvOPdMSfKBgpIZzd-MnFecWlyt6ar-jctEjNC31jfkBpQK6OUZ0tLSvYRu5FufkV9WiroX3gzyF15OkCHL22KcmAmG",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQMz11tv4A_2TBoy3tY5aao--mqvLDw-9JfWsnixra0v1CnR2O85R9j5v3qY21QNkZAJabcduw4cbTFxs21VohRHL91Y9bLyA",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQULJd0qrOpFqoT7DqXERD91MgOA1H_QS3g5m3IcjKcjFqTiaAs0ZIjIatQCZjYxclFBu27APABPJ5HpqEw_SSVh6fxZOZF",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTHlGK2DEE_pjuA2JjfC74m1CgYraaaNJVTPhhkRRUCdjoxg3g",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTE0uNyxGRNrGKUsN3jBOgAZXBg-ZjqA2qs7C2jUN71mEeQSSf_ugbVkB1A1q-o4WpCKQlvic3tWQJgV9JnsIugOHTs3fkr"
+      ],
+      "user_reviews": [
+        {
+          "text": "I recently purchased the JBL Tune 670NC headphones in blue, and they’ve quickly become one of my favourite audio accessories! The design is sleek and stylish without looking to “try-hard.\nThey are super comfortable for extended wear, due to the soft ear cushions and light weight.\n\nSound Quality: The sound clarity is fantastic, delivering the deep bass and crisp highs that JBL is known for. Whether I’m listening to podcasts or music, the audio is rich and immersive. The active noise-canceling feature is impressive for this price range; it effectively minimises background noise, which makes a huge difference when I’m working in coffee shops or commuting.\n\nBattery Life: I was thrilled with the battery life—JBL claims 50 hours without ANC and around 40 hours with ANC.\n\nConnectivity: Pairing is fine but I’ve had issues with devices. iPhone 15 and MacBook. But I couldn’t say if it’s the headphones or the apple devices. Also it can connect with my phone and laptop simultaneously, so I can switch between devices which I like a lot\n\nOverall Impression: For the price, the JBL Tune delivers incredible value. The comfort, battery life, sound quality, and effective ANC make these headphones a fantastic buy. Highly recommended for anyone looking for quality on-ear headphones without breaking the bank!",
+          "source": "ao.com",
+          "rating": 5,
+          "date": "11 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2tBj8p2BgkO67JwE_hoNleYBkir9s_dR-YVH91bvdMC4LfKZXcE9bxbbgnuUQ25UlL4w=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "Review of JBL Tune 670NC Wireless Bluetooth Noise-Cancelling Headphones - Black",
+          "text": "The sound quality is truly amazing - so very impressed. Gives a strong bass which I prefer and clarity is amazing across all styles of music. Bluetooth range is very good - I can go from my 3rd floor room to the ground floor kitchen without any disruption. I can vouch strongly for the noise cancelling too. With building work underway on ground at the back of the house, where my room is!! :-( , I don't hear anything from the myriad of machines working. Big test will be fireworks day, but not expecting any dramas, given the great things so far. Thank you for an awesome product.",
+          "user_name": "Reviewed by Currys customer",
+          "source": "www.currys.co.uk",
+          "rating": 5,
+          "date": "11 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK1xEE4YWFZPppo9AHXDyAR36r4tZe6Ps_RZRapIme_g74fMuti5YUNrCWhFY94zuq-VXQ=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "Good buy/value",
+          "text": "I love these!\nThey’re small but have decent sound cancellation! I can hear if someone speaks to me at a decent level however I can’t hear my loud dishwasher or dryer.\nThe ear muff is buttery soft but I noticed it hurts the top of my ear if I don’t have the height adjusted perfectly. (I have a small head so this tends to get messed with often)\nI use these for my homework and listening to music. The sound is very crisp and clear when people are talking and singing. Base is nice, you can also change that up in app.\nLove these! I recommend them!",
+          "user_name": "AleRose",
+          "source": "walmart.com",
+          "rating": 5,
+          "date": "10 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK3560utocc8Abif9VyqHZUM8yykk2tnRXUEmyaqZxpFm6j8tCSBrr-3qJi6jqQajqj36A=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSt4t6-vBedxEwORE2XRWA-4wcHcPzxghPysSqM2l7MN-Gj9Yf6dukam3ENmVms80MVeywdKmL7phaRu85Be5WDL09a_X-UkA",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRsb2brMa09poN2G9Iq0vo6aGF0UQ_lH6KwIjpnmfOYHvq99BdFW0RM87AWj78EJdozwh1982ePBM5zpvpOEFU61kPkWlUS",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRQ6qwBZ_EcNx7H_e4NLyT2XVFVpAni0NJlGEaezVdYSClBGecnl0poUTDA13eqhMpD9YPioc6WJwzKE_7LBLNTTU4mkQxT",
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS3kPgVRe7uqgCtW2rZI0ZKTe_XnOhghZdtkR77IaTEMwVobV4ckuXRTQvbtHjqIam2Sot5ZZCamPPOVHS3p8i-4XEqQcIV",
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTgSuHmrX-3Why3ppugHc4uxh7vGNphzqynqMt3ePmIGqXMKYYNhb_n81UnvYIa6FNwTLxKq9pvVG9THGXlS7xaunDvTWks"
+          ]
+        },
+        {
+          "title": "JBL Tune 670: A Worthy Replacement & Solid Choice",
+          "text": "I bought these headphones to replace my old faithful NC headphones that broke on an international flight. I've had no issues with these JBL NC Headphones, the NC function is adequate and the ear pads are comfortable enough to be worn for a while. The sound is good to almost very good. The battery life is alright as for charging time I wouldn't know as I charge them while I sleep.\nRegistering the headphones on JBL's website was my only issue as it didn't have the JBL Tune 670 black model number in a drop-down box.",
+          "user_name": "Jason J67",
+          "source": "myer.com.au",
+          "rating": 5,
+          "date": "11 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK3f_a0qsNdewufUaN9jNMjhBA2iqYGxMmbkzY_-9XUnWM-EHp54sZUtlNtGLSKzmHRExg=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT-bTzcOoIgygS7oNrlktfiBK2VpLNhQ80ZMYqUNurgS8slORUABT1yjoXP_wGojXoNvYa2xpeO3k6UX0vZN2odgTjRswA9",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRdC40aTq2O8Ryu-hOMdlzYMDX1xV9Mc-Bq5qgKrqAcf3Cnk8lLJGtFRvBlpJ1zKHMn_lZwRkaOnHA6LiYcMZk3hgSBrKw4AA",
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQmWXZaIwETI98TXzJmXFNQPv9uzDKPzwqVmhkZCPwRx3h9t_8tVudqwI3LPOp2r5R4DAdHnk6oa__-_lG0eCX2lL-KORaU",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTq8Yi4JpQAhzpuC1etJv4cwEK-S45TcHWt7Yk_10VKZChStXF4Z8LQ9BkY_08SP9bMUSEymRDNJK1-P_0BHhOd-t4GuuztuQ"
+          ]
+        },
+        {
+          "text": "Best Feature:noise cancelling and wireless\nPerformance:good enough\nProduct Quality:fair\n\nThe transaction went well, seller able to secure the parcel with decent amount of bubble wrap. My issue is with the product itself. It has some damage on the left earpiece foam cover. I enclosed the pic here. The product is sealed so it's not the seller's fault. All in all still a good shopping experience from this seller. The risk is just there upon receiving slightly damaged items, I'm a bit disappointed coz it'll be a gift and I don't wanna go through the tedious loooong process that I'll have to go through since it's working and functional except for that physical defected which I can forgive. No receipts tho.",
+          "user_name": "gennieski",
+          "source": "shopee.ph",
+          "rating": 3,
+          "date": "9 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK0PUv6UiPA1NGhRYGUoRpzOg18RuCE11vkv6PeZ51WcU6fW5AVbgG10GXdcmii6IQFDZw=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQmJMVvOPdMSfKBgpIZzd-MnFecWlyt6ar-jctEjNC31jfkBpQK6OUZ0tLSvYRu5FufkV9WiroX3gzyF15OkCHL22KcmAmG",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQMz11tv4A_2TBoy3tY5aao--mqvLDw-9JfWsnixra0v1CnR2O85R9j5v3qY21QNkZAJabcduw4cbTFxs21VohRHL91Y9bLyA",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQULJd0qrOpFqoT7DqXERD91MgOA1H_QS3g5m3IcjKcjFqTiaAs0ZIjIatQCZjYxclFBu27APABPJ5HpqEw_SSVh6fxZOZF"
+          ]
+        },
+        {
+          "title": "Multipoint Connection function not working",
+          "text": "I like the sound quality and the physical design of this JBL TUNE 670NC. It sounds great and I like the fact that it can be used as wired or wireless. The long battery life is also a plus. One thing i got so annoyed is the multipoint connection function that they claiming, it doesn’t work. I tried to connect my android phone and my laptop at the same time, as it claims maximum of 2 devices can be connected at the same time. But it couldn’t do the work.",
+          "user_name": "NICANORJR",
+          "source": "staples.com",
+          "rating": 2,
+          "date": "7 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2Gu3Eigz5Ecmdq2VfqZJFZ0Ara2rdtGxetYaAoJR0JV67HFDUC1crxfaE4pfLSuI0Aaw=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTHlGK2DEE_pjuA2JjfC74m1CgYraaaNJVTPhhkRRUCdjoxg3g"
+          ]
+        },
+        {
+          "title": "Great headphones for the whole family",
+          "text": "The JBL Tune 670NC is a great pair of headphones! We have 2 kids who use it a lot for the tablet. So that we have a nice rest from all the noise. The JBL Tune 670NC therefore fits on the head of a 5-year-old child. But also on my wife's head and even on my big head! So anyone can use it. It is light, very soft and comfortable to wear, easy to connect to different devices and the sound is (as you are used to from JBL) great. All pitches are good and the best thing is always the beautiful deep bass. The headphones are equipped with noise canceling which is wonderfully quiet. It's not that you don't hear anything anymore, but it does remove a lot. Do you want to keep the headphones on and are you on a bike, for example, or do you want to hear the ambient noise. Turn on the Ambient Aware option. Super convenient. These two are easy to turn on with 1 button. Furthermore, the application allows you to set up voice assistant, TalkThru and the many option. The battery life is really long. But you also recharge it very quickly. In short, a very good and highly recommended headphones!",
+          "user_name": "Rik1982",
+          "source": "uk.jbl.com",
+          "rating": 4,
+          "date": "2 years ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK3tgu-KB-hIopSY8UV58ySi55cBF4dxOuOv5f0uZRUF1gojXnV8dgonCvxCCpQiFEy9IA=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTE0uNyxGRNrGKUsN3jBOgAZXBg-ZjqA2qs7C2jUN71mEeQSSf_ugbVkB1A1q-o4WpCKQlvic3tWQJgV9JnsIugOHTs3fkr"
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "title": "JBL | Tune 670NC noise cancelling headphones",
+          "link": "https://www.youtube.com/watch?v=qez-Kp3bAE4",
+          "source": "YouTube",
+          "channel": "JBL",
+          "duration": "0:51",
+          "thumbnail": "https://i.ytimg.com/vi/qez-Kp3bAE4/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3lSZAa8Rf6rlQghWrq0aNqGP295lg",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcQ39w8ysPG3cGyGHo8IphnuIsw50OI6MIywAQ"
+        },
+        {
+          "title": "JBL Live 670NC Review | My time with JBLs mid-tier headphones",
+          "link": "https://www.youtube.com/watch?v=0w_coqf1uGw",
+          "source": "YouTube",
+          "channel": "CorysTechTime",
+          "duration": "9:12",
+          "thumbnail": "https://i.ytimg.com/vi/0w_coqf1uGw/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3k5bprD3NPv5wEGbPOsfKOn1fjpKg",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcS5XxyA5qYAqQ4HT3l-XOYref7WXAzt97ZEAw"
+        },
+        {
+          "title": "JBL Tune 670NC Review: Best Budget Noise-Cancelling ...",
+          "link": "https://www.youtube.com/watch?v=mPsOsOjRh8o",
+          "source": "YouTube",
+          "channel": "Rio Gamers",
+          "duration": "3:28",
+          "thumbnail": "https://i.ytimg.com/vi/mPsOsOjRh8o/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3ntlPjtCBje0qWave6A043dSqHvdA",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcTAqRT5ZBOF4Oc9K2niqbhU0wbz8YNtLzzjAw"
+        },
+        {
+          "title": "JBL | Live 670NC wireless noise cancelling headphones with JBL ...",
+          "link": "https://www.youtube.com/watch?v=vpGm4LrzJ_g",
+          "source": "YouTube",
+          "channel": "JBL",
+          "duration": "0:38",
+          "thumbnail": "https://i.ytimg.com/vi/vpGm4LrzJ_g/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3nKq16lMKLdp8X71yCFxGzEAAts1g",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcTjMXzCg5T04fXJF8q8Avg8R94tCUzvDNgaaA"
+        },
+        {
+          "title": "College Day with JBL Tune 670NC Headphones",
+          "link": "https://www.tiktok.com/@justagirlinthemidwest/video/7350773128643267886",
+          "source": "TikTok",
+          "channel": "justagirlinthemidwest",
+          "duration": "0:44",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVfYz8nS9pwQvFmaYoNR8wHgSrdtfbwERtOR2DCE7o1VuFRg&s",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcSNlfBlQ-R_sCwAynGjPIM6wXMShK2RlIeCMA"
+        },
+        {
+          "title": "Studying at Bryant Park with my JBL Tune 670NC headphones. With ...",
+          "link": "https://www.tiktok.com/@alexis_loveraz/video/7360795674318736683",
+          "source": "TikTok",
+          "channel": "alexis_loveraz",
+          "duration": "0:21",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx50CJSQZooY9LIDLbd7Us5qJsVJVUEfyMX-tf4CMM4u9tvQ&s",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcRfwKy8J0ZTswIQnqgsKwcdZyDug9_BX_n54Q"
+        },
+        {
+          "title": "JBL Tune 670NC Noise Cancelling Headphones | Overview and ...",
+          "link": "https://www.youtube.com/watch?v=e9e8QdS2h1M",
+          "source": "YouTube",
+          "channel": "HQ AUDIO Exchange",
+          "duration": "2:27",
+          "thumbnail": "https://i.ytimg.com/vi/e9e8QdS2h1M/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3nHRWl23YBYS-4wJNsfs-ovqQfiSA"
+        },
+        {
+          "title": "JBL Tune 670NC Review - Adaptive Noise Cancelling Headphone",
+          "link": "https://www.youtube.com/watch?v=Q7zUQ9psxLI",
+          "source": "YouTube",
+          "channel": "Famous Gadgets",
+          "duration": "2:13",
+          "thumbnail": "https://i.ytimg.com/vi/Q7zUQ9psxLI/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3l3Egi0UFLOh-ef8eLk8vmUtOPP6g",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcSHk7Ycsc8B8f20dZLW0QoPbkrJ4dFLtM2ydQ"
+        },
+        {
+          "title": "JBL TUNE 670NC UNBOXING AND FIRST IMPRESSIONS!!!",
+          "link": "https://www.youtube.com/watch?v=I-JD-piUwps",
+          "source": "YouTube",
+          "channel": "Smoothie’s Lounge",
+          "duration": "13:26",
+          "thumbnail": "https://i.ytimg.com/vi/I-JD-piUwps/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3nF75rec33N8dn3Tzf8A4mbcGj6Ng",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcTM9i3Ec7bFxkf1_EiVIW7hZr-NIgVgrFjOCg"
+        },
+        {
+          "title": "A Productive Day at Home with JBL Tune 670NC Headphones!",
+          "link": "https://www.tiktok.com/@justagirlinthemidwest/video/7358936319428480287",
+          "source": "TikTok",
+          "channel": "justagirlinthemidwest",
+          "duration": "0:50",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzICRAQoZVfY2oyS8KBKK-0tXisRKMBDo9C3aq6XJMNdeqkA&s",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcQRaOP7YZ3IqojBUFpJDuzJxlesNIhSY7uOxg"
+        },
+        {
+          "title": "Maximize Creativity with JBL Tune 670NC Headphones",
+          "link": "https://www.tiktok.com/@ruquansavion/video/7358507500120952110",
+          "source": "TikTok",
+          "channel": "ruquansavion",
+          "duration": "0:46",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFUoKGVUCukX0thSvUbkzk8N_IxwmoPlD0RZ4Ruxr-pDZnXw&s",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcRt7kqaQFxzbZR0t7MUzbA-VUe9g5Rgp4WUmw"
+        },
+        {
+          "title": "JBL | Live | 770NC and 670NC: Easy Setup for Effortless Listening",
+          "link": "https://www.youtube.com/watch?v=6ga7xZoHIa4",
+          "source": "YouTube",
+          "channel": "JBL",
+          "duration": "2:56",
+          "thumbnail": "https://i.ytimg.com/vi/6ga7xZoHIa4/mqdefault.jpg?sqp=-oaymwEGCMACELQB&rs=AMzJL3lXvYGPxZf9RF28YVKSxkO3-_7WBw",
+          "preview": "https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcTUWGLUVcxcUMXApcIppAgi6SiD6msdspalpg"
+        }
+      ],
+      "discussions_and_forums": [
+        {
+          "title": "Jbl live 670nc noise cancelling : r/JBL",
+          "link": "https://www.reddit.com/r/JBL/comments/1avbs2j/jbl_live_670nc_noise_cancelling/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "a year ago",
+          "items": [
+            {
+              "snippet": "There is some noise cancelling but its mostly details that get filtered out.",
+              "link": "https://www.reddit.com/r/JBL/comments/1avbs2j/jbl_live_670nc_noise_cancelling/#:~:text=There%20is%20some%20noise%20cancelling%20but%20its%20mostly%20details%20that%20get%20filtered%20out."
+            },
+            {
+              "snippet": "670NC is on ear headphones and they tend to have weaker ANC than over ear or in ears.",
+              "link": "https://www.reddit.com/r/JBL/comments/1avbs2j/jbl_live_670nc_noise_cancelling/#:~:text=670NC%20is%20on%20ear%20headphones%20and%20they,ANC%20than%20over%20ear%20or%20in%20ears."
+            },
+            {
+              "snippet": "Still only the noises that the speakers can play can get actively noise cancelled (the opposite sound pumped in your ears)",
+              "link": "https://www.reddit.com/r/JBL/comments/1avbs2j/jbl_live_670nc_noise_cancelling/#:~:text=Still%20only%20the%20noises%20that%20the%20speakers,(the%20opposite%20sound%20pumped%20in%20your%20ears)"
+            }
+          ]
+        },
+        {
+          "title": "Does JBL Tune 670NC have noise leakage : r/JBL",
+          "link": "https://www.reddit.com/r/JBL/comments/1fpgzhh/does_jbl_tune_670nc_have_noise_leakage/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "a year ago",
+          "items": [
+            {
+              "snippet": "They do have great noise-cancelling though, and are a good fit for on-the-go headphones as they fold well and you can store neatly with little space used in you",
+              "link": "https://www.reddit.com/r/JBL/comments/1fpgzhh/does_jbl_tune_670nc_have_noise_leakage/#:~:text=They%20do%20have%20great%20noise%2Dcancelling%20though%2C%20and,neatly%20with%20little%20space%20used%20in%20you"
+            },
+            {
+              "snippet": "Also, not really comfortable on the ear.",
+              "link": "https://www.reddit.com/r/JBL/comments/1fpgzhh/does_jbl_tune_670nc_have_noise_leakage/#:~:text=Also%2C%20not%20really%20comfortable%20on%20the%20ear."
+            },
+            {
+              "snippet": "I've had all sorts of brands, Sony, JBL, Google, Cowin, etc. but these have the most leakage from the others I've had so far.",
+              "link": "https://www.reddit.com/r/JBL/comments/1fpgzhh/does_jbl_tune_670nc_have_noise_leakage/#:~:text=I've%20had%20all%20sorts%20of%20brands%2C%20Sony%2C,from%20the%20others%20I've%20had%20so%20far."
+            }
+          ]
+        },
+        {
+          "title": "Help choosing headphones : r/HeadphoneAdvice",
+          "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1bhmx7i/help_choosing_headphones/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "a year ago",
+          "items": [
+            {
+              "snippet": "lightweight, affordable, good sound quality headphones?",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1bhmx7i/help_choosing_headphones/#:~:text=lightweight%2C%20affordable%2C%20good%20sound%20quality%20headphones?"
+            },
+            {
+              "snippet": "Best Sounding Headphones for Music",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1bhmx7i/help_choosing_headphones/#:~:text=Best%20Sounding%20Headphones%20for%20Music"
+            },
+            {
+              "snippet": "Best Headphones for Calls",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1bhmx7i/help_choosing_headphones/#:~:text=Best%20Headphones%20for%20Calls"
+            }
+          ]
+        },
+        {
+          "title": "JBL Live 460nc vs JBL Tune 660nc vs JBL Tune 670nc for commute, music/podcasts and meetings, around 100 euros : r/HeadphoneAdvice",
+          "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1azluwy/jbl_live_460nc_vs_jbl_tune_660nc_vs_jbl_tune/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "a year ago",
+          "items": [
+            {
+              "snippet": "Not very good ANC and very short battery life.",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1azluwy/jbl_live_460nc_vs_jbl_tune_660nc_vs_jbl_tune/#:~:text=Not%20very%20good%20ANC%20and%20very%20short%20battery%20life."
+            }
+          ]
+        },
+        {
+          "title": "Jbl live 670nc : r/JBL",
+          "link": "https://www.reddit.com/r/JBL/comments/1c647qu/jbl_live_670nc/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "a year ago",
+          "items": [
+            {
+              "snippet": "It's very small and not comfortable, can I replace it with bigger one? or it won't fit I paid 170$ for it and it is hurting my ear after wearing it for 10min on",
+              "link": "https://www.reddit.com/r/JBL/comments/1c647qu/jbl_live_670nc/#:~:text=It's%20very%20small%20and%20not%20comfortable%2C%20can,ear%20after%20wearing%20it%20for%2010min%20on"
+            },
+            {
+              "snippet": "I must admit that they look really good and well made (well the impression from the images anyway).",
+              "link": "https://www.reddit.com/r/JBL/comments/1c647qu/jbl_live_670nc/#:~:text=I%20must%20admit%20that%20they%20look%20really,(well%20the%20impression%20from%20the%20images%20anyway)."
+            },
+            {
+              "snippet": "they need to be broken in, i had them and after a week or so they felt great",
+              "link": "https://www.reddit.com/r/JBL/comments/1c647qu/jbl_live_670nc/#:~:text=they%20need%20to%20be%20broken%20in%2C%20i,a%20week%20or%20so%20they%20felt%20great"
+            }
+          ]
+        },
+        {
+          "title": "Has anyone tested jbl 670nc? : r/HeadphoneAdvice",
+          "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/15c9l3v/has_anyone_tested_jbl_670nc/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "2 years ago",
+          "items": [
+            {
+              "snippet": "You probably bought headphones already but 670nc are super tight on head and very heavy on bass.",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/15c9l3v/has_anyone_tested_jbl_670nc/#:~:text=You%20probably%20bought%20headphones%20already%20but%20670nc,on%20head%20and%20very%20heavy%20on%20bass."
+            },
+            {
+              "snippet": "theres an option which force the volume to not go over a certain limit to protect your ears, try to see if this is enabled",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/15c9l3v/has_anyone_tested_jbl_670nc/#:~:text=theres%20an%20option%20which%20force%20the%20volume,try%20to%20see%20if%20this%20is%20enabled"
+            }
+          ]
+        },
+        {
+          "title": "JBL Tune 770nc or JBL Tune 670nc or Sony WH-CH720N? : r/HeadphoneAdvice",
+          "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1bmf6ph/jbl_tune_770nc_or_jbl_tune_670nc_or_sony_whch720n/",
+          "source": "Reddit",
+          "icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=SHOPPING&size=16&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "date": "a year ago",
+          "items": [
+            {
+              "snippet": "I like how they have a long battery hours but I am concern about the water resistant/sweatproof as see that they do not have such ratings.",
+              "link": "https://www.reddit.com/r/HeadphoneAdvice/comments/1bmf6ph/jbl_tune_770nc_or_jbl_tune_670nc_or_sony_whch720n/#:~:text=I%20like%20how%20they%20have%20a%20long,that%20they%20do%20not%20have%20such%20ratings."
+            }
+          ]
+        }
+      ],
+      "more_options": [
+        {
+          "title": "Sony WH-CH520 Wireless On-Ear Headphones with Microphone",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT_8mkML1J4EDdzotD-eWCk52_drunlcdn100-_37JS-cekIl-rawtaXKjdaSTfClVWlbMN8VkpYn-2fzeQwFK9a2tcfxqXOvxr_LEInxY0OjolqDAw_7JQ",
+          "price": "$39.88",
+          "extracted_price": 39.88,
+          "original_price": "$59",
+          "extracted_original_price": 59,
+          "reviews": 9000,
+          "rating": 4.8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTI5MDA4OTA5ODcyNTM3Njc2NiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6Ijc1MjM3MDE2ODc5MDYzMzQzMzEiLCJpbWFnZURvY2lkIjoiMzc5MDUzOTcyNDUwODM3MTQwOSIsInJkcyI6IlBDXzc0NTEzNTk1MDM5OTIwMzE4Nzl8UFJPRF9QQ183NDUxMzU5NTAzOTkyMDMxODc5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiI3NDUxMzU5NTAzOTkyMDMxODc5IiwibWlkIjoiNTc2NDYyNDQ2MjY2Nzk3OTMwIiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Sony Wireless Noise Canceling Headphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRFWzt0zFVWZwPowQkRUtH7PiLN7Xz43IMt6CrHOL9ptXrHvf5LvBacu_mvBonf7BeEGyqzXxG11AR8d4Hm0GXnmQZ7b90",
+          "price": "$179.99",
+          "extracted_price": 179.99,
+          "reviews": 9000,
+          "rating": 4.6,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNDY0MDg4MzQ0NDA1NDY3NTYwMiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjEzODkyNjM0ODczMzc5MjU5MDczIiwiaW1hZ2VEb2NpZCI6IjEyMTU2Mzg4NDkwNTAxNTQ4NzUzIiwicmRzIjoiUENfMTc2NDgwMjUyNTY2NzcxNjg1MDF8UFJPRF9QQ18xNzY0ODAyNTI1NjY3NzE2ODUwMSIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTc2NDgwMjUyNTY2NzcxNjg1MDEiLCJtaWQiOiI1NzY0NjI1MTIxMzQwNTc3MjYiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "JBL On-Ear Headphones Tune 520BT Wireless",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRVdpGTx-C84vXx3Eh3W9dDiYvLl6Q0sI1sw2LEQzqGr5GYNCVE-Cnr28KJsi67AHcXk8MgwmEVBoSLvtIGmV8GOQZ1qolfZaDopxJSFkuvF-TFUHQ5DuIpkQ",
+          "price": "$59.99",
+          "extracted_price": 59.99,
+          "reviews": 8000,
+          "rating": 4.6,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMzYzMjEyNzY4NjU1NjQ4OTMxMyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjE2MDIzMDUzNzE5ODUwMDU3NzQxIiwiaW1hZ2VEb2NpZCI6IjM4NjIwMzAzMjY0OTg5Mjc0NDEiLCJyZHMiOiJQQ18xMTUwMDAxNDU2NDM4Njk4ODA0OXxQUk9EX1BDXzExNTAwMDE0NTY0Mzg2OTg4MDQ5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMTUwMDAxNDU2NDM4Njk4ODA0OSIsIm1pZCI6IjU3NjQ2MjUxODU1OTc1NDEzMiIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "Beats Solo 4 On-Ear Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSExk-npgz0QfLFuCiQU-99EWA_kLxkK9wlEMztTetqBhS1s2WH5Vk7l9W4t7TWXccQknxGVLjZqKMDjlP5hxfpF-UyNKsjpGYjFPRRCS-JQztkMHNsoW0Y",
+          "price": "$149.95",
+          "extracted_price": 149.95,
+          "original_price": "$200",
+          "extracted_original_price": 200,
+          "reviews": 6000,
+          "rating": 4.5,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMjYzNDExMTMxNTI5NjEyMTk5MiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjY4NTE1MTIxNTg1MDk1Mzk4NSIsImltYWdlRG9jaWQiOiI0MDcwNTUzNTM0MTQwNDAwMzE1IiwicmRzIjoiUENfMzA3Mzc3MzM0MTQ2NDUxOTA4OXxQUk9EX1BDXzMwNzM3NzMzNDE0NjQ1MTkwODkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjMwNzM3NzMzNDE0NjQ1MTkwODkiLCJtaWQiOiI1NzY0NjI4NTQ3NzM1NTI4NDIiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Marshall Major V Wireless On-Ear Headphones",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT2AK6744-rCDIYYRHaPzO9P8ZYGtEXVz00NGDCzcg8j5vnnCXrTIclOvi0GQSZk411-kJxrK-R7crQLDeI5nrkjj83Rte4X7msVvqG1yu-7WiLN1nLjjh7Xg",
+          "price": "$169.99",
+          "extracted_price": 169.99,
+          "reviews": 2000,
+          "rating": 4.8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTI1OTEzNzc0OTExMTA0NTUxOTgiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI3MTAzODY4OTIyOTEzOTAwOTIiLCJpbWFnZURvY2lkIjoiMTI4NzM2MzAzODE5MzU1Njk3NzMiLCJyZHMiOiJQQ18xNzAzNzQzODcxODQ5NzI0NDU5MnxQUk9EX1BDXzE3MDM3NDM4NzE4NDk3MjQ0NTkyIiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxNzAzNzQzODcxODQ5NzI0NDU5MiIsIm1pZCI6IjU3NjQ2Mjc4MjM1MzAwMDU2NSIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "JBL Tune 510BT Wireless On-Ear Headphones",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQDl3209VuzOz9md6gBrvIiBBcH8mXVxQX4omcaMkkbBRGwxx_u0p1w21L2miD3Ai0bp9KZ6DQDyV6iQulNGh-ngmh0Cf1AnJfKq7usc5-t_q1K2-iRNIry_Q",
+          "price": "$39.95",
+          "extracted_price": 39.95,
+          "original_price": "$50",
+          "extracted_original_price": 50,
+          "reviews": 9000,
+          "rating": 4.4,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiOTgyNDE0OTM4NDI3NDA3Mjk2NiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjExODY3MTc3NDY2ODE2MzQyMDMyIiwiaW1hZ2VEb2NpZCI6IjE2NDczNjkwOTM2NzE3MTM4MTMyIiwicmRzIjoiUENfODkyMzgxNTkxNzQ3NzU0MDg5M3xQUk9EX1BDXzg5MjM4MTU5MTc0Nzc1NDA4OTMiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6Ijg5MjM4MTU5MTc0Nzc1NDA4OTMiLCJtaWQiOiI1NzY0NjI3MjU3MjIxNjAzOTgiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        }
+      ],
+      "variants": [
+        {
+          "title": "Color",
+          "items": [
+            {
+              "name": "Any Color",
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTgwNTM5MDU4Nzk2OTExOTMwMzMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2NzY3NjcwMDk2MTIwNDk0MjQ3IiwiaW1hZ2VEb2NpZCI6Ijk5MDM3NDU1MDIwOTU0MzE0NTkiLCJyZHMiOiJQQ18xMDMwNzEyMDE2MDQyODQ2MzEzOXxQUk9EX1BDXzEwMzA3MTIwMTYwNDI4NDYzMTM5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMDMwNzEyMDE2MDQyODQ2MzEzOSIsIm1pZCI6IjU3NjQ2MjQ2MTAxNDg5MjQwNCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiIn0%3D"
+            },
+            {
+              "name": "Black",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTgwNTM5MDU4Nzk2OTExOTMwMzMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2NzY3NjcwMDk2MTIwNDk0MjQ3IiwiaW1hZ2VEb2NpZCI6Ijk5MDM3NDU1MDIwOTU0MzE0NTkiLCJyZHMiOiJQQ18xMDMwNzEyMDE2MDQyODQ2MzEzOXxQUk9EX1BDXzEwMzA3MTIwMTYwNDI4NDYzMTM5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMDMwNzEyMDE2MDQyODQ2MzEzOSIsIm1pZCI6IjU3NjQ2MjQ2MTAxNDg5MjQwNCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdnSXp1NW1FTkh1WmcifQ%3D%3D"
+            },
+            {
+              "name": "White",
+              "selected": true,
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTgwNTM5MDU4Nzk2OTExOTMwMzMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2NzY3NjcwMDk2MTIwNDk0MjQ3IiwiaW1hZ2VEb2NpZCI6Ijk5MDM3NDU1MDIwOTU0MzE0NTkiLCJyZHMiOiJQQ18xMDMwNzEyMDE2MDQyODQ2MzEzOXxQUk9EX1BDXzEwMzA3MTIwMTYwNDI4NDYzMTM5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMDMwNzEyMDE2MDQyODQ2MzEzOSIsIm1pZCI6IjU3NjQ2MjQ2MTAxNDg5MjQwNCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiIn0%3D"
+            },
+            {
+              "name": "Blue",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTgwNTM5MDU4Nzk2OTExOTMwMzMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2NzY3NjcwMDk2MTIwNDk0MjQ3IiwiaW1hZ2VEb2NpZCI6Ijk5MDM3NDU1MDIwOTU0MzE0NTkiLCJyZHMiOiJQQ18xMDMwNzEyMDE2MDQyODQ2MzEzOXxQUk9EX1BDXzEwMzA3MTIwMTYwNDI4NDYzMTM5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMDMwNzEyMDE2MDQyODQ2MzEzOSIsIm1pZCI6IjU3NjQ2MjQ2MTAxNDg5MjQwNCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdnSXp1NW1FTlB1WmcifQ%3D%3D"
+            },
+            {
+              "name": "Black-Z",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTgwNTM5MDU4Nzk2OTExOTMwMzMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2NzY3NjcwMDk2MTIwNDk0MjQ3IiwiaW1hZ2VEb2NpZCI6Ijk5MDM3NDU1MDIwOTU0MzE0NTkiLCJyZHMiOiJQQ18xMDMwNzEyMDE2MDQyODQ2MzEzOXxQUk9EX1BDXzEwMzA3MTIwMTYwNDI4NDYzMTM5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMDMwNzEyMDE2MDQyODQ2MzEzOSIsIm1pZCI6IjU3NjQ2MjQ2MTAxNDg5MjQwNCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdvSXp1NW1FSTYtLWQwRCJ9"
+            },
+            {
+              "name": "White-Z",
+              "available": true,
+              "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTgwNTM5MDU4Nzk2OTExOTMwMzMiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2NzY3NjcwMDk2MTIwNDk0MjQ3IiwiaW1hZ2VEb2NpZCI6Ijk5MDM3NDU1MDIwOTU0MzE0NTkiLCJyZHMiOiJQQ18xMDMwNzEyMDE2MDQyODQ2MzEzOXxQUk9EX1BDXzEwMzA3MTIwMTYwNDI4NDYzMTM5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMDMwNzEyMDE2MDQyODQ2MzEzOSIsIm1pZCI6IjU3NjQ2MjQ2MTAxNDg5MjQwNCIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjoiRWdvSXp1NW1FTjJJd3UwRCJ9"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

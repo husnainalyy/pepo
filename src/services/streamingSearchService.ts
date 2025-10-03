@@ -523,10 +523,7 @@ export class StreamingSearchService {
         source: 'brave',
       };
 
-      const braveResult = await this.brave.searchProducts(
-        params.query,
-        20
-      );
+      const braveResult = await this.brave.searchProducts(params.query, 20);
 
       if (braveResult.success && braveResult.data) {
         const normalizedProducts = this.productService.normalizeProducts(

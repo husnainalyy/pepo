@@ -1,0 +1,177 @@
+{
+  "timestamp": "2025-10-03T23:09:30.513Z",
+  "query": "Sansui Open Ear Wireless Bluetooth 5.4 Earbuds",
+  "type": "immersive-product",
+  "data": {
+    "search_metadata": {
+      "id": "68e057a5ab28c6c6c170bfb7",
+      "status": "Success",
+      "json_endpoint": "https://serpapi.com/searches/9b2eba83a4302d2b/68e057a5ab28c6c6c170bfb7.json",
+      "created_at": "2025-10-03 23:09:25 UTC",
+      "processed_at": "2025-10-03 23:09:25 UTC",
+      "google_immersive_product_url": "https://www.google.com/async/oapv?uule=w+CAIQICIaQXVzdGluLFRleGFzLFVuaXRlZCBTdGF0ZXM&yv=3&ei=oFfgaPTSDu2EwbkP55HB-QQ&q=wireless+headphones&gl=us&hl=en&cs=1&async=catalogid:9364987030254627214,headlineOfferDocid:16891017781770539308,imageDocid:2314836974490533941,isp:true,query:wireless%20headphones,pvt:hg,_fmt:jspb",
+      "raw_html_file": "https://serpapi.com/searches/9b2eba83a4302d2b/68e057a5ab28c6c6c170bfb7.html",
+      "prettify_html_file": "https://serpapi.com/searches/9b2eba83a4302d2b/68e057a5ab28c6c6c170bfb7.prettify",
+      "total_time_taken": 4.24
+    },
+    "search_parameters": {
+      "engine": "google_immersive_product",
+      "page_token": "eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiOTM2NDk4NzAzMDI1NDYyNzIxNCIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjE2ODkxMDE3NzgxNzcwNTM5MzA4IiwiaW1hZ2VEb2NpZCI6IjIzMTQ4MzY5NzQ0OTA1MzM5NDEiLCJyZHMiOiIiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IiIsIm1pZCI6IiIsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIn0="
+    },
+    "product_results": {
+      "thumbnails": [
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTP6UF4KlODe2-4HLh_jlvsA4P97ZaoYMzJJEjvItEYWih2dUcPTmbkOlHmtJ3s4294YWl1S7QvFzA0rg1TkdD13ueT9xRaaiJQi8odt6JslxUFnwJ0wtpu9k8",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT9jU0z6HT0gWGXUs6pwy86B28e4c2kYupZUv-6PS7wWEj5e8kqrhqqlEhYO_sKCjWi8MGchiRpcRwrzKigyVOjsEhgatR2uFSy-X3qmtKOKizlS6DuV_fW",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRyS9OgfMGKd00Wm2GsO8N1PGTrugNKxjWKDEtlyDOYu-76-uRquxSghqu1Wh1X-jnIxe801mI8qo4Ek0blScIAnnqkjBl7ML81OjM72wmHKzgZdMaOcH0A",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSjs7am7OZI-RM5ZuU6NPqwQxRRIzpSOshBuX73WQDgnAqvVWxWpN_w_VSR8wlbXQiGW9OPn2qXU1N0YdWP2-YcBnR-yS7B7yLIkVV3u28",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQAXzN0Q0GBN56mefZoPhwY-6mwfS8vfL93PdXrj6w3ydlKT3u7Pk4sPMy3a0g6cbrhq0UjzkxQpFyR7YXwUUjIfC1CVPOis5bSX4y-hqFRmshE5X9L4j8vJA",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTLdmEFiiejX2STZnctz4rR-OxB9TtxAIdTgOMUPUD3nJS8xL9lESzkb-mvDeZyyi-A1dqXMc3NBfTb7a40HvmardaHqvpscvrwaAzciROc5GXloWpLnnj_"
+      ],
+      "title": "Sansui Open Ear Wireless Bluetooth 5.4 Earbuds",
+      "brand": "Sansui",
+      "price_range": "$27-$41",
+      "stores": [
+        {
+          "name": "eBay - sutae0_84",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.ebay.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.ebay.com/itm/317115967647?chn=ps&mkevt=1&mkcid=28&google_free_listing_action=view_item&srsltid=AfmBOoog7uKnTWmSBBw1FyZjy4vEd_PaLPIky0bApvUWGbNydPIi6eL5xJY",
+          "title": "Open Ear Earbuds Wireless Bluetooth 5.4, Wireless Bluetooth Headphones",
+          "payment_methods": "PayPal, Google Pay accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery by Oct 17",
+            "Free 30-day returns"
+          ],
+          "price": "$39.74",
+          "extracted_price": 39.74,
+          "shipping": "Free",
+          "total": "$39.74",
+          "extracted_total": 39.74
+        },
+        {
+          "name": "eBay - orshkury",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.ebay.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.ebay.com/itm/336148502932?chn=ps&mkevt=1&mkcid=28&google_free_listing_action=view_item&srsltid=AfmBOoqrCmRrp17cIvi7VWKNPm3gBQ2_IhWiJL4V7NBCCPNV9Hhz4ugzeFY",
+          "title": "Open Ear Earbuds Wireless Bluetooth 5.4, Wireless Bluetooth Headphones",
+          "payment_methods": "PayPal, Google Pay accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery",
+            "Not eligible for returns"
+          ],
+          "price": "$44.79",
+          "extracted_price": 44.79,
+          "shipping": "Free",
+          "total": "$44.79",
+          "extracted_total": 44.79
+        },
+        {
+          "name": "eBay - balan-6330",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.ebay.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.ebay.com/itm/405867606961?chn=ps&mkevt=1&mkcid=28&google_free_listing_action=view_item&srsltid=AfmBOorsqlXXeRnHMdMiZOFyhM9CrCh1bjjTtD8KWtkYdSh12cVkUuC9dEM",
+          "title": "Sansui Open Ear Earbuds Wireless Bluetooth 5.4, Lvory",
+          "payment_methods": "PayPal, Google Pay, Klarna accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery by Oct 13",
+            "Not eligible for returns"
+          ],
+          "price": "$42.99",
+          "extracted_price": 42.99,
+          "shipping": "Free",
+          "total": "$42.99",
+          "extracted_total": 42.99
+        }
+      ],
+      "stores_next_page_token": "A17b-Hica15aklmSk3pTLzgxr7g0U8G_IDVPwTWxSCE8syg1J7W4WMEppzS1JD-_JEPBVM8EJJVUmlK8pDi_KJN5cW5ePhcAXeUY6w",
+      "about_the_product": {
+        "features": [
+          {
+            "title": "Brand",
+            "value": "Sansui"
+          },
+          {
+            "title": "With Microphone",
+            "value": "Yes"
+          },
+          {
+            "title": "With Charging Case",
+            "value": "Yes"
+          },
+          {
+            "title": "With Touch Controls",
+            "value": "Yes"
+          },
+          {
+            "title": "Style",
+            "value": "In-ear"
+          },
+          {
+            "title": "Wireless Type",
+            "value": "Bluetooth"
+          },
+          {
+            "title": "Use",
+            "value": "Sports"
+          },
+          {
+            "title": "Water-resistant",
+            "value": "Yes"
+          },
+          {
+            "title": "Impedance",
+            "value": "32 ohms"
+          }
+        ]
+      },
+      "more_options": [
+        {
+          "title": "Open Ear Bluetooth 5.4 Headphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQhaWPYD9gTEN36RwuEET9y9WqC7ZoT-Dr1Zx0wiLE_XGOMSoM5XORqnR4SSN-mnSgIuZEnFL72PC5uEj5BtFueeH0iB5EAM_l8i6N-zF4",
+          "price": "$16.99",
+          "extracted_price": 16.99,
+          "reviews": 11,
+          "rating": 4.3,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMzYxMjM3ODM1ODQ2NDg5Nzg2NSIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjM3MDU4MzU0Mjk5OTE0NzUzMTEiLCJpbWFnZURvY2lkIjoiMTE5ODk1NzU1NDA1MDE2NzYyOTAiLCJyZHMiOiJDSURfMzYxMjM3ODM1ODQ2NDg5Nzg2NXxQUk9EX0NJRF8zNjEyMzc4MzU4NDY0ODk3ODY1IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOm51bGwsIm1pZCI6bnVsbCwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Wigfar Open Headphones True Wireless Bluetooth Headphones,Wireless Headphones with Quick Charge,5.3Wireless Headphones Sport Headphones for Sports",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSN7pf5IX-WZMIPLk_pKDhejozhS7epWhoBG4cA6XEr9mNWG9POACFEY9Y-qUIcfPLwdHM5eDkfqsPmwan-7a7OhWN0fx5XXEkXJMeijfty4gLo5FHfPX1z2w",
+          "price": "$72.38",
+          "extracted_price": 72.38,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiOTE0NTExOTIxNDQxNTQ0NDQ0NiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjE3NjcwNTI5Mzk2MDYzOTE2MjIiLCJpbWFnZURvY2lkIjoiMTE5NDYwOTUxMzI4OTExNzgzOTAiLCJyZHMiOiIiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6bnVsbCwibWlkIjpudWxsLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Ortizan Wireless Earphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQYlr4mHgJUnYvPudUSBSTtVgAqgBk1tbASNCJjSXNwRq3fz0OfvFYbTdTvU5acKLtDAb6Ul4OvkrihP7piRMjz-KP5N_f5QoY95xzFdTFD9QEqV-ozQrrNAQ",
+          "price": "$29.99",
+          "extracted_price": 29.99,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMzAzODAxODE2MjM1NDA5Njg3MiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjM0OTEzMzg1OTUyMjUzMjA4NDAiLCJpbWFnZURvY2lkIjoiNDMyOTMxNjE1MjkzOTk5OTUxNCIsInJkcyI6IiIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjpudWxsLCJtaWQiOm51bGwsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "Otium Bluetooth Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT6gJJXXs4jyqZb5_UHdq5JrUE3RgRSVTkpUSAJb4Leqp6-lE6au7oeg3fJZ_EaiF0QnNdzDumbACCsLtKmfK1uGV1V9vaN1gpGST8Wdf8",
+          "price": "$19.98",
+          "extracted_price": 19.98,
+          "reviews": 41,
+          "rating": 4.7,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNjk5MTc4NDY5MDExMTUwODM5NCIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjE1Mjc4NDg1MjY3MzI0MTAwOTYzIiwiaW1hZ2VEb2NpZCI6IjExNDQ0Njk0Mjc1Njc0NDA3MTkyIiwicmRzIjoiUENfMTcyMTc4NTI5Mzc4OTkyMjMxOTV8UFJPRF9QQ18xNzIxNzg1MjkzNzg5OTIyMzE5NSIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTcyMTc4NTI5Mzc4OTkyMjMxOTUiLCJtaWQiOiI1NzY0NjI4NjYxNjkyMjk2NjciLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Wireless In-Ear Waterproof Earplugs",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRQVeB5VemFbToD7fmESNcLat3zMrNtry6ifEMYEra5c5pjBEAy5Lc87p9vBzVHJT_2flvhc8G9X5oDRYulkCaxBYG78zWUuNDY9Mgk1JzIzRzVRC1G-Nq-",
+          "price": "$15.01",
+          "extracted_price": 15.01,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTAyOTU0NjE3MjA4MzI3MTA1MjciLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI0MDI0NTIxNjExNjExNDY3MDA3IiwiaW1hZ2VEb2NpZCI6IjE1NTE4ODE5NDQyNTE4MTU0MzU2IiwicmRzIjoiIiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOm51bGwsIm1pZCI6bnVsbCwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Open-Ear Wireless Bluetooth 5.3 Earbuds",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSzp7mye1bF5Er4eY--ZutxYjvCkbvb_P96oVwVYszkebhtc58s-1nkYJCoEzshlgUm3IbgkK744PwMZWOxi58uY2VXAiRXI6AZqgf8KKuXVhHQsP4IJXMz",
+          "price": "$39.99",
+          "extracted_price": 39.99,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTI1MDY1OTU2MjE2MDY2ODMwNiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjEzMzgzMzQwODk1MzkyNTg1MzMxIiwiaW1hZ2VEb2NpZCI6IjEwMDE3NDc3MDExNjE5MzE2OTI5IiwicmRzIjoiIiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOm51bGwsIm1pZCI6bnVsbCwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        }
+      ]
+    }
+  }
+}

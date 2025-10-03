@@ -1,0 +1,439 @@
+{
+  "timestamp": "2025-10-03T23:09:27.682Z",
+  "query": "Wicked Elphaba Bluetooth Wireless Headphones",
+  "type": "immersive-product",
+  "data": {
+    "search_metadata": {
+      "id": "68e057a5a89e0218445b4fd3",
+      "status": "Success",
+      "json_endpoint": "https://serpapi.com/searches/309ac9beff6fcf37/68e057a5a89e0218445b4fd3.json",
+      "created_at": "2025-10-03 23:09:25 UTC",
+      "processed_at": "2025-10-03 23:09:25 UTC",
+      "google_immersive_product_url": "https://www.google.com/async/oapv?uule=w+CAIQICIaQXVzdGluLFRleGFzLFVuaXRlZCBTdGF0ZXM&yv=3&ei=oFfgaPTSDu2EwbkP55HB-QQ&q=wireless+headphones&gl=us&hl=en&cs=1&async=catalogid:6531011366723332050,gpcid:13340685661108502329,headlineOfferDocid:14513631664687393702,rds:PC_13340685661108502329|PROD_PC_13340685661108502329,imageDocid:13453814560481704237,isp:true,query:wireless%20headphones,pvt:hg,_fmt:jspb",
+      "raw_html_file": "https://serpapi.com/searches/309ac9beff6fcf37/68e057a5a89e0218445b4fd3.html",
+      "prettify_html_file": "https://serpapi.com/searches/309ac9beff6fcf37/68e057a5a89e0218445b4fd3.prettify",
+      "total_time_taken": 1.33
+    },
+    "search_parameters": {
+      "engine": "google_immersive_product",
+      "page_token": "eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNjUzMTAxMTM2NjcyMzMzMjA1MCIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjE0NTEzNjMxNjY0Njg3MzkzNzAyIiwiaW1hZ2VEb2NpZCI6IjEzNDUzODE0NTYwNDgxNzA0MjM3IiwicmRzIjoiUENfMTMzNDA2ODU2NjExMDg1MDIzMjl8UFJPRF9QQ18xMzM0MDY4NTY2MTEwODUwMjMyOSIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTMzNDA2ODU2NjExMDg1MDIzMjkiLCJtaWQiOiIiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiJ9"
+    },
+    "product_results": {
+      "thumbnails": [
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTP4gK0l1yBAgsN4fzgLNxLvYTO6jW-aMx2TvOogFbizh9RxwDco-8G7lyMemMnXxNIAZ44E_FjWsus6-7cztyV31CNRm5zswshJIELsxul-YM6LylxySTpSA",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQZFuyqj9G3mB7dtvAtTRhM7yDsdSMXcQPhHIIX0FVJ3r7miijIl3jZoUZBl8FEyCIt-Gb9drwI-7sAXd9NvDsTsTwFJ3LtS93v4fxx7Cd_czs6DEuCa0lOe50",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSDkK0rR5lQtyjPCvzxeXrYrPVuaauUNy8nY7XppZKN-EYaOX6mw1CCEdew8bPgEtg6tqzYAMuvhsYf0fNMhjUGleWNN83dm0IQ0VRP8pMYjtW7nf8fqHcOaQ",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTuT2Tka23KZ9-LDBqT1bAiSWBRDo-xrw_Tx62NLb_P5CNCJLbI_RabgRYGgBol9WcSH0ihRzwQpRdnbKDGBBQEDXwPielaT3YrV-05zzK5BpKQTlyd8crnhg",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSr7W8PiEMaM1UddnTQr3o1ljcjf9PoB8LTu8wB47hrrswlOZHUTupqe1eFIpyTx7-XW0gIujklhg22Abv8dEHIwK2YJkMIKNmRKM3YiYCIi3DO8un1tkdgIg",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTf5caQ9LYXx5tIxBYGTtM86V-NeaJVrVZm2EBj7VQ5ehHO2qQ2GtceM4_F8TTp6C4Ukjh6s_DcvMQRrMCuG7_RVlbBdBdpGwhQqy_8zWH2EaUIbHb6pS_IxQ",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQI32NJl2SxaLItIzGyaiXk3NfPREXHE1ukmRadKAh-aqxCMnJT1sD21X3EyWVUsPOP4Nl7l9PizX-2w8bbXYeBONa_mTb-a0WDwQBGh5JsdOltE8Hs1p0omg",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSzqFYoBSdubFyk6x8PM8NsziDo9wAVGkLcB-SFRa-TQclBQhtYno85ll_b6LhJ5wHvsKLwj1dFls12Y7E0ASBpK3Zmc6C359tdN1XMd6QWV7QfLuZpOsLkNQ"
+      ],
+      "title": "Wicked Elphaba Bluetooth Wireless Headphones",
+      "brand": "Wicked",
+      "reviews": 26,
+      "rating": 4.6,
+      "price_range": "$8.00-$13.77",
+      "stores": [
+        {
+          "name": "Whatnot",
+          "logo": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.whatnot.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.whatnot.com/listing/TGlzdGluZ05vZGU6NjA4MzY5NTUw?srsltid=AfmBOoqVI1PPkTx5mKfC_WZKEPWk8AWxabDHAzhZ-LdKBYDdpapj9AB7dEU",
+          "title": "Wicked Elphaba Bluetooth Wireless Headphones1",
+          "payment_methods": "PayPal, Affirm accepted",
+          "details_and_offers": ["In stock online", "Delivery by Oct 13 $8.35"],
+          "price": "$7.00",
+          "extracted_price": 7,
+          "shipping": "+ $8.35",
+          "shipping_extracted": 8.35,
+          "total": "$15.35",
+          "extracted_total": 15.35
+        },
+        {
+          "name": "Best Buy",
+          "logo": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.bestbuy.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.bestbuy.com/product/ekids-wicked-elphaba-bluetooth-headphones-for-kids-wireless-headphones-for-school-home-or-travel-multicolor/J7Q2JPLQCH/sku/10536104?ref=212&loc=marketplace",
+          "title": "eKids - Wicked Elphaba Bluetooth Headphones for Kids, Wireless Headphones for School, Home, or Travel - Multicolor",
+          "payment_methods": "PayPal, Zip accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Delivery between Oct 6 – 17 $16.49"
+          ],
+          "price": "$29.99",
+          "extracted_price": 29.99,
+          "shipping": "+ $16.49",
+          "shipping_extracted": 16.49,
+          "total": "$46.48",
+          "extracted_total": 46.48
+        },
+        {
+          "name": "Walmart - ViralProducts",
+          "logo": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.walmart.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.walmart.com/ip/eKids-Wicked-Elphaba-Bluetooth-Headphones-Wireless-Headphones-Microphone-Includes-Aux-Cord-Volume-Reduced-Kids-Foldable-Earphones-School-Home-Travel/15448210794?wmlspartner=wlpa&selectedSellerId=102717188&selectedOfferId=03A26D3470133D9DB5AAE503E8ED9FF6&conditionGroupCode=1",
+          "title": "Ekids Wicked Elphaba Bluetooth Headphone Skin, Single Piece with Microphone Includes Aux Cord, for Smartphones, Tablets, and Computers, New, 1 Pack",
+          "payment_methods": "PayPal, Google Pay, Affirm accepted",
+          "details_and_offers": [
+            "In stock online",
+            "Free delivery",
+            "Free 30-day returns"
+          ],
+          "price": "$16.99",
+          "extracted_price": 16.99,
+          "shipping": "Free",
+          "total": "$16.99",
+          "extracted_total": 16.99
+        }
+      ],
+      "stores_next_page_token": "drzg23ica15aklmSk3pTJzwzOTs1RcE1pyAjMSlRwSmnNLUkP78kQyE8syg1J7W4WMEjNTGlICM_L7V4SXF-USbz4ty8fC4AQrcZMg",
+      "about_the_product": {
+        "description": "Wicked wireless headphones look as great as they sound! Listen to your favorite playlists, watch movies, TV, and YouTube, or use it for homework, audiobooks, and more. These Bluetooth headphones for kids have reduced volume to ensure safe listening levels for little ears. The built-in rechargeable battery allows up to 45 hours of continuous playtime. Use wireless headphones with a microphone for gaming or talking to friends and family on a video call. A bonus detachable 3.5mm audio cable is included to connect to any device with a headphone jack. Adjustable headband and padded ear cushions provide maximum comfort and a custom fit. The foldable design is ideal for convenient travel and storage.",
+        "features": [
+          {
+            "title": "Microphone Features",
+            "value": "Built-In Microphone"
+          },
+          {
+            "title": "Microphone Included",
+            "value": "Yes"
+          },
+          {
+            "title": "Battery Performance",
+            "value": "up to 37 hours of play"
+          },
+          {
+            "title": "Max Battery Life",
+            "value": "37 hours"
+          },
+          {
+            "title": "With Rechargeable Battery",
+            "value": "Yes"
+          },
+          {
+            "title": "Sound Output",
+            "value": "high quality sound"
+          },
+          {
+            "title": "Bass Effects",
+            "value": "Yes"
+          },
+          {
+            "title": "Connectivity",
+            "value": "Wireless"
+          },
+          {
+            "title": "Wireless Type",
+            "value": "Bluetooth"
+          },
+          {
+            "title": "Bluetooth Version",
+            "value": "4.0"
+          },
+          {
+            "title": "Wired Connection",
+            "value": "Yes"
+          },
+          {
+            "title": "With Detachable Cable",
+            "value": "Yes"
+          },
+          {
+            "title": "Fit Style",
+            "value": "Over-ear"
+          },
+          {
+            "title": "Recommended Fit",
+            "value": "Over-ear"
+          },
+          {
+            "title": "With Earpads",
+            "value": "Yes"
+          },
+          {
+            "title": "Adjustable Headband",
+            "value": "Yes"
+          },
+          {
+            "title": "Ear Pad Material",
+            "value": "Silicone"
+          },
+          {
+            "title": "Style",
+            "value": "Over-ear"
+          },
+          {
+            "title": "Weight",
+            "value": "0.62 Pounds"
+          },
+          {
+            "title": "Dimensions",
+            "value": "height: 3.4 in, length: 8.3 in, width: 7.1 in"
+          },
+          {
+            "title": "Headphone Cup Type",
+            "value": "Circumaural"
+          },
+          {
+            "title": "Material",
+            "value": "Silicone (ear cushion)"
+          },
+          {
+            "title": "Depth",
+            "value": "8.3 IN"
+          },
+          {
+            "title": "Headband Style",
+            "value": "Adjustable"
+          },
+          {
+            "title": "Height",
+            "value": "3.4 IN"
+          },
+          {
+            "title": "Width",
+            "value": "7.1 IN"
+          },
+          {
+            "title": "Foldable",
+            "value": "Yes"
+          },
+          {
+            "title": "Noise Canceling",
+            "value": "No"
+          },
+          {
+            "title": "Included Accessories",
+            "value": "USB charging cable, bonus audio cable"
+          },
+          {
+            "title": "Special Features",
+            "value": "Wireless"
+          },
+          {
+            "title": "Water Protection",
+            "value": "No Water Resistance Rating"
+          },
+          {
+            "title": "Recommended Use",
+            "value": "gaming, phone or video calls"
+          },
+          {
+            "title": "Top Use Cases",
+            "value": "travel"
+          },
+          {
+            "title": "Typical Users",
+            "value": "fan of Wicked"
+          },
+          {
+            "title": "Suitable For",
+            "value": "Kids"
+          }
+        ]
+      },
+      "ratings": [
+        {
+          "stars": 1,
+          "amount": 1
+        },
+        {
+          "stars": 2,
+          "amount": 0
+        },
+        {
+          "stars": 3,
+          "amount": 2
+        },
+        {
+          "stars": 4,
+          "amount": 2
+        },
+        {
+          "stars": 5,
+          "amount": 21
+        }
+      ],
+      "reviews_images": [
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSaXSWOJxoe5qyV14s00CJ2qTjFz4BGUclA-91jWl_Qyi0ijSMjQ2jX2l3xph1F-WMuwvaNQc8tyUA-xQKG18D8w3JWkPOk",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTAGlZggE9MUlfoEmyqjnZJDBtYIw5GR3P0u1xT2JbBiV-Q7CeKmM7niExtO0fb3x6XljtUlfBomSctFlr0hS6UshukNpuqSg",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR5RaT6O-GM32p9iWFS16dQvuW7Sc2o6vPZQbp6MmcPP0OOVdLs82HxFp4RIXACSOoIJtTmoFDPvE8r4zCXOLHxuZmsYFSLkg",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRB0coWBs1BWunB8FLJdb0Vz7JqdDMIDCU_SCdQ1tG2j2iWHWnom9sVmtguVjPhgbXy5ecjA9e-YlwjZ-L65XhNMFvzBS2m",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT1E7GXQH4DDLNLbx2Rvdt6Shmp1f1u3595D3p76estC5lwL27QNESfq0i7WA92o_lqJt2miK9XMIrqDqlKcb-FuZ_fecUvzg",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRptoybP-36NtdNlpMQ2VXnPnKwZ-Pmh-ok6uDFl0PVSvRZr8umMgu9KUOiNpOElnNUDbshCvWGNrAXgb5UU813r0A_4iqt",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRaqN0J9oCg5w6JW-I-K-ozliBXF9gy7nHabFIHNNQaB9zaAfc3lECK419g5cqFwezMuBwlzmsRDUZAMXsztVJQYsX7QGcs",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTZaFSoh-qYZMMZohASuY1Azfo7hU111nT3oCtWpIYnhCYxU8i1LHG30h1BgbHMy_DA8saMS_tbAYVhpMxoJUATBCyZQBov",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT8lNbsl2bG2v4oGjXP3jgkCRYp50YzWqx-haCeUSxIfxE-7CsmVslqkP_zbYR4G1aqj9BdUESUEEhKro_sX0VuBxcWFo9RJw",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT8eEIrmXyZavytVP7WZ-zxOHBjSR18kb6SyGDBuX0Gc0RsdWYSuPHibOSr3O_gsoy40ym09dooQNdfZzcZ-GIkfbb2YstmVw",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT4cSXey-4g2xca8lPiRWeO8MBow2aeoOPAl06aSzlIL3RouzzpPXTWUVYaPFpx48iXNoD2LuU4cTqlbjAK6baUdyxjB_XiBQ",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRI8hHn6nNFKPaNlEPpqkoWbyZnJ_ans0XWPQumubgg9iVs26vJq9tKHVGbQMQNx1L45HbaL7-yRM6PR6qqpiR0xApdoOxgEg",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTfzjakxmM6MThrr-Wtp55ZQsw4Q8Q_7RKshfbpbeT5pP7m_vGP4e7qqDV-PQQZnPbZ5wVzWmo5aVmKHPxDAGZA0Q28pBjT",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR9SIJCT3oferrjTm02BL5MDOxlxyPQRo2NvRETHKG6hyewT3nNfjZ6UQb6zoabTYdZu6juq4JL793CeVDfGEY9u2XpgFxC",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR4MHKjw-egtROF3RxVLBEKx0r84mpUtMPm0AoIcelfhiNtKsoW9xRh5hMojgdczi9x619V1C__VZ6T1ksyCoxc7Q5qNYI7cg",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTZtk8ZwnmccrDRLOk_1zrbgi4E8AAUqZ_yfOGDFmL-rBDgpQNc5KTP3B5bPJmJhVJbeu4q5BQJffqkEX73hecpcNx80CFkgg",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTMjUWFRQKZLCeSdj5rDh5d5S-QsuncaWrClLQYjFrVs_uMuidvikgTCF-6GSYTJJ7Xl1SOIv-ABxk55Lg49hJi6gpjHrmMKw",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRDxDTVLSpZYNupowUmB_43iBABi_MHoyQ7XxLXTj3tbRr8KYZ8DyS1A4s_pCSpojxjsWMiQfNX0EN_BEmajRiM4SDChLjJ",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS0ReTWVcN51U46gA2VXPMmGbmkRCM25cUNNvJFI39zm_EBCwIPKcGHnLidIGmyMInCbP6EW1XV1gqfL1biQrZ2RvbLE5TdDg",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS0bKKtcaD38hMWmHTc9EH-VKrmti1BhG93vUFSPoZflBhgEJFZSvb3XXAQlAO-MR59kdcaTfz3OCGOshr5FuYVluoZcWfJCg",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS_PELRzw9UEa3cwzEH030wjGNw5vtWF7piu5pSNlE5uubt0u4KkYuoZ3lAF0cTIyQT3QkERyrROUFw31sKXHrUbMwFiWcxmA",
+        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSj7mC9-AjeH6elxnHUGEXpIVBQzD2SMEB-ufqmZBsDfycgzj0MCi6zKlErocObToNlFZKgNBRNlUDe34Kg0xOBP1Kdh1gp",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQPr8JYi7sa4OXVA-tBYXEmirRHye7Visq93oKITfMYun0Hr7LcXqi-2bY9b_pDdh5NdELHd_QfPiDLQX1Q4qm08hkM6rVs",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRPzD2HjTv6rZrclecNsui8-Ut-Ry-5FQqbuAcTiXLcnvqNCdvArdwvrPOL0yaMpBE9gRMdYDPR0VxX8vuj9ThAIBbZhRiv1A"
+      ],
+      "user_reviews": [
+        {
+          "title": "Love these headphones!",
+          "text": "Yes they do fit adults and they are easy to program to your phone or Bluetooth device I found it quite easy you have to adjust them though so they fit comfortably but these are light and it’s wicked! However I wish they were a bit heavier because they make them feel cheap like they would break easily but that’s just my feeling but they work great!",
+          "user_name": "Targetgirl80",
+          "source": "Target",
+          "rating": 5,
+          "date": "9 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK2dPDvBTXcVDcPHy9xXMUmu9aQkdDYH7pxhsBq1-t8V0tEi5BaoL7-cQ7D1-5HBZOVb2Q=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "Perfect for Kids OR Adults!",
+          "text": "I got these last night for me (an adult) and I LOVE THEM! I don’t have headphones like this so I thought it’d be the perfect time to get some at a really good price. They fit my head with a lot of room to adjust (they have those adjustable sliders most headphones have)! I have a standard 21-22” head I believe (or at least according to the hats I knit). The audio quality is surprisingly really good for the price, although don’t expect $200 quality. “Rays of Solar” by Swedish House Mafia and “Where You Are” by John Summit sounds superb! Haven’t tested these much more though. Get these for your kiddo or for yourself!",
+          "user_name": "JH",
+          "source": "Target",
+          "rating": 5,
+          "date": "10 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK32AlR-tFED89hnAizc2XrZJ_07fqMFt8o-PN4AYvQM1lo2Ak3dajFPTT0BY7r9OTJrHEM=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSaXSWOJxoe5qyV14s00CJ2qTjFz4BGUclA-91jWl_Qyi0ijSMjQ2jX2l3xph1F-WMuwvaNQc8tyUA-xQKG18D8w3JWkPOk",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTAGlZggE9MUlfoEmyqjnZJDBtYIw5GR3P0u1xT2JbBiV-Q7CeKmM7niExtO0fb3x6XljtUlfBomSctFlr0hS6UshukNpuqSg",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR5RaT6O-GM32p9iWFS16dQvuW7Sc2o6vPZQbp6MmcPP0OOVdLs82HxFp4RIXACSOoIJtTmoFDPvE8r4zCXOLHxuZmsYFSLkg"
+          ]
+        },
+        {
+          "title": "Perfect for Kids OR Adults!",
+          "text": "I got these last night for me (an adult) and I LOVE THEM! I don’t have headphones like this so I thought it’d be the perfect time to get some at a really good price. They fit my head with a lot of room to adjust (they have those adjustable sliders most headphones have)! I have a standard 21-22” head I believe (or at least according to the hats I knit). The audio quality is surprisingly really good for the price, although don’t expect $200 quality. “Rays of Solar” by Swedish House Mafia and “Where You Are” by John Summit sounds superb! Haven’t tested these much more though. Get these for your kiddo or for yourself!",
+          "user_name": "JH",
+          "source": "Target",
+          "rating": 5,
+          "date": "10 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK32AlR-tFED89hnAizc2XrZJ_07fqMFt8o-PN4AYvQM1lo2Ak3dajFPTT0BY7r9OTJrHEM=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSaXSWOJxoe5qyV14s00CJ2qTjFz4BGUclA-91jWl_Qyi0ijSMjQ2jX2l3xph1F-WMuwvaNQc8tyUA-xQKG18D8w3JWkPOk",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTAGlZggE9MUlfoEmyqjnZJDBtYIw5GR3P0u1xT2JbBiV-Q7CeKmM7niExtO0fb3x6XljtUlfBomSctFlr0hS6UshukNpuqSg",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR5RaT6O-GM32p9iWFS16dQvuW7Sc2o6vPZQbp6MmcPP0OOVdLs82HxFp4RIXACSOoIJtTmoFDPvE8r4zCXOLHxuZmsYFSLkg"
+          ]
+        },
+        {
+          "title": "Great sound quality",
+          "text": "I love this headphone. The wicked theme, color a design is very cute.\n\nIt’s kids size and fits well over the ears. It sits on top of my adult ears and are not as comfortable for me and I would have use them. It does have padded ear cushions which helps.\n\nI did try this headphone for a few hours for a couple of days to watch TV. It was super easy to connect via Bluetooth to my TV. I just held down the power button until the light started to blinking in pairing mode, it showed up and connected in less than a minute. The sound quality is amazing. There was no skipping or blanking out like my other headphones.\n\nIt’s rechargeable and provides 45 hours of continuous playtime. It comes with detachable cable but no adapter head. It’s has adjustable headband and folds up for easy storage and convenient to take on the go.\n\nAlso and very important, the volume is reduced to ensure safe listening for the kiddos, I did notice it.\n\nAll and all a very good headphone for kids and adults.\n\nhas a power button and two others to adjust the sounds.",
+          "user_name": "Shamiza",
+          "source": "Target",
+          "rating": 5,
+          "date": "11 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK1UxKaLAqXw1ho2mCCDHFxl9adpMPYDNkDu9M4JNPnNGq2ZNVtIzNEtZDoNRljxymXY7w=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRB0coWBs1BWunB8FLJdb0Vz7JqdDMIDCU_SCdQ1tG2j2iWHWnom9sVmtguVjPhgbXy5ecjA9e-YlwjZ-L65XhNMFvzBS2m",
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT1E7GXQH4DDLNLbx2Rvdt6Shmp1f1u3595D3p76estC5lwL27QNESfq0i7WA92o_lqJt2miK9XMIrqDqlKcb-FuZ_fecUvzg",
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRptoybP-36NtdNlpMQ2VXnPnKwZ-Pmh-ok6uDFl0PVSvRZr8umMgu9KUOiNpOElnNUDbshCvWGNrAXgb5UU813r0A_4iqt",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRaqN0J9oCg5w6JW-I-K-ozliBXF9gy7nHabFIHNNQaB9zaAfc3lECK419g5cqFwezMuBwlzmsRDUZAMXsztVJQYsX7QGcs",
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTZaFSoh-qYZMMZohASuY1Azfo7hU111nT3oCtWpIYnhCYxU8i1LHG30h1BgbHMy_DA8saMS_tbAYVhpMxoJUATBCyZQBov",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT8lNbsl2bG2v4oGjXP3jgkCRYp50YzWqx-haCeUSxIfxE-7CsmVslqkP_zbYR4G1aqj9BdUESUEEhKro_sX0VuBxcWFo9RJw"
+          ]
+        },
+        {
+          "title": "High Style & High Quality",
+          "text": "These are a very stylish and high quality wireless headphones for young music fans.\n\nThe headset has some very cool design elements that tie into the movie vibes. Beyond the color, the speakers covers and the headband have adornments that match styles from the movie. Even without seeing the movie, my oldest thought it looked awesome.\n\nThe sound from these is good. They are loud and clear, have good high and low notes, and are easy to use. The box claims 45 hours of use, which we didn't track, but we haven't had to charge them in two weeks.\n\nOverall, these wireless headphones are high on style and quality.",
+          "user_name": "James K",
+          "source": "Target",
+          "rating": 5,
+          "date": "10 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK32whxITxr8um04-SdF939y0-aGUeU_GnHNnySWNMeAt16xNi6056OW7hQnblcHL9tCnw=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT8eEIrmXyZavytVP7WZ-zxOHBjSR18kb6SyGDBuX0Gc0RsdWYSuPHibOSr3O_gsoy40ym09dooQNdfZzcZ-GIkfbb2YstmVw",
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT4cSXey-4g2xca8lPiRWeO8MBow2aeoOPAl06aSzlIL3RouzzpPXTWUVYaPFpx48iXNoD2LuU4cTqlbjAK6baUdyxjB_XiBQ",
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRI8hHn6nNFKPaNlEPpqkoWbyZnJ_ans0XWPQumubgg9iVs26vJq9tKHVGbQMQNx1L45HbaL7-yRM6PR6qqpiR0xApdoOxgEg",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTfzjakxmM6MThrr-Wtp55ZQsw4Q8Q_7RKshfbpbeT5pP7m_vGP4e7qqDV-PQQZnPbZ5wVzWmo5aVmKHPxDAGZA0Q28pBjT",
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR9SIJCT3oferrjTm02BL5MDOxlxyPQRo2NvRETHKG6hyewT3nNfjZ6UQb6zoabTYdZu6juq4JL793CeVDfGEY9u2XpgFxC"
+          ]
+        },
+        {
+          "title": "Wicked Elphaba Wireless Headphones!",
+          "text": "The Wicked Elphaba Bluetooth Wireless Headphones comes in the Wicked design and graphics inspired by the popular story, and it delivers high quality sound at all times. Moreover this headphone includes USB charging cable and bonus audio cable.\n\nThis amazing headphones somes with adjustable headband and soft ear cushions, and its volume can be reduced for a safe listening experience. Moreover the Rechargeable battery provides up to 37 hours of play.\n\nI have already recommended the Wicked Elphaba Bluetooth Wireless Headphones to many of my friends and family and several of them have already purchased and used this headphones, and they all love the quality of sound as well as the amazing features of this headphones.",
+          "user_name": "romama2014",
+          "source": "Target",
+          "rating": 5,
+          "date": "11 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK077MrneySFdGjfvUkuc06OPjW4CdAAVeGMbMEunGlN3k1xHwCJh-HQzBB6okDHWTTu7g=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR4MHKjw-egtROF3RxVLBEKx0r84mpUtMPm0AoIcelfhiNtKsoW9xRh5hMojgdczi9x619V1C__VZ6T1ksyCoxc7Q5qNYI7cg",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTZtk8ZwnmccrDRLOk_1zrbgi4E8AAUqZ_yfOGDFmL-rBDgpQNc5KTP3B5bPJmJhVJbeu4q5BQJffqkEX73hecpcNx80CFkgg",
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTMjUWFRQKZLCeSdj5rDh5d5S-QsuncaWrClLQYjFrVs_uMuidvikgTCF-6GSYTJJ7Xl1SOIv-ABxk55Lg49hJi6gpjHrmMKw",
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRDxDTVLSpZYNupowUmB_43iBABi_MHoyQ7XxLXTj3tbRr8KYZ8DyS1A4s_pCSpojxjsWMiQfNX0EN_BEmajRiM4SDChLjJ",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS0ReTWVcN51U46gA2VXPMmGbmkRCM25cUNNvJFI39zm_EBCwIPKcGHnLidIGmyMInCbP6EW1XV1gqfL1biQrZ2RvbLE5TdDg",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS0bKKtcaD38hMWmHTc9EH-VKrmti1BhG93vUFSPoZflBhgEJFZSvb3XXAQlAO-MR59kdcaTfz3OCGOshr5FuYVluoZcWfJCg"
+          ]
+        },
+        {
+          "title": "Great listening device",
+          "text": "These kids' wireless chargeable headphones are foldable headphones for school, home, or travel. They can enjoy up to 48 hours of continuous playtime when they connect these wireless headphones to any compatible device, including smartphones, tablets, laptops, and computers. I love the added perks for kids.\n•Built-in Micrphone\n•Adjustable Headband\n•Padded ear cushions\n•Volume safe listening levels\n•Built-in rechargeable battery and folds for portability. I recommend these devices.",
+          "user_name": "Denaris",
+          "source": "Target",
+          "rating": 5,
+          "date": "11 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK3j_w0l_U-l1kPa_vSnU51A35Yw7usznbsXHPLET90O4PrqN5zLZjp83uu_ug5qRQybZg=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS_PELRzw9UEa3cwzEH030wjGNw5vtWF7piu5pSNlE5uubt0u4KkYuoZ3lAF0cTIyQT3QkERyrROUFw31sKXHrUbMwFiWcxmA",
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSj7mC9-AjeH6elxnHUGEXpIVBQzD2SMEB-ufqmZBsDfycgzj0MCi6zKlErocObToNlFZKgNBRNlUDe34Kg0xOBP1Kdh1gp",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQPr8JYi7sa4OXVA-tBYXEmirRHye7Visq93oKITfMYun0Hr7LcXqi-2bY9b_pDdh5NdELHd_QfPiDLQX1Q4qm08hkM6rVs",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRPzD2HjTv6rZrclecNsui8-Ut-Ry-5FQqbuAcTiXLcnvqNCdvArdwvrPOL0yaMpBE9gRMdYDPR0VxX8vuj9ThAIBbZhRiv1A"
+          ]
+        }
+      ],
+      "more_options": [
+        {
+          "title": "Heyday Wireless/Wired Bluetooth Headphone with Aux Cable",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSYiZViil3JZHoWd2pywkDyQp9SVFhw4IsTuHzggCphGvBQvU9XTAwYonKbYwSOIdEhD77lAZzGwtLAmVbEK4WbLu5EEC8tAcnag54FndaKMNqH1SkF2M-c",
+          "price": "$14.99",
+          "extracted_price": 14.99,
+          "reviews": 73,
+          "rating": 3.9,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNjcxMjExNzMzNTc2MDI3MTQzNyIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjExMDAzODQ2NDE5MDA2OTc0NTQ3IiwiaW1hZ2VEb2NpZCI6IjEzNDUzODE0NTYwNDgxNzA0MjM3IiwicmRzIjoiUENfODE1NDQ2NTYxODg4MjQ5MjE5M3xQUk9EX1BDXzgxNTQ0NjU2MTg4ODI0OTIxOTMiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjgxNTQ0NjU2MTg4ODI0OTIxOTMiLCJtaWQiOiI1NzY0NjI1MTEwODYzNTA2MDUiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Tonal Wireless Bluetooth Headphones",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQo7XUwtcViZAEhYt0wk0Ayppe7-NOf9FbAQZr484v9upBW_q9RAgG5TfODS009H3yCYirh9IxZeIfMmg1PXMGqvok6BaZmq6BdwVCh4-AJKKoEaXeRHF2ZRw",
+          "price": "$8.00",
+          "extracted_price": 8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNjUzMTAxMTM2NjcyMzMzMjA1MCIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjEyOTU3MDk5Njc4MDgwMTk2MjcwIiwiaW1hZ2VEb2NpZCI6IjE2NjMzMjMwNTg2NjYwNDY2OTQ1IiwicmRzIjoiIiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIxMzM0MDY4NTY2MTEwODUwMjMyOSIsIm1pZCI6bnVsbCwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Wireless Headphones for TV Watching",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSk7DI0Xf9frApgrwggXmasnBDlQU_apMz35MnT3TCuKbAVMHNWzhJWuB6ejlX6uCScWz-STDGdFLFGU2Bm9SqF9G16IyyFp2maPlYtzlqKhnzOG_U2qfoHiQ",
+          "price": "$20.68",
+          "extracted_price": 20.68,
+          "reviews": 15,
+          "rating": 2.9,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMzAyMjgxMjUzOTk1MDIzOTgyOSIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjEyMTg1NDczMTcxMjczODQ3OTAwIiwiaW1hZ2VEb2NpZCI6IjEzMzg4NTk1NjQ1NDgyOTU2MTAzIiwicmRzIjoiQ0lEXzMwMjI4MTI1Mzk5NTAyMzk4Mjl8UFJPRF9DSURfMzAyMjgxMjUzOTk1MDIzOTgyOSIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjoiMTMzNDA2ODU2NjExMDg1MDIzMjkiLCJtaWQiOm51bGwsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "Heyday Wireless Banded Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT53UMv18-txzjO7z1MJ2fEuvJGCSBYDDoXAaqPGWx45oVsJhTtPTxVa5N3pNL4kSabCIWA9LwtVPcU_5afC3j8RDJ7fy8KyBDWrExJv_4ekGoJIOWXP36d",
+          "price": "$15.00",
+          "extracted_price": 15,
+          "reviews": 61,
+          "rating": 4.4,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTE0NjM2NjAwMTA1MTk4NzM5OTEiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiIxODQyMTg5MTc0MDgzOTkzMDQ3OCIsImltYWdlRG9jaWQiOiIxMzQ1MzgxNDU2MDQ4MTcwNDIzNyIsInJkcyI6IlBDXzMxMzMyNDU3NzgyMjExOTU2MTd8UFJPRF9QQ18zMTMzMjQ1Nzc4MjIxMTk1NjE3IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIzMTMzMjQ1Nzc4MjIxMTk1NjE3IiwibWlkIjoiNTc2NDYyODYyNDM0Nzk1NTQyIiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Tonal Wireless Bluetooth Headphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSoxsF6f_eKRIBa9OgXuy22mUzNbC7t5U6nDqlMTFo5GJ3a7qDtq_kch3JduTyXg7NFszlWdRXb5ja0L0nw6JoYLtAo97hZnKIm8mLsFFJ-yjFOXr8w5mGe",
+          "price": "$8.00",
+          "extracted_price": 8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiNjUzMTAxMTM2NjcyMzMzMjA1MCIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjEzNDUyMzU0NjI3NzIyMjc3MzcyIiwiaW1hZ2VEb2NpZCI6Ijk2MjQ4MTgxNDEwMDg1MjAzNzQiLCJyZHMiOiIiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjEzMzQwNjg1NjYxMTA4NTAyMzI5IiwibWlkIjpudWxsLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "HyperGear Vibe Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRb3yqekm3llUi_WEzmOlErxj1NbnbYOcCY2RJ_5LsFEmp8NBeZVw3DeEeqXlecpEV6DmR_NSrjwm6SV15wGk9MWhll8rz8McMRvz66UA",
+          "price": "$16.99",
+          "extracted_price": 16.99,
+          "reviews": 26,
+          "rating": 4.5,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiIiwiY2F0YWxvZ2lkIjoiMTY2NDEzODY2NDMwNTMwMDkzOTIiLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI2MDA5OTI0NDQ3NTg5MzMxODE3IiwiaW1hZ2VEb2NpZCI6IjE1NTA5MzA0MTExODYzMjAyMDk2IiwicmRzIjoiUENfMjU2Mzg2NDczMDg0Mzc0Njk3NXxQUk9EX1BDXzI1NjM4NjQ3MzA4NDM3NDY5NzUiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjI1NjM4NjQ3MzA4NDM3NDY5NzUiLCJtaWQiOiI1NzY0NjI4MDkwMDg1MTE1NDQiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        }
+      ]
+    }
+  }
+}

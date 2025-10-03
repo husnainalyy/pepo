@@ -1,0 +1,185 @@
+{
+  "timestamp": "2025-10-03T23:09:26.912Z",
+  "query": "Bluetooth Hello Kitty Wireless Light Up Headphones",
+  "type": "immersive-product",
+  "data": {
+    "search_metadata": {
+      "id": "68e057a50558c01090b311c6",
+      "status": "Success",
+      "json_endpoint": "https://serpapi.com/searches/da186247da53e001/68e057a50558c01090b311c6.json",
+      "created_at": "2025-10-03 23:09:25 UTC",
+      "processed_at": "2025-10-03 23:09:25 UTC",
+      "google_immersive_product_url": "https://www.google.com/async/oapv?uule=w+CAIQICIaQXVzdGluLFRleGFzLFVuaXRlZCBTdGF0ZXM&yv=3&ei=oFfgaPTSDu2EwbkP55HB-QQ&q=wireless+headphones&gl=us&hl=en&cs=1&async=productid:3161443268256001334,headlineOfferDocid:3161443268256001334,rds:PC_11597806865761803249|PROD_PC_11597806865761803249,imageDocid:18294866110650408242,isp:true,query:wireless%20headphones,pvt:hg,_fmt:jspb",
+      "raw_html_file": "https://serpapi.com/searches/da186247da53e001/68e057a50558c01090b311c6.html",
+      "prettify_html_file": "https://serpapi.com/searches/da186247da53e001/68e057a50558c01090b311c6.prettify",
+      "total_time_taken": 0.61
+    },
+    "search_parameters": {
+      "engine": "google_immersive_product",
+      "page_token": "eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiMzE2MTQ0MzI2ODI1NjAwMTMzNCIsImNhdGFsb2dpZCI6IiIsImhlYWRsaW5lT2ZmZXJEb2NpZCI6IjMxNjE0NDMyNjgyNTYwMDEzMzQiLCJpbWFnZURvY2lkIjoiMTgyOTQ4NjYxMTA2NTA0MDgyNDIiLCJyZHMiOiJQQ18xMTU5NzgwNjg2NTc2MTgwMzI0OXxQUk9EX1BDXzExNTk3ODA2ODY1NzYxODAzMjQ5IiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOiIiLCJtaWQiOiIiLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiJ9"
+    },
+    "product_results": {
+      "thumbnails": [
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRafQ1fLmr1kHvglxu7eU_W16N04AR9BScu8vywrci-c_6wUUijV-hADKq-7anL1nMOcle3mc6OZWPOg0z37Z64NEHgZe7a8_JicaOvwKSnVm_Xbx9EEvfF",
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQ1e1fYBK3rsYGuRdfeyPWPNDfaBkXQTxP2jk047x5QpTPHapsM8XS09ShWoKdwm9jPChwmqsc7Ca9LIOQtOEG8jRBQ6WPzwEUljveSnfy1NtnwtcqePlP09Q"
+      ],
+      "title": "Hello Kitty Bluetooth Wireless Light Up Headphones",
+      "brand": "Sanrio",
+      "reviews": 35,
+      "rating": 4,
+      "stores": [
+        {
+          "name": "Five Below",
+          "logo": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.fivebelow.com&client=SHOPPING&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "link": "https://www.fivebelow.com/products/bluetooth-hello-kitty-wireless-light-up-headphones?variant=9102009?features:enable=hide_user_registration&srsltid=AfmBOooZJM8N2HUfZMXRfjA2MKV2JYYiwGlMQMIw7ThAONwjMxJI26uVWaA",
+          "title": "Bluetooth Hello Kitty Wireless Light Up Headphones",
+          "rating": 4.2,
+          "reviews": 571,
+          "payment_methods": "PayPal, Google Pay accepted",
+          "details_and_offers": [
+            "Contact for online availability",
+            "Delivery by Oct 10 $7.95",
+            "90-day returns"
+          ],
+          "price": "$10.00",
+          "extracted_price": 10,
+          "shipping": "+ $7.95",
+          "shipping_extracted": 7.95,
+          "total": "$17.95",
+          "extracted_total": 17.95
+        }
+      ],
+      "about_the_product": {
+        "features": [
+          {
+            "title": "Brand",
+            "value": "Sanrio"
+          },
+          {
+            "title": "With Microphone",
+            "value": "Yes"
+          },
+          {
+            "title": "With Touch Controls",
+            "value": "Yes"
+          },
+          {
+            "title": "Wireless Type",
+            "value": "Bluetooth"
+          }
+        ]
+      },
+      "ratings": [
+        {
+          "stars": 1,
+          "amount": 4
+        },
+        {
+          "stars": 2,
+          "amount": 3
+        },
+        {
+          "stars": 3,
+          "amount": 2
+        },
+        {
+          "stars": 4,
+          "amount": 6
+        },
+        {
+          "stars": 5,
+          "amount": 20
+        }
+      ],
+      "reviews_images": [
+        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTUydI2MkgSznxAgkofoso-hhu8g_-YmeTWJ7DqMHn22HlKdPQl_dwpOwjFNaWYL7TUHeWXIs6o6_oAlxYvYFm9XplJl7Mb",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ3M-5V4WyssEhzL6nYzXfbFL8UWdcAa-7fcOKZIXPUt4usuxFvSDrTbl7N3gtuyZyVeTnOO1DfFt5ZPt-gtD0XbXbfhRAdzw",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS3hW8Ts_VEBTmcgwFqj1NWg88B5tEesSXsJ8FSG3KIxg4adwBdALYqVLbeqeATtwOhqQOdWNZMlHJGbQG7QUQ-Iw8NjDyAtw",
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSlK32Kjt1jnQ_G8qSTGlCO2cSGJ93mwruaSJ-45itc3mv0wtVqlW0_y7FRh9Tk8_Otxcdi5C7sU_iRVi-mLnUHWYV7hz3S"
+      ],
+      "user_reviews": [
+        {
+          "title": "Sound is flat, but could be worse.",
+          "text": "I bought the Razer headphones after this (for the battery life) and THEY ARE NOT BETTER! These have marginally better bass than the Razer ones ($119!) and this charges with USB-C. The buttons are easy to navigate, but a couple did sink in after a while of being kept in a backpack. It’s also really easy to turn on accidentally. Out of the box, it is a little tight and uncomfortable. Just pull on it really hard multiple times to loosen it up. These are foldable, 3.5mm wire compatible, and there is a slot for an SD card. I will definitely consider buying a new pair to keep at home. Quickly press the power button three times to disable the lights. I am a fan of the beeps vs the voice that all other Bluetooth devices have.",
+          "user_name": "SGen",
+          "source": "Hot Topic",
+          "rating": 4,
+          "date": "10 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK36Apa2LIr0rqxcivubTrgYqmS57gHp7OjeKKM9Fv-wckFGhaDtaJ7rbM60NHJ7u2JZ9g=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "Questionable headphones",
+          "text": "Arrived in a plastic bag stuffed in my mailbox, box was crushed.\nHeadphones seem to be fine, lack of quality, real shame hello kitty products are so poorly done.\nNot sure where the built-in microphone is, and book manual mentions nothing about a microphone anywhere in it.",
+          "user_name": "Candra",
+          "source": "walmart.com",
+          "rating": 2,
+          "date": "9 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK05f1uE_vzAWYLWWUX15opAT2uqqZCj1KLWaxbIPpMxp5GjZkeOVPuRWQFNScsXnXh0tA=w40-h40-c0x00000000-cc"
+        },
+        {
+          "title": "Just what she wanted!!!",
+          "text": "Got this for my niece. And it looks and works just as described. She is very pleased with it!",
+          "user_name": "Wayneson",
+          "source": "walmart.com",
+          "rating": 5,
+          "date": "6 months ago",
+          "icon": "https://lh3.googleusercontent.com/shsm/AGYqVK0gKUVD_MFCrbORpmeknPpcdFDs_MtsOYoPPratDbdTs4l23erX5H_p89LHixhJ9t6dBg=w40-h40-c0x00000000-cc",
+          "images": [
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTUydI2MkgSznxAgkofoso-hhu8g_-YmeTWJ7DqMHn22HlKdPQl_dwpOwjFNaWYL7TUHeWXIs6o6_oAlxYvYFm9XplJl7Mb",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ3M-5V4WyssEhzL6nYzXfbFL8UWdcAa-7fcOKZIXPUt4usuxFvSDrTbl7N3gtuyZyVeTnOO1DfFt5ZPt-gtD0XbXbfhRAdzw",
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS3hW8Ts_VEBTmcgwFqj1NWg88B5tEesSXsJ8FSG3KIxg4adwBdALYqVLbeqeATtwOhqQOdWNZMlHJGbQG7QUQ-Iw8NjDyAtw",
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSlK32Kjt1jnQ_G8qSTGlCO2cSGJ93mwruaSJ-45itc3mv0wtVqlW0_y7FRh9Tk8_Otxcdi5C7sU_iRVi-mLnUHWYV7hz3S"
+          ]
+        }
+      ],
+      "more_options": [
+        {
+          "title": "Elite Bling Wireless Headphones",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRYsCWvoVP-NkDU9XeXFfz0KKHZiXjc64W3f1Gw5KJpNB6HP8w3ZuCi50tkkdkB4SfwhiDZOcqUz5EH1OBaRRjopA0fSXo9garSjXzp0UyFqbTwHQZRywdFvA",
+          "price": "$8.00",
+          "extracted_price": 8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiMzE2MTQ0MzI2ODI1NjAwMTMzNCIsImNhdGFsb2dpZCI6bnVsbCwiaGVhZGxpbmVPZmZlckRvY2lkIjoiMTAwODA5MTI4NzYzMTc1MDQ5IiwiaW1hZ2VEb2NpZCI6IjExMjY4MjM0NTYwNzk0NjI2ODg1IiwicmRzIjoiIiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOm51bGwsIm1pZCI6bnVsbCwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Wireless Over Ear Headphones",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTmI8MxpV9n0Ht3VK0AhKnEqrHBGRe8a8yey-VkaQ7G5Imxrx1tRbEPZMUK4gYvsIVsslT8AgyLsJNVSsPpBlvI8G08mghnbKrao4b0jbviKMhSrtmDMDIJQw",
+          "price": "$6.79",
+          "extracted_price": 6.79,
+          "original_price": "$8",
+          "extracted_original_price": 8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiMzE2MTQ0MzI2ODI1NjAwMTMzNCIsImNhdGFsb2dpZCI6IjE0ODU1OTc0NjUxODU3NTI4NzQxIiwiaGVhZGxpbmVPZmZlckRvY2lkIjoiMTc0ODEwMjY5Mjc3NjAzMzEzODAiLCJpbWFnZURvY2lkIjoiMTAzNTg2MzU0NzU2NDQ0NTEzNDQiLCJyZHMiOiIiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6bnVsbCwibWlkIjpudWxsLCJwdnQiOiJoZyIsInV1bGUiOiJ3K0NBSVFJQ0lhUVhWemRHbHVMRlJsZUdGekxGVnVhWFJsWkNCVGRHRjBaWE0iLCJnbCI6InVzIiwiaGwiOiJlbiIsInB2ZiI6bnVsbH0%3D"
+        },
+        {
+          "title": "Vision Color Changing Led Bluetooth Wireless Headphones with Mic",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTeb5wGIB75LKaGQqZxG4uQajLhnfv1YqP6nLd5LQPLViBzsLfBHu5wpzm5CoJS5FXzPtIJtnxuut9vpGMvtE8vAiv6b2LnZTtOs8gPSHE4DjCGzatAjx5l",
+          "price": "$8.00",
+          "extracted_price": 8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiMzE2MTQ0MzI2ODI1NjAwMTMzNCIsImNhdGFsb2dpZCI6bnVsbCwiaGVhZGxpbmVPZmZlckRvY2lkIjoiNjY4MDQwNTcyNjgxNzAyNDE1MiIsImltYWdlRG9jaWQiOiI1MzM4NzY4MTg0ODIxNzg2MjUzIiwicmRzIjoiIiwicXVlcnkiOiJ3aXJlbGVzcytoZWFkcGhvbmVzIiwiZ3BjaWQiOm51bGwsIm1pZCI6bnVsbCwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Wireless Bluetooth Cat Ear Headphones",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSCaSA5ldesqWvIDYNEeZLrPPg9kpj6GHU9JMZWlALX-D2eNUpEG_Vaa8-lJ75j8HmwDbbCcXsAOjFyi6R1PMLbOBM6sBLK0dUk98zteM8dV_Wrwr1kpQ22",
+          "price": "$9.85",
+          "extracted_price": 9.85,
+          "reviews": 145,
+          "rating": 4.1,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiMzE2MTQ0MzI2ODI1NjAwMTMzNCIsImNhdGFsb2dpZCI6IjM0NzQ5NjU3MjU3MjY1NjYzMjciLCJoZWFkbGluZU9mZmVyRG9jaWQiOiI1NjM2NDY2Mzk2NDk2MjU1NDEiLCJpbWFnZURvY2lkIjoiOTE5ODE1MjQ1ODU4NTQ2MzI0NiIsInJkcyI6IlBDXzEyNjczMTc0MDg5NDQ1MjcxODU5fFBST0RfUENfMTI2NzMxNzQwODk0NDUyNzE4NTkiLCJxdWVyeSI6IndpcmVsZXNzK2hlYWRwaG9uZXMiLCJncGNpZCI6IjEyNjczMTc0MDg5NDQ1MjcxODU5IiwibWlkIjoiNTc2NDYyODQ3NjEyNDA5MjIxIiwicHZ0IjoiaGciLCJ1dWxlIjoidytDQUlRSUNJYVFYVnpkR2x1TEZSbGVHRnpMRlZ1YVhSbFpDQlRkR0YwWlhNIiwiZ2wiOiJ1cyIsImhsIjoiZW4iLCJwdmYiOm51bGx9"
+        },
+        {
+          "title": "Vision Color Changing Led Bluetooth Wireless Headphones with Mic",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQYwKdSdvJ_1kfLShZgiQPMyQPK2kQd7iNe7pw0-WxFE1RbBsr8zxcWd9TKfOpZR7ZYYzD_DYB5LAEIFMG8mOYlgR413zuSWhiuZDgKga1eQ11e1bYSAuj2",
+          "price": "$8.00",
+          "extracted_price": 8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiMzE2MTQ0MzI2ODI1NjAwMTMzNCIsImNhdGFsb2dpZCI6bnVsbCwiaGVhZGxpbmVPZmZlckRvY2lkIjoiNDgzODA5OTMzMzEwMzU0OTY3NSIsImltYWdlRG9jaWQiOiIxODAwODAwOTg5ODczMDc0MjEyNiIsInJkcyI6IiIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjpudWxsLCJtaWQiOm51bGwsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        },
+        {
+          "title": "Vision Color Changing Led Bluetooth Wireless Headphones with Mic",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQrfGpzswqvgeUnChqdIjFeH7VH_uxwwj2do5zaV7vDmdzWUpTz8C1K-5tujZwpC4YKfZ0wODJd_FXGSRzsd-njagROnsiWbo3TiELvg9jwcZIBx7v0YZaSzg",
+          "price": "$8.00",
+          "extracted_price": 8,
+          "serpapi_link": "https://serpapi.com/search.json?engine=google_immersive_product&page_token=eyJlaSI6Im9GZmdhUFRTRHUyRXdia1A1NUhCLVFRIiwicHJvZHVjdGlkIjoiMzE2MTQ0MzI2ODI1NjAwMTMzNCIsImNhdGFsb2dpZCI6bnVsbCwiaGVhZGxpbmVPZmZlckRvY2lkIjoiMTU0OTY3MDMwNjIyMDUwNzMxNDUiLCJpbWFnZURvY2lkIjoiNzM3OTM5MTk5MjI2MDY0MDIwNCIsInJkcyI6IiIsInF1ZXJ5Ijoid2lyZWxlc3MraGVhZHBob25lcyIsImdwY2lkIjpudWxsLCJtaWQiOm51bGwsInB2dCI6ImhnIiwidXVsZSI6IncrQ0FJUUlDSWFRWFZ6ZEdsdUxGUmxlR0Z6TEZWdWFYUmxaQ0JUZEdGMFpYTSIsImdsIjoidXMiLCJobCI6ImVuIiwicHZmIjpudWxsfQ%3D%3D"
+        }
+      ]
+    }
+  }
+}
