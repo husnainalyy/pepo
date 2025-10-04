@@ -26,7 +26,6 @@ import AuthForm from '@/components/AuthForm';
 
 interface UserData {
   id: string;
-  name: string;
   email: string;
 }
 
@@ -241,7 +240,7 @@ export default function Home() {
               <div className="flex items-center gap-2 px-4 py-2 bg-gray-50 rounded-lg">
                 <User className="w-4 h-4 text-gray-600" />
                 <span className="text-sm font-medium text-gray-700">
-                  {user.name}
+                  {user.email}
                 </span>
               </div>
               <Button

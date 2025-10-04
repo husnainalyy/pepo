@@ -9,7 +9,6 @@ const secret = new TextEncoder().encode(
 export interface JWTPayload {
   userId: string;
   email: string;
-  name: string;
 }
 
 export async function createToken(payload: JWTPayload): Promise<string> {
@@ -29,7 +28,6 @@ export async function verifyToken(token: string): Promise<JWTPayload | null> {
     return {
       userId: payload.userId as string,
       email: payload.email as string,
-      name: payload.name as string,
     };
   } catch (error) {
     console.error('Token verification failed:', error);

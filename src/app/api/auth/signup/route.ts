@@ -6,12 +6,12 @@ import { createToken, setAuthCookie } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, password } = await request.json();
+    const { email, password } = await request.json();
 
     // Validate input
-    if (!name || !email || !password) {
+    if (!email || !password) {
       return NextResponse.json(
-        { error: 'Please provide name, email, and password' },
+        { error: 'Please provide email and password' },
         { status: 400 }
       );
     }
@@ -40,7 +40,6 @@ export async function POST(request: NextRequest) {
 
     // Create user
     const user = await User.create({
-      name,
       email: email.toLowerCase(),
       password: hashedPassword,
     });
@@ -49,7 +48,6 @@ export async function POST(request: NextRequest) {
     const token = await createToken({
       userId: user._id.toString(),
       email: user.email,
-      name: user.name,
     });
 
     // Set cookie
@@ -60,7 +58,6 @@ export async function POST(request: NextRequest) {
         success: true,
         user: {
           id: user._id.toString(),
-          name: user.name,
           email: user.email,
         },
       },
