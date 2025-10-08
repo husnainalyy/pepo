@@ -1,12 +1,6 @@
 import { Button } from '@/components/ui/button';
-import { ImageIcon, Sparkles, ToggleLeft } from 'lucide-react';
 import FloatingCard from './FloatingCard';
-import productHoodie from '@/assets/product-blue-hoodie.jpg';
-import productPants from '@/assets/product-pants.jpg';
-import productJacket from '@/assets/product-jacket.jpg';
-import productSweatshirt from '@/assets/product-sweatshirt.jpg';
-import productSweater from '@/assets/product-sweater.jpg';
-import productShoes from '@/assets/product-shoes.jpg';
+// product images kept in assets folder; unused imports removed to satisfy linter
 import prod1 from '@/assets/1.png';
 import prod2 from '@/assets/2.png';
 import prod3 from '@/assets/3.png';
