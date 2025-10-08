@@ -1,17 +1,32 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* Nyght Serif local font (place font files in public/fonts/) */
+/* Nyght Serif local font (place font files in public/fonts/)
+   Expected files (put these in /public/fonts):
+     - NyghtSerif-Regular.woff2  (recommended)
+     - NyghtSerif-Regular.woff   (optional fallback)
+     - NyghtSerif-Italic.woff2
+     - NyghtSerif-Italic.woff
+   If your files use different names or a different directory, update the URLs below accordingly.
+*/
 @font-face {
   font-family: 'Nyght Serif';
-  src: url('/fonts/NyghtSerif-Regular.woff2') format('woff2');
+  src:
+    local('Nyght Serif Regular'),
+    local('NyghtSerif-Regular'),
+    url('/fonts/WEB/NyghtSerif-Regular.woff2') format('woff2'),
+    url('/fonts/WEB/NyghtSerif-Regular.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Nyght Serif';
-  src: url('/fonts/NyghtSerif-Italic.woff2') format('woff2');
+  src:
+    local('Nyght Serif Italic'),
+    local('NyghtSerif-RegularItalic'),
+    url('/fonts/WEB/NyghtSerif-RegularItalic.woff2') format('woff2'),
+    url('/fonts/WEB/NyghtSerif-RegularItalic.woff') format('woff');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -158,7 +173,7 @@
     width: 911.9392468463581px;
     height: 701.3603947754757px;
     top: 295px;
-    left: -319px;
+    left: -490px;
     transform: rotate(-9.63deg);
     opacity: 1;
     /* position/size updated per request (x start 27.1% y start 19.22% / x end 69.51% y end 101.87%) */

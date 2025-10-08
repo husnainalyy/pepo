@@ -153,7 +153,7 @@ const Hero = () => {
             <div className="flex flex-col gap-5">
               <input
                 type="text"
-                placeholder="Type to start anything"
+                placeholder="Type to see anything"
                 className="w-full bg-transparent border-none outline-none text-base lg:text-lg placeholder:text-[#19191980] text-center placeholder:text-center font-normal text-[#19191980]"
               />
 
