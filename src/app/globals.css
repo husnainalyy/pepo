@@ -1,6 +1,22 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* Nyght Serif local font (place font files in public/fonts/) */
+@font-face {
+  font-family: 'Nyght Serif';
+  src: url('/fonts/NyghtSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nyght Serif';
+  src: url('/fonts/NyghtSerif-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -77,6 +93,9 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Nyght Serif font variable (add local font files or a webfont URL if available) */
+  --font-nyght-serif-var:
+    'Nyght Serif', ui-serif, Georgia, 'Times New Roman', serif;
 }
 
 .dark {
@@ -119,5 +138,60 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Utility class to use Nyght Serif */
+  .font-nyght-serif {
+    font-family: var(--font-nyght-serif-var) !important;
+  }
+
+  /* Explicit italic variant that forces Nyght Serif italic face */
+  .font-nyght-serif-italic {
+    font-family: var(--font-nyght-serif-var) !important;
+    font-style: italic !important;
+  }
+}
+
+@layer components {
+  .hero-gradient-left {
+    position: absolute;
+    width: 911.9392468463581px;
+    height: 701.3603947754757px;
+    top: 295px;
+    left: -319px;
+    transform: rotate(-9.63deg);
+    opacity: 1;
+    /* position/size updated per request (x start 27.1% y start 19.22% / x end 69.51% y end 101.87%) */
+    background: radial-gradient(
+      ellipse 69.51% 101.87% at 27.1% 19.22%,
+      #ff9800 0%,
+      rgba(255, 234, 0, 0.2) 100%
+    );
+    /* blur the element itself and the backdrop as requested */
+    filter: blur(100px);
+    backdrop-filter: blur(100px);
+    -webkit-backdrop-filter: blur(100px);
+    pointer-events: none;
+  }
+
+  .hero-gradient-right {
+    position: absolute;
+    width: 911.939286927426px;
+    height: 701.3604256012941px;
+    top: -166px;
+    left: 1082px;
+    transform: rotate(171.53deg);
+    opacity: 0.5;
+    /* position/size updated per request (x start 27.1% y start 19.22% / x end 69.51% y end 101.87%) */
+    background: radial-gradient(
+      ellipse 69.51% 101.87% at 27.1% 19.22%,
+      #0d00ff 0%,
+      rgba(0, 191, 255, 0.2) 100%
+    );
+    /* blur the element itself and the backdrop as requested */
+    filter: blur(100px);
+    backdrop-filter: blur(100px);
+    -webkit-backdrop-filter: blur(100px);
+    pointer-events: none;
   }
 }

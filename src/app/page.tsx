@@ -245,7 +245,7 @@ export default function Home() {
               </div>
               <Button
                 variant="outline"
-                onClick={() => window.location.href = '/history'}
+                onClick={() => (window.location.href = '/history')}
                 className="flex items-center gap-2 px-4 py-2 border-2 border-gray-200 hover:border-blue-500 hover:text-blue-600 transition-colors duration-200"
               >
                 <History className="w-4 h-4" />

@@ -46,7 +46,8 @@ export default function HistoryPage() {
   const [history, setHistory] = useState<SearchHistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedSearch, setSelectedSearch] = useState<SearchHistoryItem | null>(null);
+  const [selectedSearch, setSelectedSearch] =
+    useState<SearchHistoryItem | null>(null);
   const [searchProducts, setSearchProducts] = useState<Product[]>([]);
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
@@ -127,7 +128,7 @@ export default function HistoryPage() {
       const data = await response.json();
 
       if (data.success) {
-        setHistory(history.filter(item => item._id !== searchId));
+        setHistory(history.filter((item) => item._id !== searchId));
         if (selectedSearch?._id === searchId) {
           setSelectedSearch(null);
           setSearchProducts([]);
@@ -166,7 +167,7 @@ export default function HistoryPage() {
   };
 
   const handleImageError = (index: number) => {
-    setImageErrors(prev => new Set(prev).add(index));
+    setImageErrors((prev) => new Set(prev).add(index));
   };
 
   const formatDate = (dateString: string) => {
@@ -213,7 +214,9 @@ export default function HistoryPage() {
                 <ArrowLeft className="w-4 h-4" />
                 Back to Search
               </Button>
-              <h1 className="text-2xl font-bold text-gray-900">Search History</h1>
+              <h1 className="text-2xl font-bold text-gray-900">
+                Search History
+              </h1>
             </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2 px-4 py-2 bg-gray-50 rounded-lg">
@@ -347,12 +350,17 @@ export default function HistoryPage() {
                       Results for "{selectedSearch.query}"
                     </h2>
                     <p className="text-sm text-gray-600">
-                      {selectedSearch.totalResults} products • {formatDate(selectedSearch.createdAt)}
+                      {selectedSearch.totalResults} products •{' '}
+                      {formatDate(selectedSearch.createdAt)}
                     </p>
                   </div>
                   <Button
                     variant="outline"
-                    onClick={() => router.push(`/?q=${encodeURIComponent(selectedSearch.query)}`)}
+                    onClick={() =>
+                      router.push(
+                        `/?q=${encodeURIComponent(selectedSearch.query)}`
+                      )
+                    }
                     className="flex items-center gap-2"
                   >
                     <Search className="w-4 h-4" />
@@ -368,12 +376,17 @@ export default function HistoryPage() {
                 ) : searchProducts.length === 0 ? (
                   <div className="text-center py-8">
                     <Package className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                    <p className="text-gray-600">No products found for this search</p>
+                    <p className="text-gray-600">
+                      No products found for this search
+                    </p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                     {searchProducts.map((product, index) => (
-                      <Card key={product.id} className="group hover:shadow-lg transition-shadow duration-200">
+                      <Card
+                        key={product.id}
+                        className="group hover:shadow-lg transition-shadow duration-200"
+                      >
                         <CardHeader className="p-0">
                           <div className="aspect-square relative overflow-hidden rounded-t-lg">
                             {product.image && !imageErrors.has(index) ? (
@@ -403,19 +416,24 @@ export default function HistoryPage() {
                             <span className="text-lg font-bold text-green-600">
                               ${product.price || 0}
                             </span>
-                            {product.originalPrice && product.originalPrice > (product.price || 0) && (
-                              <span className="text-sm text-gray-500 line-through">
-                                ${product.originalPrice}
-                              </span>
-                            )}
+                            {product.originalPrice &&
+                              product.originalPrice > (product.price || 0) && (
+                                <span className="text-sm text-gray-500 line-through">
+                                  ${product.originalPrice}
+                                </span>
+                              )}
                           </div>
                           {product.brand && (
-                            <p className="text-sm text-gray-600 mb-2">{product.brand}</p>
+                            <p className="text-sm text-gray-600 mb-2">
+                              {product.brand}
+                            </p>
                           )}
                           <div className="flex items-center justify-between">
                             <Button
                               size="sm"
-                              onClick={() => window.open(product.link, '_blank')}
+                              onClick={() =>
+                                window.open(product.link, '_blank')
+                              }
                               className="flex items-center gap-1"
                             >
                               <ExternalLink className="w-4 h-4" />
