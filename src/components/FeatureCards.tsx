@@ -22,8 +22,10 @@ const features = [
 ];
 
 const FeatureCards = () => {
-  const imgUrl = (img: any) =>
-    img && typeof img === 'object' && 'src' in img ? img.src : img;
+  const imgUrl = (img: unknown) =>
+    img && typeof img === 'object' && 'src' in (img as Record<string, unknown>)
+      ? (img as { src: string }).src
+      : String(img ?? '');
 
   return (
     <section className="py-[100px] font-normal font-inter-tight lg:py-20 px-[50px]">
@@ -32,7 +34,7 @@ const FeatureCards = () => {
           {features.map((feature, index) => (
             <div
               key={index}
-              className={`relative h-72 rounded-3xl p-[25px] flex flex-col justify-end overflow-hidden group cursor-pointer transition-transform hover:scale-[1.02] bg-cover bg-center`}
+              className={`relative h-72 rounded-3xl p-[25px] flex flex-col justify-end overflow-hidden group cursor-pointer transition-transform hover:scale-[1.02] ${index === 0 ? 'bg-cover' : ''} bg-center`}
               style={{
                 backgroundImage: `url(${imgUrl(feature.image)})`,
               }}
@@ -40,7 +42,7 @@ const FeatureCards = () => {
               {/* subtle overlay for text readability */}
               <div className="absolute inset-0 transition-colors bg-black/10 group-hover:bg-black/12" />
               <div className="relative z-10">
-                <h3 className="text-2xl lg:text-3xl font-light text-white mb-2">
+                <h3 className="text-2xl lg:text-3xl font-normal text-white mb-2">
                   {feature.title}
                 </h3>
                 <p className="text-sm text-white/80 font-normal">
