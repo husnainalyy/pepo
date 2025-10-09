@@ -6,7 +6,7 @@ import leftImages from '@/assets/left-galaxy.png';
 
 const GalaxySection = () => {
   return (
-    <section className="w-full h-[1077px] relative font-inter-tight py-24 overflow-hidden">
+    <section className="w-full h-screen relative font-inter-tight py-24 overflow-hidden">
       {/* background gradients */}
       <Image
         src={topGradient}
@@ -25,7 +25,7 @@ const GalaxySection = () => {
         alt="left galaxy"
         className="absolute top-16 left-8 w-1/3 max-w-[420px] z-10 pointer-events-none"
       />
-      <button className="absolute left-[8%] top-[30%] z-20 py-[15px] px-[30px] w-[224px] h-[56px] rounded-[30px] bg-[#FDDA9C] text-[#191919CC] shadow-lg">
+      <button className="absolute left-[8%] top-[32%] z-20 py-[15px] px-[30px] w-[224px] h-[56px] backdrop-blur-xl rounded-[30px] bg-[#FCD99B]/50 text-[#191919CC] shadow-lg">
         Halloween costumes
       </button>
 
@@ -35,7 +35,7 @@ const GalaxySection = () => {
         alt="right galaxy"
         className="absolute bottom-8 right-8 w-1/3 max-w-[420px] z-10 pointer-events-none"
       />
-      <button className="absolute right-[6%] top-[65%] z-20 py-[15px] px-[30px] w-[224px] h-[56px] rounded-[30px] bg-[#FB9E9C] text-[#191919CC] shadow-lg">
+      <button className="absolute right-[6%] top-[60%] z-20 py-[15px] px-[30px] w-[224px] h-[56px] rounded-[30px] backdrop-blur-xl bg-[#FB9E9C]/50 text-[#191919CC] shadow-lg">
         Fall outfit ideas
       </button>
 
