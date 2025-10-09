@@ -1,68 +1,54 @@
 import Image from 'next/image';
-import productHoodie from '@/assets/product-blue-hoodie.jpg';
-import productPants from '@/assets/product-pants.jpg';
-import productJacket from '@/assets/product-jacket.jpg';
-import productSweatshirt from '@/assets/product-sweatshirt.jpg';
+import topGradient from '@/assets/pink-gradient.png';
+import bottomGradient from '@/assets/blue-bottom-gradient.png';
+import rightImages from '@/assets/right-galaxy.png';
+import leftImages from '@/assets/left-galaxy.png';
 
 const GalaxySection = () => {
-  const products = [
-    { image: productHoodie, delay: 0 },
-    { image: productPants, delay: 0.2 },
-    { image: productJacket, delay: 0.4 },
-    { image: productSweatshirt, delay: 0.6 },
-  ];
-
   return (
-    <section className="relative py-24 lg:py-32 px-6 overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 right-0 w-2/3 h-full bg-gradient-to-tl from-[#E8B4FF]/30 via-[#C5A3FF]/20 to-transparent blur-[120px]" />
-      </div>
+    <section className="w-full h-[1077px] relative font-inter-tight py-24 overflow-hidden">
+      {/* background gradients */}
+      <Image
+        src={topGradient}
+        alt="pink gradient"
+        className="absolute top-0 right-0 pointer-events-none"
+      />
+      <Image
+        src={bottomGradient}
+        alt="blue gradient"
+        className="absolute bottom-[-200px] left-0 pointer-events-none"
+      />
 
-      <div className="container mx-auto max-w-4xl text-center relative z-10">
-        <h2 className="text-4xl lg:text-6xl xl:text-7xl font-light leading-tight mb-12 lg:mb-16">
-          Create a galaxy for
-          <br />
-          <span className="italic font-light">(any occasion)</span>
-        </h2>
+      {/* left cluster + button */}
+      <Image
+        src={leftImages}
+        alt="left galaxy"
+        className="absolute top-16 left-8 w-1/3 max-w-[420px] z-10 pointer-events-none"
+      />
+      <button className="absolute left-[8%] top-[30%] z-20 py-[15px] px-[30px] w-[224px] h-[56px] rounded-[30px] bg-[#FDDA9C] text-[#191919CC] shadow-lg">
+        Halloween costumes
+      </button>
 
-        {/* Floating galaxy preview */}
-        <div className="relative h-48 lg:h-64 flex items-center justify-center">
-          <div className="grid grid-cols-4 gap-3 lg:gap-4">
-            {products.map((product, index) => (
-              <div
-                key={index}
-                className="w-14 h-16 lg:w-20 lg:h-24 bg-white rounded-lg shadow-lg overflow-hidden animate-float opacity-70 relative"
-                style={{
-                  animationDelay: `${product.delay}s`,
-                }}
-              >
-                <Image
-                  src={product.image}
-                  alt="Product"
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 5rem, 4rem"
-                />
-              </div>
-            ))}
-            {products.map((product, index) => (
-              <div
-                key={`dup-${index}`}
-                className="w-14 h-16 lg:w-20 lg:h-24 bg-white rounded-lg shadow-lg overflow-hidden animate-float opacity-70 relative"
-                style={{
-                  animationDelay: `${product.delay + 0.8}s`,
-                }}
-              >
-                <Image
-                  src={product.image}
-                  alt="Product"
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 5rem, 4rem"
-                />
-              </div>
-            ))}
+      {/* right cluster + button */}
+      <Image
+        src={rightImages}
+        alt="right galaxy"
+        className="absolute bottom-8 right-8 w-1/3 max-w-[420px] z-10 pointer-events-none"
+      />
+      <button className="absolute right-[6%] top-[65%] z-20 py-[15px] px-[30px] w-[224px] h-[56px] rounded-[30px] bg-[#FB9E9C] text-[#191919CC] shadow-lg">
+        Fall outfit ideas
+      </button>
+
+      {/* center headline */}
+      <div className="w-full flex items-center justify-center top-1/2 z-30 relative">
+        <div className="text-center max-w-[1000px] px-6">
+          <h2 className=" text-[64px] md:text-[70px] lg:text-[90px] leading-[0.9] text-nowrap text-[#000]">
+            Create a galaxy for
+          </h2>
+          <div className="mt-2">
+            <span className="block text-[#19191980] font-nyght-serif-italic italic text-[28px] md:text-[44px] lg:text-[64px] opacity-80 transform translate-y-1">
+              (any occasion)
+            </span>
           </div>
         </div>
       </div>

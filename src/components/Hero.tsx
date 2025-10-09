@@ -1,5 +1,8 @@
 import { Button } from '@/components/ui/button';
 import FloatingCard from './FloatingCard';
+import Image from 'next/image';
+import yellow from '@/assets/yellow-gradient.png';
+import blue from '@/assets/blue-gradient.png';
 // product images kept in assets folder; unused imports removed to satisfy linter
 import prod1 from '@/assets/1.png';
 import prod2 from '@/assets/2.png';
@@ -13,10 +16,8 @@ const Hero = () => {
   return (
     <section className="relative font-inter-tight font-normal min-h-screen pt-24 lg:pt-32 pb-16 overflow-hidden">
       {/* Gradient backgrounds */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="hero-gradient-left" />
-        <div className="hero-gradient-right" />
-      </div>
+      <Image src={blue} alt="blue" className="top-0 right-0 absolute" />
+      <Image src={yellow} alt="yellow" className="bottom-0 left-0 absolute" />
       {/* Floating product cards - left side */}
       <div className="hidden md:block">
         <FloatingCard
