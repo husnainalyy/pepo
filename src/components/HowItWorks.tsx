@@ -1,21 +1,26 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import bg from '@/assets/bg.png';
+import bg1 from '@/assets/bg1.png';
+import bg2 from '@/assets/bg2.png';
+import bg3 from '@/assets/bg3.png';
 
 const steps = [
   {
     number: '01',
     title: 'Search anything and get as descriptive as possible',
+    image: bg1,
   },
   {
     number: '02',
     title:
       'Visualize hundreds of products across various stores just like you do in a mall',
+    image: bg2,
   },
   {
     number: '03',
     title: 'See what other people are searching and find the hottest trends',
+    image: bg3,
   },
 ];
 
@@ -56,14 +61,25 @@ const HowItWorks = () => {
     >
       <div className="sticky top-0 h-screen flex items-center">
         <section className="w-full px-6 md:px-12 lg:px-[50px] flex flex-col lg:flex-row justify-between items-center font-inter-tight">
-          <motion.img
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="w-full lg:w-[50%] object-cover rounded-lg"
-            src={bg.src}
-            alt="How it works visualization"
-          />
+          {(() => {
+            const activeIndex = Math.min(
+              steps.length - 1,
+              Math.floor(scrollProgress * steps.length)
+            );
+            const activeImage = steps[activeIndex].image;
+
+            return (
+              <motion.img
+                key={activeImage.src}
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, ease: 'easeOut' }}
+                className="w-full lg:w-[50%] object-cover rounded-lg"
+                src={activeImage.src}
+                alt={`How it works visualization step ${activeIndex + 1}`}
+              />
+            );
+          })()}
 
           {/* Steps */}
           <div className="mt-12 lg:mt-6 w-full lg:w-[40%]">

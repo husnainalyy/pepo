@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Image, { type StaticImageData } from 'next/image';
+import Image from 'next/image';
 
 interface FloatingCardProps {
-  image: StaticImageData | string;
+  image: any;
   delay: number;
   height: string;
   width: string;

@@ -29,7 +29,7 @@ const Hero = () => {
   ];
 
   // Shuffle function
-  const shuffleArray = <T,>(array: T[]): T[] => {
+  const shuffleArray = (array: any[]) => {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -146,7 +146,7 @@ const Hero = () => {
         leftCards.length + rightCards.length
       ),
     };
-  }, [productImages, leftCards.length, rightCards.length]);
+  }, []);
 
   return (
     <section className="relative font-inter-tight font-normal min-h-screen pt-24 lg:pt-32 pb-16 overflow-hidden">
