@@ -3,6 +3,10 @@ import mongoose, { Schema, Document } from 'mongoose';
 export interface IUser extends Document {
   email: string;
   password: string;
+  fullName?: string;
+  phoneNumber?: string;
+  gender?: 'male' | 'female' | 'other';
+  age?: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -25,6 +29,27 @@ const UserSchema = new Schema<IUser>(
       required: [true, 'Please provide a password'],
       minlength: [6, 'Password must be at least 6 characters'],
       select: false, // Don't return password by default
+    },
+    fullName: {
+      type: String,
+      trim: true,
+      default: undefined,
+    },
+    phoneNumber: {
+      type: String,
+      trim: true,
+      default: undefined,
+    },
+    gender: {
+      type: String,
+      enum: ['male', 'female', 'other'],
+      default: undefined,
+    },
+    age: {
+      type: Number,
+      min: [0, 'Age cannot be negative'],
+      max: [120, 'Age seems invalid'],
+      default: undefined,
     },
   },
   {

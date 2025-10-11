@@ -57,29 +57,7 @@ export class SerpApiIntegration extends BaseApiIntegration {
    * Save SerpAPI logs to a file
    */
   private saveLogToFile(logData: any, query: string, type: string) {
-    try {
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const logDir = path.join(process.cwd(), 'logs', 'serpapi');
-
-      // Create logs directory if it doesn't exist
-      if (!fs.existsSync(logDir)) {
-        fs.mkdirSync(logDir, { recursive: true });
-      }
-
-      const filename = `serpapi-${type}-${query.replace(/[^a-zA-Z0-9]/g, '-')}-${timestamp}.json`;
-      const filepath = path.join(logDir, filename);
-
-      const logEntry = {
-        timestamp: new Date().toISOString(),
-        query,
-        type,
-        data: logData,
-      };
-
-      fs.writeFileSync(filepath, JSON.stringify(logEntry, null, 2));
-    } catch (error) {
-      console.error('❌ SerpAPI: Failed to save log:', error);
-    }
+    // Logging disabled - no longer saving logs to files
   }
 
   protected addAuthentication(_config: any): void {

@@ -25,28 +25,7 @@ export class EtsyApiIntegration extends BaseApiIntegration {
    * Save log data to file
    */
   private saveLogToFile(logData: any, query: string, type: string): void {
-    try {
-      const logsDir = path.join(process.cwd(), 'logs', 'etsy');
-      if (!fs.existsSync(logsDir)) {
-        fs.mkdirSync(logsDir, { recursive: true });
-      }
-
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const filename = `etsy-${type}-${query.replace(/[^a-zA-Z0-9]/g, '-')}-${timestamp}.json`;
-      const filepath = path.join(logsDir, filename);
-
-      const logEntry = {
-        timestamp: new Date().toISOString(),
-        query,
-        type,
-        data: logData,
-      };
-
-      fs.writeFileSync(filepath, JSON.stringify(logEntry, null, 2));
-      console.log(`📁 Etsy log saved: ${filename}`);
-    } catch (error) {
-      console.error('❌ Failed to save Etsy log:', error);
-    }
+    // Logging disabled - no longer saving logs to files
   }
 
   /**

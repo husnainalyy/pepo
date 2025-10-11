@@ -50,26 +50,14 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
     );
     this.rapidApiHost = 'real-time-product-search.p.rapidapi.com';
 
-    // Ensure logs directory exists on initialization
-    this.ensureLogsDirectory();
+    // Logging disabled - no longer creating logs directory
   }
 
   /**
    * Ensure logs directory exists
    */
   private ensureLogsDirectory(): void {
-    try {
-      const logsDir = path.join(process.cwd(), 'logs', 'realtime-search');
-      if (!fs.existsSync(logsDir)) {
-        fs.mkdirSync(logsDir, { recursive: true });
-        console.log(`📁 Created Realtime Search logs directory: ${logsDir}`);
-      }
-    } catch (error) {
-      console.error(
-        '❌ Failed to create Realtime Search logs directory:',
-        error
-      );
-    }
+    // Logging disabled - no longer creating logs directory
   }
 
   protected addAuthentication(config: any): void {
@@ -84,33 +72,7 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
    * Save log data to file
    */
   private saveLogToFile(logData: any, query: string, type: string): void {
-    try {
-      const logsDir = path.join(process.cwd(), 'logs', 'realtime-search');
-
-      // Ensure directory exists (double-check)
-      if (!fs.existsSync(logsDir)) {
-        fs.mkdirSync(logsDir, { recursive: true });
-        console.log(`📁 Created Realtime Search logs directory: ${logsDir}`);
-      }
-
-      const timestamp = new Date().toISOString();
-      const filename = `realtime-search-${type}-${query.replace(/[^a-zA-Z0-9]/g, '-')}-${timestamp}.json`;
-      const filepath = path.join(logsDir, filename);
-
-      // Create log entry with metadata
-      const logEntry = {
-        timestamp,
-        query,
-        type,
-        data: logData,
-      };
-
-      fs.writeFileSync(filepath, JSON.stringify(logEntry, null, 2));
-      console.log(`📁 Realtime Search log saved: ${filename}`);
-    } catch (error) {
-      console.error('❌ Failed to save Realtime Search log:', error);
-      // Don't throw the error, just log it - logging failure shouldn't break the search
-    }
+    // Logging disabled - no longer saving logs to files
   }
 
   /**
@@ -147,12 +109,18 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         country: params.country || 'us',
         language: params.language || 'en',
         page: params.page || 1,
-        limit: Math.min(params.limit || 100, 100), // Cap at 100
+        limit: params.limit || 60, // Use the provided limit or default to 60
         sort_by: params.sort_by || 'BEST_MATCH',
         product_condition: params.product_condition || 'NEW',
         return_filters: params.return_filters || false,
         ...params, // Override with any additional params
       };
+
+      console.log('🔍 Debug - Realtime Search Params:', {
+        originalParams: params,
+        finalLimit: searchParams.limit,
+        query: searchParams.q,
+      });
 
       // Remove undefined values and convert to URL search params
       const cleanParams = Object.fromEntries(
@@ -170,6 +138,8 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         `📡 Realtime Search: Making API request with params:`,
         cleanParams
       );
+
+      console.log('🔍 Debug - Final limit being sent:', cleanParams.limit);
 
       const response = await this.makeRequest(
         `/search-light-v2?${urlParams.toString()}`
@@ -207,6 +177,16 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         `📥 Realtime Search: Received ${products.length} products for "${query}"`
       );
 
+      // Debug: Log the actual API response structure
+      console.log('🔍 Debug - API Response structure:', {
+        hasData: !!data,
+        hasDataData: !!(data && data.data),
+        hasDataProducts: !!(data && data.data && data.data.products),
+        hasProducts: !!(data && data.products),
+        dataKeys: data ? Object.keys(data) : [],
+        dataDataKeys: data && data.data ? Object.keys(data.data) : [],
+      });
+
       // Save products data
       this.saveLogToFile(products, query, 'products');
 
@@ -243,6 +223,144 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         query,
         'search-exception'
       );
+      return {
+        success: false,
+        error: errorMsg,
+        source: this.source,
+      };
+    }
+  }
+
+  /**
+   * Search products with pagination support
+   */
+  async searchProductsPaginated(
+    query: string,
+    params: {
+      page?: number;
+      limit?: number;
+      country?: string;
+      language?: string;
+      sort_by?: string;
+      product_condition?: string;
+      return_filters?: boolean;
+    } = {}
+  ): Promise<{
+    success: boolean;
+    data?: any[];
+    totalAvailable?: number;
+    currentPage?: number;
+    hasMore?: boolean;
+    error?: string;
+    source: string;
+  }> {
+    try {
+      console.log(
+        `🔍 Realtime Search: Starting paginated search for "${query}" (page ${params.page || 1})`
+      );
+
+      const searchParams: RealtimeSearchParams = {
+        q: query,
+        country: params.country || 'us',
+        language: params.language || 'en',
+        page: params.page || 1,
+        limit: params.limit || 30, // Default to 30 for pagination
+        sort_by: (params.sort_by as any) || 'BEST_MATCH',
+        product_condition: (params.product_condition as any) || 'NEW',
+        return_filters: params.return_filters || false,
+        ...params,
+      };
+
+      console.log('🔍 Debug - Paginated Search Params:', {
+        query: searchParams.q,
+        page: searchParams.page,
+        limit: searchParams.limit,
+      });
+
+      // Remove undefined values and convert to URL search params
+      const cleanParams = Object.fromEntries(
+        Object.entries(searchParams).filter(([_, value]) => value !== undefined)
+      );
+
+      const urlParams = new URLSearchParams();
+      Object.entries(cleanParams).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          urlParams.append(key, String(value));
+        }
+      });
+
+      console.log(
+        '🔍 Debug - Final paginated limit being sent:',
+        cleanParams.limit
+      );
+
+      const response = await this.makeRequest(
+        `/search-light-v2?${urlParams.toString()}`
+      );
+
+      if (!response.success) {
+        return {
+          success: false,
+          error: response.error,
+          source: this.source,
+        };
+      }
+
+      console.log('🔍 Debug - Paginated API Response structure:', {
+        hasData: !!response.data,
+        dataType: typeof response.data,
+        isArray: Array.isArray(response.data),
+        dataKeys: response.data ? Object.keys(response.data) : [],
+      });
+
+      // Handle different response structures
+      let productsData: any[] = [];
+      if (Array.isArray(response.data)) {
+        productsData = response.data;
+      } else if (response.data && typeof response.data === 'object') {
+        // Check if data has a products array (like the original API)
+        const responseData = response.data as any;
+        if (responseData.data && Array.isArray(responseData.data.products)) {
+          productsData = responseData.data.products;
+        } else if (
+          responseData.products &&
+          Array.isArray(responseData.products)
+        ) {
+          productsData = responseData.products;
+        } else {
+          console.error('❌ Unexpected response structure:', response.data);
+          return {
+            success: false,
+            error: 'Unexpected API response structure',
+            source: this.source,
+          };
+        }
+      }
+
+      const products = productsData.map((product: any) =>
+        this.convertToStandardProduct(product)
+      );
+
+      // Estimate total available products (API doesn't provide exact total)
+      const estimatedTotal = Math.min(products.length * 10, 1000); // Conservative estimate
+      const hasMore =
+        products.length === searchParams.limit && searchParams.page! < 10;
+
+      console.log(
+        `✅ Realtime Search: Found ${products.length} products on page ${searchParams.page}`
+      );
+
+      return {
+        success: true,
+        data: products,
+        totalAvailable: estimatedTotal,
+        currentPage: searchParams.page,
+        hasMore,
+        source: this.source,
+      };
+    } catch (error) {
+      const errorMsg = `Realtime Search paginated error: ${error instanceof Error ? error.message : 'Unknown error'}`;
+      console.error('❌ Realtime Search Paginated:', errorMsg);
       return {
         success: false,
         error: errorMsg,
@@ -294,29 +412,16 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
   convertToStandardProduct(realtimeProduct: RealtimeProduct): any {
     return {
       name: realtimeProduct.product_title,
-      description: '', // Not available in realtime search
-      category: 'General', // Could be enhanced with categorization
       price: this.parsePrice(realtimeProduct.price),
-      brand: realtimeProduct.store_name,
-      link: realtimeProduct.product_offer_page_url,
       image: realtimeProduct.product_photo,
+      link: realtimeProduct.product_offer_page_url,
       rating: this.parseRating(realtimeProduct.product_rating || 0),
       reviews: this.parseReviews(realtimeProduct.product_num_reviews || 0),
+      websiteIconUrl: realtimeProduct.store_favicon,
+      discount: realtimeProduct.discount_percent
+        ? parseFloat(realtimeProduct.discount_percent)
+        : undefined,
       source: 'realtime-search',
-      rawData: {
-        productId: realtimeProduct.product_id,
-        storeName: realtimeProduct.store_name,
-        storeFavicon: realtimeProduct.store_favicon,
-        originalPrice: realtimeProduct.original_price
-          ? this.parsePrice(realtimeProduct.original_price)
-          : null,
-        onSale: realtimeProduct.on_sale,
-        discountPercent: realtimeProduct.discount_percent || '',
-        shipping: realtimeProduct.shipping,
-        linkSource: 'realtime_search_api',
-        isDirectRetailerLink: true,
-        retailerName: realtimeProduct.store_name,
-      },
     };
   }
 }

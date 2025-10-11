@@ -6,7 +6,7 @@ import { createToken, setAuthCookie } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, password } = await request.json();
+    const { email, password, gender, age } = await request.json();
 
     // Validate input
     if (!email || !password) {
@@ -14,6 +14,18 @@ export async function POST(request: NextRequest) {
         { error: 'Please provide email and password' },
         { status: 400 }
       );
+    }
+
+    // Optional fields validation
+    if (gender && !['male', 'female', 'other'].includes(String(gender))) {
+      return NextResponse.json({ error: 'Invalid gender' }, { status: 400 });
+    }
+
+    if (age !== undefined) {
+      const parsedAge = Number(age);
+      if (Number.isNaN(parsedAge) || parsedAge < 0 || parsedAge > 120) {
+        return NextResponse.json({ error: 'Invalid age' }, { status: 400 });
+      }
     }
 
     if (password.length < 6) {
@@ -42,6 +54,8 @@ export async function POST(request: NextRequest) {
     const user = await User.create({
       email: email.toLowerCase(),
       password: hashedPassword,
+      gender: gender || undefined,
+      age: age !== undefined ? Number(age) : undefined,
     });
 
     // Create JWT token
@@ -59,6 +73,8 @@ export async function POST(request: NextRequest) {
         user: {
           id: user._id.toString(),
           email: user.email,
+          gender: user.gender ?? null,
+          age: user.age ?? null,
         },
       },
       { status: 201 }

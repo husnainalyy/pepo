@@ -6,20 +6,11 @@ export interface Product {
   link: string;
   rating?: number;
   source: string;
-  description?: string;
-  availability?: string;
-  originalPrice?: number;
   discount?: number;
   reviews?: number;
-  category?: string;
-  brand?: string;
+  websiteIconUrl?: string;
   createdAt?: Date;
   updatedAt?: Date;
-  rawData?: {
-    [key: string]: any;
-    isDirectRetailerLink?: boolean;
-    linkSource?: string;
-  };
 }
 
 export interface SearchHistory {
