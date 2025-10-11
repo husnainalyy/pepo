@@ -1,4 +1,6 @@
-import Image from 'next/image';
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import bg from '@/assets/bg.png';
 
 const steps = [
@@ -8,60 +10,142 @@ const steps = [
   },
   {
     number: '02',
-    title: 'Visulaize hundreds of products across various ',
-    subtitle: 'stores just like you do in a mall',
+    title:
+      'Visualize hundreds of products across various stores just like you do in a mall',
   },
   {
     number: '03',
-    subtitle: 'See what other people are searching and find the hottest trends',
+    title: 'See what other people are searching and find the hottest trends',
   },
 ];
 
 const HowItWorks = () => {
-  return (
-    <section className="px-[50px] justify-between flex font-inter-tight">
-      <Image className="w-[50%]" src={bg} alt="Product" />
-      {/* Steps */}
-      <div className="mt-6 w-[40%]">
-        <div className=" mb-16">
-          <h2 className="text-3xl lg:text-4xl xl:text-5xl text-[#191919] font-normal leading-tight">
-            How it{' '}
-            <span className="italic font-normal font-nyght-serif-italic">
-              works
-            </span>
-          </h2>
-          <p className="text-[#19191980] font-normal">
-            No more scattered browsing
-            <span className="text-[#191919]">– just results that matter.</span>
-          </p>
-        </div>
+  const containerRef = useRef<HTMLDivElement>(null);
+  // currentStep was previously used for conditional rendering; we now use scrollProgress
+  // to control visual state so currentStep is no longer needed.
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-        <div className="space-y-[52px]">
-          {steps.map((step) => (
-            <div key={step.number} className="flex flex-col h-[195px]">
-              <div
-                className={`font-nyght-serif-italic text-[31px] ${
-                  step.number === '03' ? 'text-[#1919194D]' : 'text-black'
-                }`}
-              >
-                {step.number}
-              </div>
-              <div className="flex items-end gap-[62px] text-[31px]">
-                <div
-                  className={`w-[5px] ${step.number === '03' ? 'bg-[#1919194D]' : 'bg-black'} h-[142px]`}
-                />
-                <div>
-                  {step.title}
-                  {step.subtitle && (
-                    <span className="text-[#1919194D]">{step.subtitle}</span>
-                  )}
-                </div>
-              </div>
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!containerRef.current) return;
+
+      const rect = containerRef.current.getBoundingClientRect();
+      const scrollAreaHeight = window.innerHeight * 3; // 3 screens of scroll
+
+      // Calculate which step should be active based on scroll position
+      if (rect.top > 0) {
+        setScrollProgress(0);
+      } else {
+        const scrolled = Math.abs(rect.top);
+        const progress = scrolled / scrollAreaHeight;
+        setScrollProgress(Math.max(0, Math.min(1, progress)));
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative"
+      style={{ height: '400vh' }} // Extra height for scroll
+    >
+      <div className="sticky top-0 h-screen flex items-center">
+        <section className="w-full px-6 md:px-12 lg:px-[50px] flex flex-col lg:flex-row justify-between items-center font-inter-tight">
+          <motion.img
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="w-full lg:w-[50%] object-cover rounded-lg"
+            src={bg.src}
+            alt="How it works visualization"
+          />
+
+          {/* Steps */}
+          <div className="mt-12 lg:mt-6 w-full lg:w-[40%]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mb-16"
+            >
+              <h2 className="text-3xl lg:text-4xl xl:text-5xl text-text-primary font-normal leading-tight">
+                How it{' '}
+                <span className="italic font-normal font-nyght-serif-italic">
+                  works
+                </span>
+              </h2>
+              <p className="text-text-muted font-normal mt-2">
+                No more scattered browsing
+                <span className="text-text-primary">
+                  – just results that matter.
+                </span>
+              </p>
+            </motion.div>
+
+            <div className="space-y-[52px]">
+              {steps.map((step, index) => {
+                // divide progress evenly across steps
+                const stepSize = 1 / steps.length;
+                const start = index * stepSize;
+                const local = Math.max(
+                  0,
+                  Math.min(1, (scrollProgress - start) / stepSize)
+                );
+                // color from grey (0.3 alpha) to black (alpha 1)
+                const lineColor = `rgba(0,0,0,${0.3 + 0.7 * local})`;
+                const textColor = `rgba(0,0,0,${0.3 + 0.7 * local})`;
+
+                return (
+                  <div
+                    key={step.number}
+                    className="flex h-auto lg:h-[195px] items-start lg:items-center"
+                  >
+                    <div className="flex flex-col font-nyght-serif-italic text-[31px] text-text-primary mr-4 lg:mr-8">
+                      <div
+                        style={{
+                          color: textColor,
+                          transition: 'color 300ms ease-out',
+                        }}
+                      >
+                        {step.number}
+                      </div>
+                      <div
+                        className="w-[5px] mt-3 lg:mt-6"
+                        style={{
+                          height: 142,
+                          background: lineColor,
+                          transition: 'background-color 300ms ease-out',
+                        }}
+                      />
+                    </div>
+
+                    <div className="flex items-start lg:items-end gap-4 lg:gap-[62px] text-xl lg:text-[31px]">
+                      <div className="leading-tight flex justify-start">
+                        {step.title && (
+                          <span
+                            style={{
+                              color: textColor,
+                              transition: 'color 300ms ease-out',
+                            }}
+                          >
+                            {step.title}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 };
 
