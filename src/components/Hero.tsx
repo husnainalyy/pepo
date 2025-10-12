@@ -1,4 +1,6 @@
 'use client';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import FloatingCard from './FloatingCard';
 import Image from 'next/image';
@@ -27,6 +29,8 @@ const Hero = () => {
     prod7,
     product,
   ];
+  const [query, setQuery] = useState('');
+  const router = useRouter();
 
   // Shuffle function
   const shuffleArray = (array: any[]) => {
@@ -204,6 +208,15 @@ const Hero = () => {
             <div className="flex flex-col gap-5">
               <input
                 type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && query.trim()) {
+                    router.push(
+                      `/spiral?q=${encodeURIComponent(query.trim())}`
+                    );
+                  }
+                }}
                 placeholder="Type to see anything"
                 className="w-full bg-transparent border-none outline-none text-base lg:text-lg placeholder:text-[#19191980] text-center placeholder:text-center font-normal text-[#19191980]"
               />
@@ -227,6 +240,13 @@ const Hero = () => {
                   variant="outline"
                   size="sm"
                   className="rounded-full border-[#19191999] bg-transparent hover:bg-white/10 text-[##19191999] font-normal h-auto py-2 px-4 text-sm"
+                  onClick={() => {
+                    if (query.trim()) {
+                      router.push(
+                        `/spiral?q=${encodeURIComponent(query.trim())}`
+                      );
+                    }
+                  }}
                 >
                   Search more
                 </Button>
