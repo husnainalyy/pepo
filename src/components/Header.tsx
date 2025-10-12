@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 
 const Header = () => {
   return (
@@ -11,11 +12,13 @@ const Header = () => {
           </div>
           <div className="flex items-center">
             <button
-              type="submit"
-              className="bg-[#F8AF43] w-[108px] h-[55px] rounded-[30px] font-normal font-inter-tight text-[21px]"
+              type="submit" className='bg-[#F8AF43] w-[108px] h-[55px] rounded-[30px] font-normal font-inter-tight text-[21px]'
             >
+            <Link href="/signup" className="bg-[#F8AF43] w-[108px] h-[55px] rounded-[30px] font-normal font-inter-tight text-[21px]">   
               Sign up
+            </Link>
             </button>
+            
             <button
               type="submit"
               className="bg-[#F8AF43] w-[55px] h-[55px] rounded-[30px] font-normal font-inter-tight text-[21px] flex items-center justify-center"
