@@ -66,20 +66,22 @@ const FloatingCard = ({
 
   return (
     <div
-      className="absolute transition-all duration-[3000ms] ease-out"
+      className={`absolute transition-all duration-[3000ms] ease-out md:transform-none ${
+        !position.right &&
+        'left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0'
+      }`}
       style={{
         ...position,
         height,
         width,
         opacity: isVisible ? 1 : 0,
-        // Only translate position for entrance; inner element will perform continuous floating
         transform: isVisible
           ? 'translate(0, 0) scale(1)'
           : `translate(calc(50vw - 50% + ${orbitStart.x}px), calc(50vh - 50% + ${orbitStart.y}px)) scale(0.2)`,
         transitionDelay: `${delay}s`,
         filter: isVisible ? 'blur(0px)' : 'blur(4px)',
         transitionProperty: 'all',
-        transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)', // Bouncy easing for more dynamic feel
+        transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       }}
     >
       <motion.div
