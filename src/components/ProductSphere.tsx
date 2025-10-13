@@ -21,40 +21,60 @@ const getFaviconUrl = (url: string): string | null => {
 
 // Function to get website name from URL
 const getWebsiteName = (url: string): string => {
-  if (!url) return 'Website';
+  if (!url) return "Website";
 
   try {
     const urlObj = new URL(url);
     const hostname = urlObj.hostname;
 
-    // Handle encrypted Google Shopping URLs
+    // Handle encrypted Google Shopping / image proxy URLs
     if (
-      hostname.includes('encrypted-tbn') ||
-      hostname.includes('gstatic.com') ||
-      url.includes('encrypted-tbn')
+      hostname.includes("encrypted-tbn") ||
+      hostname.includes("gstatic.com") ||
+      url.includes("encrypted-tbn")
     ) {
-      return 'Google';
+      return "Google";
     }
 
-    // Remove www. prefix if present
-    const cleanHostname = hostname.replace(/^www\./, '');
+    // Remove www. prefix
+    const cleanHostname = hostname.replace(/^www\./, "");
 
     // Split by dots and get the main domain name
-    const parts = cleanHostname.split('.');
-    if (parts.length >= 2) {
-      return parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
+    const parts = cleanHostname.split(".");
+    let name =
+      parts.length >= 2
+        ? parts[0]
+        : cleanHostname;
+
+    // Capitalize first letter
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+
+    // ✅ Truncate if too long
+    const maxLength = 10; // adjust as needed for your layout
+    if (name.length > maxLength) {
+      name = name.slice(0, maxLength - 3) + "...";
     }
 
-    return cleanHostname.charAt(0).toUpperCase() + cleanHostname.slice(1);
+    return name;
   } catch (error) {
-    // If URL parsing fails, return a simplified version
+    // If URL parsing fails, simplify manually
     const simplified = url
-      .replace(/^https?:\/\//, '')
-      .replace(/^www\./, '')
-      .split('/')[0];
-    return simplified.charAt(0).toUpperCase() + simplified.slice(1);
+      .replace(/^https?:\/\//, "")
+      .replace(/^www\./, "")
+      .split("/")[0];
+
+    let name =
+      simplified.charAt(0).toUpperCase() + simplified.slice(1);
+
+    const maxLength = 10;
+    if (name.length > maxLength) {
+      name = name.slice(0, maxLength - 3) + "...";
+    }
+
+    return name;
   }
 };
+
 
 // Function to format URL to show website name with .c... format
 const formatUrl = (url: string): string => {
@@ -134,58 +154,68 @@ function FaviconImage({
   url: string;
   position: [number, number, number];
 }) {
-  const faviconUrl = getFaviconUrl(url);
+  const [texture, setTexture] = useState<THREE.Texture | null>(null);
+  const [failed, setFailed] = useState(false);
 
-  console.log('FaviconImage - URL:', url, 'FaviconURL:', faviconUrl);
+  useEffect(() => {
+    const faviconUrl = getFaviconUrl(url);
+    if (!faviconUrl) {
+      setFailed(true);
+      return;
+    }
 
-  if (!faviconUrl) {
-    // Fallback to website name if no favicon URL
-    return (
-      <Text
-        position={position}
-        fontSize={0.12}
-        color="#000000"
-        anchorX="left"
-        anchorY="middle"
-      >
-        {getWebsiteName(url)}
-      </Text>
+    const loader = new THREE.TextureLoader();
+    loader.load(
+      faviconUrl,
+      (tex) => {
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        setTexture(tex);
+        setFailed(false);
+      },
+      undefined,
+      () => {
+        console.warn("Failed to load favicon:", faviconUrl);
+        setFailed(true);
+      }
     );
-  }
+  }, [url]);
+
+  // Layout sizing
+  const containerWidth = 0.6;
+  const containerHeight = 0.18;
+  const iconWidth = 0.18;
+  const websiteName = getWebsiteName(url);
 
   return (
-    <Html position={position} center distanceFactor={10} zIndexRange={[100, 0]}>
-      <div
-        style={{
-          width: '12px',
-          height: '12px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <img
-          src={faviconUrl}
-          alt="Website favicon"
-          style={{
-            width: '12px',
-            height: '12px',
-            imageRendering: 'crisp-edges',
-            borderRadius: '2px',
-            display: 'block',
-          }}
-          onError={(e) => {
-            console.log('Favicon failed to load:', faviconUrl);
-            e.currentTarget.style.display = 'none';
-          }}
-          onLoad={() => {
-            console.log('Favicon loaded successfully:', faviconUrl);
-          }}
-        />
-      </div>
-    </Html>
+    <group position={position}>
+      {/* Fixed-size "favicon div" */}
+      {texture && !failed ? (
+        <mesh>
+          <planeGeometry args={[iconWidth, containerHeight]} />
+          <meshBasicMaterial
+            map={texture}
+            toneMapped={false}
+            transparent
+          />
+        </mesh>
+      ) : (
+        // Show website name only if favicon fails
+        <Text
+          position={[0.1, 0, 0.01]}
+          fontSize={0.1}
+          color="#000000"
+          anchorX="center"
+          anchorY="middle"
+        >
+          {websiteName}
+        </Text>
+      )}
+    </group>
   );
 }
+
 
 interface ProductSphereProps {
   active: boolean;
@@ -362,6 +392,7 @@ function ProductImage({
   onClick,
 }: ProductImageProps) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const groupRef = useRef<THREE.Group>(null);
   const [visible, setVisible] = useState(false);
   const [opacity, setOpacity] = useState(0);
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
@@ -374,19 +405,11 @@ function ProductImage({
       product.link ||
       `https://picsum.photos/300/400?random=${Math.random()}`;
 
-    // Ensure imageUrl is a string before calling startsWith
-    if (!imageUrl || typeof imageUrl !== 'string') {
-      console.warn(
-        'Invalid imageUrl:',
-        imageUrl,
-        'for product:',
-        product.name || 'Unknown'
-      );
+    if (!imageUrl || typeof imageUrl !== "string") {
       imageUrl = `https://picsum.photos/300/400?random=${Math.random()}`;
     }
 
-    // Create a proxy URL for external images to avoid CORS issues
-    const proxyUrl = imageUrl.startsWith('http')
+    const proxyUrl = imageUrl.startsWith("http")
       ? `/api/image-proxy?url=${encodeURIComponent(imageUrl)}`
       : imageUrl;
 
@@ -399,46 +422,29 @@ function ProductImage({
         setTexture(tex);
       },
       undefined,
-      (error) => {
-        console.warn('Failed to load image:', imageUrl, error);
-        // Fallback to a placeholder image
-        const fallbackUrl = `https://picsum.photos/300/400?random=${Math.random()}`;
-        loader.load(
-          fallbackUrl,
-          (tex) => {
-            tex.minFilter = THREE.LinearFilter;
-            setTexture(tex);
-          },
-          undefined,
-          (fallbackError) => {
-            console.error('Failed to load fallback image:', fallbackError);
-          }
-        );
+      () => {
+        loader.load(`https://picsum.photos/300/400?random=${Math.random()}`, setTexture);
       }
     );
   }, [product.image, product.link]);
 
-  // Delay appearance
+  //   Delayed appearance
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), delay * 1000);
     return () => clearTimeout(timer);
   }, [delay]);
 
-  // Fade-in effect
+  //   Fade in image opacity smoothly
   useFrame(() => {
     if (!meshRef.current || !visible) return;
-    meshRef.current.scale.set(scale, scale, scale);
     setOpacity((prev) => Math.min(prev + 0.05, 1));
     (meshRef.current.material as THREE.MeshBasicMaterial).opacity = opacity;
   });
 
-  // Hover animation spring (scale + fade)
+  //   Smooth hover animation
   const spring = useSpring({
-    backgroundOpacity: isHovered ? 1 : 0,
-    scaleAnim: isHovered ? 1.05 : 1,
-    config: { tension: 200, friction: 15 },
-    // instant hide when mouse leaves
-    immediate: (key) => key === 'backgroundOpacity' && !isHovered,
+    scaleAnim: isHovered ? 1.2 : 1, // larger hover scale
+    config: { tension: 180, friction: 20 },
   });
 
   const imageWidth = 1.2;
@@ -447,15 +453,16 @@ function ProductImage({
   if (!visible || !texture) return null;
 
   return (
-    <group position={position}>
+    <a.group
+      ref={groupRef}
+      position={position}
+      onPointerOver={onHover}
+      onPointerOut={onLeave}
+      onClick={onClick}
+      scale={spring.scaleAnim.to((s) => [s * scale, s * scale, s * scale])}
+    >
       {/* Main Image */}
-      <a.mesh
-        ref={meshRef}
-        onPointerOver={onHover}
-        onPointerOut={onLeave}
-        onClick={onClick}
-        scale={spring.scaleAnim.to((s) => [s * scale, s * scale, s * scale])}
-      >
+      <mesh ref={meshRef}>
         <planeGeometry args={[imageWidth, imageHeight]} />
         <meshBasicMaterial
           map={texture}
@@ -463,64 +470,70 @@ function ProductImage({
           transparent
           opacity={opacity}
         />
-      </a.mesh>
+      </mesh>
 
-      {/* Background - only on hover */}
+      {/* Background highlight on hover */}
       {isHovered && (
-        <a.mesh position={[0, -0.3, -0.01]}>
-          <planeGeometry args={[imageWidth + 0.02, imageHeight + 0.5]} />
-          <meshBasicMaterial color="#FFFFFF" toneMapped={false} />
-        </a.mesh>
-      )}
+        <>
+          <a.mesh position={[0, -0.3, -0.01]}>
+            <planeGeometry args={[imageWidth + 0.2, imageHeight + 0.7]} />
+            <meshBasicMaterial color="#FFFFFF" toneMapped={false} />
+          </a.mesh>
 
-      {/* Rounded border - only on hover */}
-      {isHovered && (
-        <a.mesh position={[0, -0.3, -0.005]}>
-          <planeGeometry args={[imageWidth + 0.2, imageHeight + 0.5]} />
-          <meshBasicMaterial
-            color="#E5E7EB"
-            toneMapped={false}
-            transparent
-            opacity={0.3}
-          />
-        </a.mesh>
-      )}
-
-      {/* Product Details - only on hover */}
-      {isHovered && (
-        <Suspense fallback={null}>
-          <group>
-            {/* Price - Large and prominent */}
-            <Text
-              position={[-imageWidth / 2 + 0.15, -0.7, 0.1]}
-              fontSize={0.18}
-              color="#000000"
-              anchorX="left"
-              anchorY="middle"
-              fontWeight="bold"
-            >
-              ${product.price || '0.00'}
-            </Text>
-
-            {/* Favicon Image - Left side */}
-            <FaviconImage
-              url={product.link || ''}
-              position={[-imageWidth / 2 + 0.2, -1.0, 0.1]}
+          {/* Rounded border */}
+          <a.mesh position={[0, -0.3, -0.005]}>
+            <planeGeometry args={[imageWidth + 0.2, imageHeight + 0.5]} />
+            <meshBasicMaterial
+              color="#FFFFFF"
+              toneMapped={false}
+              transparent
+              opacity={0.3}
             />
+          </a.mesh>
 
-            {/* Website URL - Right side */}
-            <Text
-              position={[imageWidth / 2 - 0.1, -1.0, 0.1]}
-              fontSize={0.15}
-              color="#000000"
-              anchorX="right"
-              anchorY="middle"
-            >
-              {formatUrl(product.link || '')}
-            </Text>
-          </group>
-        </Suspense>
+          {/* Product Details */}
+          <Suspense fallback={null}>
+            <group position={[-0.15, -0.5, 0.05]}>
+              {/* Price */}
+              <Text
+                position={[-imageWidth / 2 + 0.2, -0.3, 0.05]}
+                fontSize={0.2}
+                color="#000000"
+                anchorX="left"
+                anchorY="middle"
+                fontWeight="bold"
+              >
+                ${product.price || "0.00"}
+              </Text>
+
+              {/* Favicon */}
+              <FaviconImage
+                url={product.link || ""}
+                position={[-imageWidth / 2 + 0.3, -0.55, 0.05]}
+              />
+
+              {/* Website link */}
+              <Text
+                position={[imageWidth / 2 + 0.1, -0.55, 0.05]}
+                fontSize={0.16}
+                color="#000000"
+                anchorX="right"
+                anchorY="middle"
+              >
+                {formatUrl(product.link || "")}
+              </Text>
+            </group>
+          </Suspense>
+        </>
       )}
-    </group>
+
+      {/*   Transparent hitbox to prevent flicker when moving mouse between elements */}
+      {isHovered && (
+        <mesh position={[0, -0.3, 0]} onPointerOver={onHover}>
+          <planeGeometry args={[imageWidth + 0.4, imageHeight + 0.8]} />
+          <meshBasicMaterial transparent opacity={0} />
+        </mesh>
+      )}
+    </a.group>
   );
 }
