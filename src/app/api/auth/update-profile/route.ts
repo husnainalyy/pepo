@@ -4,6 +4,18 @@ import connectDB from '@/lib/mongodb';
 import User, { IUser } from '@/models/User';
 import bcrypt from 'bcryptjs';
 
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '6mb',
+    },
+  },
+};
+
 export async function PUT(request: Request) {
   try {
     const jwtUser = await getCurrentUser();
@@ -13,7 +25,21 @@ export async function PUT(request: Request) {
     }
 
     const body = await request.json();
-    const { fullName, email, phoneNumber, gender, age, newPassword } = body;
+    const {
+      fullName,
+      email,
+      phoneNumber,
+      gender,
+      age,
+      newPassword,
+      avatarUrl,
+    } = body;
+    if (avatarUrl) {
+      console.log(
+        'update-profile: received avatarUrl length =',
+        avatarUrl.length
+      );
+    }
 
     await connectDB();
 
@@ -69,6 +95,11 @@ export async function PUT(request: Request) {
       updateData.password = await bcrypt.hash(newPassword, saltRounds);
     }
 
+    // Avatar URL (data URL or remote URL)
+    if (avatarUrl !== undefined) {
+      updateData.avatarUrl = avatarUrl || undefined;
+    }
+
     // Update user in database
     const updatedUser = await User.findByIdAndUpdate(
       jwtUser.userId,
@@ -93,6 +124,7 @@ export async function PUT(request: Request) {
         phoneNumber: updatedUser.phoneNumber,
         gender: updatedUser.gender,
         age: updatedUser.age,
+        avatarUrl: updatedUser.avatarUrl,
       },
     });
   } catch (error) {

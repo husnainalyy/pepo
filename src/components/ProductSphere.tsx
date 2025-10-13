@@ -21,7 +21,7 @@ const getFaviconUrl = (url: string): string | null => {
 
 // Function to get website name from URL
 const getWebsiteName = (url: string): string => {
-  if (!url) return "Website";
+  if (!url) return 'Website';
 
   try {
     const urlObj = new URL(url);
@@ -29,22 +29,19 @@ const getWebsiteName = (url: string): string => {
 
     // Handle encrypted Google Shopping / image proxy URLs
     if (
-      hostname.includes("encrypted-tbn") ||
-      hostname.includes("gstatic.com") ||
-      url.includes("encrypted-tbn")
+      hostname.includes('encrypted-tbn') ||
+      hostname.includes('gstatic.com') ||
+      url.includes('encrypted-tbn')
     ) {
-      return "Google";
+      return 'Google';
     }
 
     // Remove www. prefix
-    const cleanHostname = hostname.replace(/^www\./, "");
+    const cleanHostname = hostname.replace(/^www\./, '');
 
     // Split by dots and get the main domain name
-    const parts = cleanHostname.split(".");
-    let name =
-      parts.length >= 2
-        ? parts[0]
-        : cleanHostname;
+    const parts = cleanHostname.split('.');
+    let name = parts.length >= 2 ? parts[0] : cleanHostname;
 
     // Capitalize first letter
     name = name.charAt(0).toUpperCase() + name.slice(1);
@@ -52,29 +49,27 @@ const getWebsiteName = (url: string): string => {
     // ✅ Truncate if too long
     const maxLength = 10; // adjust as needed for your layout
     if (name.length > maxLength) {
-      name = name.slice(0, maxLength - 3) + "...";
+      name = name.slice(0, maxLength - 3) + '...';
     }
 
     return name;
   } catch (error) {
     // If URL parsing fails, simplify manually
     const simplified = url
-      .replace(/^https?:\/\//, "")
-      .replace(/^www\./, "")
-      .split("/")[0];
+      .replace(/^https?:\/\//, '')
+      .replace(/^www\./, '')
+      .split('/')[0];
 
-    let name =
-      simplified.charAt(0).toUpperCase() + simplified.slice(1);
+    let name = simplified.charAt(0).toUpperCase() + simplified.slice(1);
 
     const maxLength = 10;
     if (name.length > maxLength) {
-      name = name.slice(0, maxLength - 3) + "...";
+      name = name.slice(0, maxLength - 3) + '...';
     }
 
     return name;
   }
 };
-
 
 // Function to format URL to show website name with .c... format
 const formatUrl = (url: string): string => {
@@ -176,7 +171,7 @@ function FaviconImage({
       },
       undefined,
       () => {
-        console.warn("Failed to load favicon:", faviconUrl);
+        console.warn('Failed to load favicon:', faviconUrl);
         setFailed(true);
       }
     );
@@ -194,11 +189,7 @@ function FaviconImage({
       {texture && !failed ? (
         <mesh>
           <planeGeometry args={[iconWidth, containerHeight]} />
-          <meshBasicMaterial
-            map={texture}
-            toneMapped={false}
-            transparent
-          />
+          <meshBasicMaterial map={texture} toneMapped={false} transparent />
         </mesh>
       ) : (
         // Show website name only if favicon fails
@@ -215,7 +206,6 @@ function FaviconImage({
     </group>
   );
 }
-
 
 interface ProductSphereProps {
   active: boolean;
@@ -405,11 +395,11 @@ function ProductImage({
       product.link ||
       `https://picsum.photos/300/400?random=${Math.random()}`;
 
-    if (!imageUrl || typeof imageUrl !== "string") {
+    if (!imageUrl || typeof imageUrl !== 'string') {
       imageUrl = `https://picsum.photos/300/400?random=${Math.random()}`;
     }
 
-    const proxyUrl = imageUrl.startsWith("http")
+    const proxyUrl = imageUrl.startsWith('http')
       ? `/api/image-proxy?url=${encodeURIComponent(imageUrl)}`
       : imageUrl;
 
@@ -423,7 +413,10 @@ function ProductImage({
       },
       undefined,
       () => {
-        loader.load(`https://picsum.photos/300/400?random=${Math.random()}`, setTexture);
+        loader.load(
+          `https://picsum.photos/300/400?random=${Math.random()}`,
+          setTexture
+        );
       }
     );
   }, [product.image, product.link]);
@@ -503,12 +496,12 @@ function ProductImage({
                 anchorY="middle"
                 fontWeight="bold"
               >
-                ${product.price || "0.00"}
+                ${product.price || '0.00'}
               </Text>
 
               {/* Favicon */}
               <FaviconImage
-                url={product.link || ""}
+                url={product.link || ''}
                 position={[-imageWidth / 2 + 0.3, -0.55, 0.05]}
               />
 
@@ -520,7 +513,7 @@ function ProductImage({
                 anchorX="right"
                 anchorY="middle"
               >
-                {formatUrl(product.link || "")}
+                {formatUrl(product.link || '')}
               </Text>
             </group>
           </Suspense>

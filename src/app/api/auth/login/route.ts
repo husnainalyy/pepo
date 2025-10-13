@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
 
     // Create JWT token
     const token = await createToken({
-      userId: user._id.toString(),
+      userId: (user as any)._id.toString(),
       email: user.email,
     });
 
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       user: {
-        id: user._id.toString(),
+        id: (user as any)._id.toString(),
         email: user.email,
       },
     });

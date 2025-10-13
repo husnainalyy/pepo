@@ -31,6 +31,7 @@ export async function GET(request: NextRequest) {
         phoneNumber: userProfile.phoneNumber,
         gender: userProfile.gender,
         age: userProfile.age,
+        avatarUrl: userProfile.avatarUrl,
         createdAt: userProfile.createdAt,
         updatedAt: userProfile.updatedAt,
       },

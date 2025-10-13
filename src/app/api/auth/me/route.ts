@@ -3,6 +3,11 @@ import { getCurrentUser } from '@/lib/auth';
 import connectDB from '@/lib/mongodb';
 import User, { IUser } from '@/models/User';
 
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
+
 export async function GET() {
   try {
     const jwtUser = await getCurrentUser();
@@ -24,6 +29,7 @@ export async function GET() {
         phoneNumber: dbUser?.phoneNumber ?? null,
         gender: dbUser?.gender ?? null,
         age: dbUser?.age ?? null,
+        avatarUrl: dbUser?.avatarUrl ?? null,
       },
     });
   } catch (error) {

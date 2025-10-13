@@ -202,47 +202,25 @@ export class BraveSearchIntegration extends BaseApiIntegration {
       .filter((result) => this.isValidProduct(result))
       .map((result, index) => {
         const price = this.extractPrice(result.description || result.title);
-        const brand = this.extractBrand(result.title, result.description);
         const imageUrl =
           result.thumbnail?.src ||
           this.extractImageFromDescription(result.description);
 
-        return {
+        const product: Product = {
           id: `brave_${Date.now()}_${index}`,
-          title: this.cleanTitle(result.title),
-          description: result.description || '',
-          price: price,
-          originalPrice: price,
-          currency: 'USD',
-          brand: brand,
-          category: category,
-          subcategory: this.categorizeProduct(result.title, result.description),
-          imageUrl: imageUrl,
-          productUrl: result.url,
-          source: 'brave',
-          availability: 'in_stock',
+          name: this.cleanTitle(result.title),
+          link: result.url,
+          image: imageUrl || undefined,
+          price: price || undefined,
           rating: 0,
-          reviewCount: 0,
+          source: 'brave',
           discount: 0,
-          tags: this.extractTags(result.title, result.description),
-          specifications: {},
-          variants: [],
-          shipping: {
-            free: false,
-            estimatedDays: '3-7',
-            cost: 0,
-          },
-          seller: {
-            name: this.extractSeller(result.url),
-            rating: 0,
-            reviewCount: 0,
-          },
-          metadata: {
-            searchQuery: result.title,
-            sourceType: 'brave_search',
-            lastUpdated: new Date().toISOString(),
-          },
+          reviews: 0,
+          createdAt: new Date(),
+          updatedAt: new Date(),
         };
+
+        return product;
       });
   }
 
@@ -422,7 +400,7 @@ export class BraveSearchIntegration extends BaseApiIntegration {
   private removeDuplicates(products: Product[]): Product[] {
     const seen = new Set<string>();
     return products.filter((product) => {
-      const key = `${product.title}_${product.brand}_${product.price}`;
+      const key = `${product.name}_${product.price ?? 'na'}_${product.link}`;
       if (seen.has(key)) {
         return false;
       }

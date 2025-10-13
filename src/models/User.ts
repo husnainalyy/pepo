@@ -7,6 +7,7 @@ export interface IUser extends Document {
   phoneNumber?: string;
   gender?: 'male' | 'female' | 'other';
   age?: number;
+  avatarUrl?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -51,6 +52,11 @@ const UserSchema = new Schema<IUser>(
       max: [120, 'Age seems invalid'],
       default: undefined,
     },
+    avatarUrl: {
+      type: String,
+      trim: true,
+      default: undefined,
+    },
   },
   {
     timestamps: true,
@@ -60,5 +66,14 @@ const UserSchema = new Schema<IUser>(
 // Index for faster email lookups
 UserSchema.index({ email: 1 });
 
-export default mongoose.models.User ||
+// In dev, Next.js hot-reloads can cache an older model without new fields.
+// If the cached model exists but misses new paths, drop it and recompile.
+const existing = (mongoose.models as any).User as
+  | mongoose.Model<IUser>
+  | undefined;
+if (existing && !existing.schema.path('avatarUrl')) {
+  delete (mongoose.models as any).User;
+}
+
+export default (mongoose.models.User as mongoose.Model<IUser>) ||
   mongoose.model<IUser>('User', UserSchema);

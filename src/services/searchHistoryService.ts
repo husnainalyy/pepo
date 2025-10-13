@@ -54,23 +54,25 @@ export class SearchHistoryService {
 
     for (const product of products) {
       try {
-        // Check if product already exists
-        const existingProduct = await Product.findOne({ id: product.id });
+        // Check if product already exists (by unique link)
+        const existingProduct = await Product.findOne({
+          productUrl: product.link,
+        });
 
         if (existingProduct) {
-          // Update existing product with new search query in metadata
-          const updatedMetadata = {
-            ...existingProduct.metadata,
-            searchQuery,
-            lastUpdated: new Date().toISOString(),
-          };
-
+          // Update existing product basic fields
           await Product.updateOne(
-            { id: product.id },
+            { _id: existingProduct._id },
             {
               $set: {
-                ...product,
-                metadata: updatedMetadata,
+                name: product.name,
+                imageUrl: product.image,
+                price: product.price,
+                rating: product.rating,
+                reviewCount: product.reviews,
+                discount: product.discount,
+                websiteIconUrl: product.websiteIconUrl,
+                source: product.source,
                 updatedAt: new Date(),
               },
             }
@@ -80,12 +82,15 @@ export class SearchHistoryService {
         } else {
           // Create new product
           const newProduct = new Product({
-            ...product,
-            metadata: {
-              ...product.metadata,
-              searchQuery,
-              lastUpdated: new Date().toISOString(),
-            },
+            name: product.name,
+            imageUrl: product.image,
+            price: product.price,
+            discount: product.discount,
+            rating: product.rating,
+            reviewCount: product.reviews,
+            websiteIconUrl: product.websiteIconUrl,
+            productUrl: product.link,
+            source: product.source,
           });
 
           const savedProduct = await newProduct.save();
@@ -164,28 +169,17 @@ export class SearchHistoryService {
 
       // Convert to ProductType format
       const formattedProducts: ProductType[] = products.map((product) => ({
-        id: product.id,
-        title: product.title,
-        description: product.description,
+        id: product._id?.toString(),
+        name: product.name,
+        description: undefined,
         price: product.price,
-        originalPrice: product.originalPrice,
-        currency: product.currency,
-        brand: product.brand,
-        category: product.category,
-        subcategory: product.subcategory,
-        imageUrl: product.imageUrl,
-        productUrl: product.productUrl,
-        source: product.source,
-        availability: product.availability,
+        image: product.imageUrl,
+        link: product.productUrl,
         rating: product.rating,
-        reviewCount: product.reviewCount,
+        source: product.source,
         discount: product.discount,
-        tags: product.tags,
-        specifications: product.specifications,
-        variants: product.variants,
-        shipping: product.shipping,
-        seller: product.seller,
-        metadata: product.metadata,
+        reviews: product.reviewCount,
+        websiteIconUrl: product.websiteIconUrl,
       }));
 
       return {
@@ -218,9 +212,9 @@ export class SearchHistoryService {
         ...(userId && { userId }),
       })
         .sort({ createdAt: -1 })
-        .lean();
+        .lean<{ results: any[] }>();
 
-      if (!searchHistory) {
+      if (!searchHistory || !Array.isArray(searchHistory.results)) {
         return {
           success: false,
           error: 'No search history found for this query',
@@ -236,28 +230,17 @@ export class SearchHistoryService {
 
       // Convert to ProductType format
       const formattedProducts: ProductType[] = products.map((product) => ({
-        id: product.id,
-        title: product.title,
-        description: product.description,
+        id: product._id?.toString(),
+        name: product.name,
+        description: undefined,
         price: product.price,
-        originalPrice: product.originalPrice,
-        currency: product.currency,
-        brand: product.brand,
-        category: product.category,
-        subcategory: product.subcategory,
-        imageUrl: product.imageUrl,
-        productUrl: product.productUrl,
-        source: product.source,
-        availability: product.availability,
+        image: product.imageUrl,
+        link: product.productUrl,
         rating: product.rating,
-        reviewCount: product.reviewCount,
+        source: product.source,
         discount: product.discount,
-        tags: product.tags,
-        specifications: product.specifications,
-        variants: product.variants,
-        shipping: product.shipping,
-        seller: product.seller,
-        metadata: product.metadata,
+        reviews: product.reviewCount,
+        websiteIconUrl: product.websiteIconUrl,
       }));
 
       return {

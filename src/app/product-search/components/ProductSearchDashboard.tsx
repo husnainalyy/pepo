@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -37,12 +37,56 @@ export default function ProductSearchDashboard() {
   const [query, setQuery] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [relatedTerms, setRelatedTerms] = useState<string[]>([]);
+  const [visibleTerms, setVisibleTerms] = useState<string[]>([]);
+  const rotatePosRef = useRef(0);
+  const nextTermIndexRef = useRef(0);
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
   const [products, setProducts] = useState<any[]>([]);
   const [chatId, setChatId] = useState<string | null>(null);
   const [searchId, setSearchId] = useState<string | null>(null);
   const [currentChatSearches, setCurrentChatSearches] = useState<any[]>([]);
   const [selectedSearchId, setSelectedSearchId] = useState<string | null>(null);
+  const loadingMessages = [
+    'Warming up the galaxy engines... ',
+    'Scanning constellations for products... ',
+    'Charting the shortest hyperspace route... ',
+    'Assembling your universe of results... ',
+    'Polishing stardust on the finds... ',
+  ];
+  const [loadingMessageIndex, setLoadingMessageIndex] = useState(0);
+
+  // Cycle loading messages while loading
+  useEffect(() => {
+    if (!loading) {
+      setLoadingMessageIndex(0);
+      return;
+    }
+    const interval = setInterval(() => {
+      setLoadingMessageIndex((prev) => (prev + 1) % loadingMessages.length);
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [loading]);
+
+  // Rotate related terms: show 4; replace ONE badge every ~3.5s
+  useEffect(() => {
+    if (!hasSearched || relatedTerms.length === 0) return;
+    const maxVisible = Math.min(4, relatedTerms.length);
+    const interval = setInterval(() => {
+      setVisibleTerms((prev) => {
+        if (prev.length === 0) return prev;
+        const updated = [...prev];
+        const replaceIdx = rotatePosRef.current % maxVisible;
+        const nextIdx = nextTermIndexRef.current % relatedTerms.length;
+        updated[replaceIdx] = relatedTerms[nextIdx];
+        rotatePosRef.current = (rotatePosRef.current + 1) % maxVisible;
+        nextTermIndexRef.current =
+          (nextTermIndexRef.current + 1) % relatedTerms.length;
+        return updated;
+      });
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [hasSearched, relatedTerms.length]);
 
   // Filter states
   const [showFilter, setShowFilter] = useState(false);
@@ -171,6 +215,10 @@ export default function ProductSearchDashboard() {
     setSelectedProduct(null);
     setSearchId(null);
     setSelectedSearchId(null);
+    setRelatedTerms([]);
+    setVisibleTerms([]);
+    rotatePosRef.current = 0;
+    nextTermIndexRef.current = 0;
 
     // Add the search to frontend state immediately
     const newSearch = {
@@ -196,6 +244,25 @@ export default function ProductSearchDashboard() {
       const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
 
       console.log('Searching with chatId:', chatId, 'createNewChat:', !chatId);
+
+      // Fire-and-forget: fetch related terms from API
+      fetch('/api/products/related-terms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: searchQuery }),
+      })
+        .then((r) => r.json())
+        .then((d) => {
+          if (d?.terms && Array.isArray(d.terms)) {
+            const terms: string[] = d.terms;
+            setRelatedTerms(terms);
+            const initial = terms.slice(0, Math.min(4, terms.length));
+            setVisibleTerms(initial);
+            rotatePosRef.current = 0;
+            nextTermIndexRef.current = initial.length % terms.length;
+          }
+        })
+        .catch(() => {});
 
       const response = await fetch('/api/products/search-stream', {
         method: 'POST',
@@ -545,11 +612,41 @@ export default function ProductSearchDashboard() {
             background: 'url(/bg.png) no-repeat center center',
             backgroundSize: 'cover',
             backgroundColor: '#f0f0f0', // Subtle fallback color
-            zIndex: -1,
+            zIndex: 0, // keep it behind content but within stacking context
             minHeight: '100vh',
             minWidth: '100vw',
+            pointerEvents: 'none',
           }}
         />
+        {/* Global Loading Overlay - no background, animated messages */}
+        {loading && (
+          <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none px-4 overflow-hidden">
+            <div className="h-10 sm:h-12 overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={loadingMessageIndex}
+                  initial={{
+                    y: 24,
+                    opacity: 0,
+                    filter: 'blur(4px)',
+                    scale: 0.98,
+                  }}
+                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)', scale: 1 }}
+                  exit={{
+                    y: -24,
+                    opacity: 0,
+                    filter: 'blur(4px)',
+                    scale: 1.01,
+                  }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className="text-base sm:text-lg text-gray-800 tracking-tight"
+                >
+                  {loadingMessages[loadingMessageIndex]}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+          </div>
+        )}
         {/* Background Canvas */}
         {hasSearched && (
           <>
@@ -660,8 +757,26 @@ export default function ProductSearchDashboard() {
               initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] sm:w-[80%] md:w-auto pointer-events-auto z-30"
+              className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] sm:w-[80%] md:w-3/5 pointer-events-auto z-30"
             >
+              {/* Recommendations row (outside, above the search bar) */}
+              {visibleTerms.length > 0 && (
+                <div className="flex justify-center gap-2 sm:gap-3 mb-3 flex-nowrap overflow-hidden whitespace-nowrap">
+                  {visibleTerms.map((term, i) => {
+                    return (
+                      <button
+                        key={`rec-out-${i}-${term}`}
+                        type="button"
+                        onClick={() => setQuery(term)}
+                        className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm bg-blue-200/40 text-blue-900 border border-blue-300/50 hover:bg-blue-200/60 transition"
+                      >
+                        {term}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <form
                 onSubmit={handleSearch}
                 className="relative rounded-3xl px-6 sm:px-8 py-4 bg-[#dfdeda]/70 backdrop-blur-md border border-white/30"
@@ -699,6 +814,8 @@ export default function ProductSearchDashboard() {
                   </button>
                 </div>
               </form>
+
+              {/* Recommendations row (moved above the bar) */}
 
               {/* Search Badges / Tag Suggestions */}
               <div className="flex justify-center flex-wrap gap-2 sm:gap-4 mt-3">

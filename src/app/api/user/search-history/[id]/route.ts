@@ -4,7 +4,7 @@ import { SearchHistoryService } from '@/services/searchHistoryService';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const user = await getCurrentUser();
@@ -13,7 +13,7 @@ export async function GET(
       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
     }
 
-    const searchHistoryId = params.id;
+    const { id: searchHistoryId } = await params;
 
     if (!searchHistoryId) {
       return NextResponse.json(
@@ -50,7 +50,7 @@ export async function GET(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const user = await getCurrentUser();
@@ -59,7 +59,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
     }
 
-    const searchHistoryId = params.id;
+    const { id: searchHistoryId } = await params;
 
     if (!searchHistoryId) {
       return NextResponse.json(

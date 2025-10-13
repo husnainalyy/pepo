@@ -21,6 +21,7 @@ interface User {
   phoneNumber?: string;
   gender?: string;
   age?: number;
+  avatarUrl?: string | null;
 }
 
 export default function MyAccountPage() {
@@ -36,13 +37,15 @@ export default function MyAccountPage() {
     age: '',
     phoneNumber: '',
     newPassword: '',
+    avatarUrl: '',
   });
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
 
   // Fetch user data on component mount
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const response = await fetch('/api/auth/me');
+        const response = await fetch(`/api/auth/me?t=${Date.now()}`);
         const data = await response.json();
 
         if (response.ok && data.success) {
@@ -54,7 +57,9 @@ export default function MyAccountPage() {
             age: data.user.age?.toString() || '',
             phoneNumber: data.user.phoneNumber || '',
             newPassword: '',
+            avatarUrl: data.user.avatarUrl || '',
           });
+          setAvatarPreview(data.user.avatarUrl || null);
         } else {
           toast.error('Failed to load user data');
           router.push('/login');
@@ -79,6 +84,7 @@ export default function MyAccountPage() {
         gender: formData.gender,
         age: formData.age ? parseInt(formData.age) : undefined,
         phoneNumber: formData.phoneNumber,
+        avatarUrl: formData.avatarUrl || undefined,
       };
 
       if (formData.newPassword) {
@@ -106,6 +112,12 @@ export default function MyAccountPage() {
         ...prev,
         newPassword: '',
       }));
+      if (data?.user) {
+        setUser(data.user);
+        if (data.user.avatarUrl) setAvatarPreview(data.user.avatarUrl);
+      }
+      // Keep preview in sync
+      setAvatarPreview((prev) => formData.avatarUrl || prev);
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : 'An error occurred';
@@ -122,6 +134,23 @@ export default function MyAccountPage() {
       ...formData,
       [e.target.name]: e.target.value,
     });
+  };
+
+  const handleAvatarSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    // Limit ~2MB for safety
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error('Please choose an image smaller than 2MB');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      setAvatarPreview(result);
+      setFormData((prev) => ({ ...prev, avatarUrl: result }));
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleLogout = async () => {
@@ -143,12 +172,12 @@ export default function MyAccountPage() {
   }
 
   return (
-    <div className=" w-full  bg-[#FFFEF8] p-8">
-      <div className="w-full  ">
+    <div className="min-h-screen w-full bg-[#FFFEF8] px-4 py-6 sm:p-8">
+      <div className="w-full">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 sm:mb-8">
           <img className="w-24 h-auto" src="/Pepo.png" alt="Pepo Logo" />
-          <div className="flex items-center gap-4">
+          {/* <div className="flex items-center gap-3">
             <Button
               onClick={handleLogout}
               className="bg-white text-black border border-gray-300 hover:bg-gray-50 px-4 py-2 rounded-lg"
@@ -158,31 +187,48 @@ export default function MyAccountPage() {
             <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-black font-semibold">
               {user.email.charAt(0).toUpperCase()}
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Main Content */}
-        <div className="text-center mb-8">
-          <h1 className="font-inter-tight font-normal text-2xl leading-tight tracking-tight text-[#191919] mb-8">
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="font-inter-tight font-normal text-2xl leading-tight tracking-tight text-[#191919] mb-6 sm:mb-8">
             Welcome to your profile
           </h1>
 
           {/* Profile Avatar Section */}
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mb-6 sm:mb-8">
             <div className="relative">
-              <div className="w-20 h-20 bg-[#F8AF43] rounded-full flex items-center justify-center text-white text-2xl font-semibold">
-                {user.email.charAt(0).toUpperCase()}
-              </div>
-              <button className="absolute -bottom-1 -right-1 w-8 h-8 bg-white rounded-lg border-2 border-gray-300 flex items-center justify-center hover:bg-gray-50">
+              {avatarPreview || user.avatarUrl ? (
+                <img
+                  src={avatarPreview || (user.avatarUrl as string)}
+                  alt="Avatar preview"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover"
+                />
+              ) : (
+                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#F8AF43] rounded-full flex items-center justify-center text-white text-2xl font-semibold">
+                  {user.email.charAt(0).toUpperCase()}
+                </div>
+              )}
+              <label className="absolute -bottom-1 -right-1 w-7 h-7 sm:w-8 sm:h-8 bg-white rounded-lg border-2 border-gray-300 flex items-center justify-center hover:bg-gray-50 cursor-pointer">
                 <Camera className="w-4 h-4 text-gray-600" />
-              </button>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleAvatarSelect}
+                />
+              </label>
             </div>
           </div>
         </div>
 
         {/* Form */}
         <div className="flex flex-col w-full items-center justify-between">
-          <form onSubmit={handleSubmit} className="space-y-5 w-2/4">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-5 w-full max-w-md sm:max-w-lg"
+          >
             <div className="space-y-2">
               <label
                 htmlFor="fullName"
@@ -197,7 +243,7 @@ export default function MyAccountPage() {
                 placeholder="Name Surname"
                 value={formData.fullName}
                 onChange={handleChange}
-                className="w-full h-8 rounded-full px-4 border-2 border-[#191919] placeholder:text-[#19191980] font-inter-tight text-base focus:outline-none focus:ring-2 focus:ring-[#F8AF43]"
+                className="w-full h-10 rounded-full px-4 border-2 border-[#191919] placeholder:text-[#19191980] font-inter-tight text-base focus:outline-none focus:ring-2 focus:ring-[#F8AF43]"
               />
             </div>
 
@@ -216,7 +262,7 @@ export default function MyAccountPage() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full h-8 rounded-full px-4 border-2 border-[#191919] placeholder:text-[#19191980] font-inter-tight text-base focus:outline-none focus:ring-2 focus:ring-[#F8AF43]"
+                className="w-full h-10 rounded-full px-4 border-2 border-[#191919] placeholder:text-[#19191980] font-inter-tight text-base focus:outline-none focus:ring-2 focus:ring-[#F8AF43]"
               />
             </div>
 
@@ -234,7 +280,7 @@ export default function MyAccountPage() {
                 placeholder="+1 (123) 123-456"
                 value={formData.phoneNumber}
                 onChange={handleChange}
-                className="w-full h-8 rounded-full px-4 border-2 border-[#191919] placeholder:text-[#19191980] font-inter-tight text-base focus:outline-none focus:ring-2 focus:ring-[#F8AF43]"
+                className="w-full h-10 rounded-full px-4 border-2 border-[#191919] placeholder:text-[#19191980] font-inter-tight text-base focus:outline-none focus:ring-2 focus:ring-[#F8AF43]"
               />
             </div>
 
@@ -253,7 +299,7 @@ export default function MyAccountPage() {
                   placeholder="**************************"
                   value={formData.newPassword}
                   onChange={handleChange}
-                  className="w-full h-8 rounded-full px-4 pr-16 border-2 border-[#191919] placeholder:text-[#19191980] font-inter-tight text-base focus:outline-none focus:ring-2 focus:ring-[#F8AF43]"
+                  className="w-full h-10 rounded-full px-4 pr-16 border-2 border-[#191919] placeholder:text-[#19191980] font-inter-tight text-base focus:outline-none focus:ring-2 focus:ring-[#F8AF43]"
                 />
                 <button
                   type="button"
@@ -306,17 +352,17 @@ export default function MyAccountPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-3 pt-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 w-full">
               <button
                 type="button"
-                className="bg-white border-2 border-[#F8AF43] text-[#F8AF43] w-28 h-8 rounded-full font-normal font-inter-tight text-md hover:bg-[#F8AF43] hover:text-white transition-colors"
+                className="bg-white border-2 border-[#F8AF43] text-[#F8AF43] w-full sm:w-28 h-10 rounded-full font-normal font-inter-tight text-md hover:bg-[#F8AF43] hover:text-white transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-[#F8AF43] w-32 h-8 rounded-full font-normal font-inter-tight text-md hover:bg-[#e9a032] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                className="bg-[#F8AF43] w-full sm:w-32 h-10 rounded-full font-normal font-inter-tight text-md hover:bg-[#e9a032] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
               >
                 {loading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -327,7 +373,7 @@ export default function MyAccountPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-[#F8AF43] w-12 h-8 rounded-full flex items-center justify-center hover:bg-[#e9a032] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-[#F8AF43] w-12 h-10 rounded-full flex items-center justify-center hover:bg-[#e9a032] transition-colors disabled:opacity-50 disabled:cursor-not-allowed self-center sm:self-auto"
               >
                 <ArrowUpRight className="w-5 h-5" />
               </button>

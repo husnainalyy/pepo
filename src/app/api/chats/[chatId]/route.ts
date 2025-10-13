@@ -5,7 +5,7 @@ import { getUserFromRequest } from '@/lib/auth';
 // GET /api/chats/[chatId] - Get specific chat with products
 export async function GET(
   request: NextRequest,
-  { params }: { params: { chatId: string } }
+  { params }: { params: Promise<{ chatId: string }> }
 ) {
   try {
     const user = await getUserFromRequest(request);
@@ -53,7 +53,7 @@ export async function GET(
 // DELETE /api/chats/[chatId] - Delete specific chat
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { chatId: string } }
+  { params }: { params: Promise<{ chatId: string }> }
 ) {
   try {
     const user = await getUserFromRequest(request);

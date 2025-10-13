@@ -8,6 +8,10 @@ export interface Product {
   source: string;
   discount?: number;
   reviews?: number;
+  description?: string;
+  brand?: string;
+  category?: string;
+  availability?: string;
   websiteIconUrl?: string;
   createdAt?: Date;
   updatedAt?: Date;
