@@ -1,6 +1,28 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* Custom slider styles for filter panel */
+.slider-thumb::-webkit-slider-thumb {
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #000000;
+  cursor: pointer;
+  border: none;
+  box-shadow: none;
+}
+
+.slider-thumb::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #000000;
+  cursor: pointer;
+  border: none;
+  box-shadow: none;
+}
+
 /* Nyght Serif local font (place font files in public/fonts/)
    Expected files (put these in /public/fonts):
      - NyghtSerif-Regular.woff2  (recommended)
@@ -164,6 +186,15 @@
   .font-nyght-serif-italic {
     font-family: var(--font-nyght-serif-var) !important;
     font-style: italic !important;
+  }
+
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
   }
 }
 

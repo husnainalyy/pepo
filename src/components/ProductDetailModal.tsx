@@ -7,6 +7,18 @@ interface ProductDetailModalProps {
   product: any | null;
 }
 
+// Function to get favicon URL from any website URL
+const getFaviconUrl = (url: string): string | null => {
+  if (!url) return null;
+  try {
+    const domain = new URL(url).hostname;
+    // Use DuckDuckGo service for better reliability
+    return `https://icons.duckduckgo.com/ip3/${domain}.ico`;
+  } catch {
+    return null;
+  }
+};
+
 export default function ProductDetailModal({
   isOpen,
   onClose,
@@ -34,25 +46,32 @@ export default function ProductDetailModal({
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           >
-            <div className="relative w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+            <div className="relative rounded-2xl w-full max-w-5xl bg-white rounded-2xl shadow-2xl  flex flex-col md:flex-row">
               {/* Left: Image */}
-              <div className="relative md:w-1/2 w-full bg-gray-100 flex items-center justify-center">
+              <div className="relative rounded-2xl md:w-1/2 w-full bg-gray-100 flex items-center justify-center">
                 <img
-                  src={product.link}
+                  src={product.image || product.link}
                   alt={product.name}
-                  className="object-cover w-full h-[250px] sm:h-[350px] md:h-[500px]"
+                  className="object-cover w-full rounded-2xl h-[250px] sm:h-[350px] md:h-[500px]"
+                  onError={(e) => {
+                    // Fallback to link if image fails to load
+                    if (e.currentTarget.src !== product.link) {
+                      e.currentTarget.src = product.link;
+                    }
+                  }}
                 />
+              </div>
 
-                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 flex gap-2">
-                  {[Search, Plus, Trash2].map((Icon, i) => (
-                    <button
-                      key={i}
-                      className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform"
-                    >
-                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </button>
-                  ))}
-                </div>
+              {/* Action buttons - positioned over the card in center */}
+              <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 flex gap-2">
+                {[Search, Plus, Trash2].map((Icon, i) => (
+                  <button
+                    key={i}
+                    className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+                  >
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </button>
+                ))}
               </div>
 
               {/* Right: Details */}
@@ -66,46 +85,86 @@ export default function ProductDetailModal({
 
                 <div className="space-y-6 mt-8 sm:mt-10 md:mt-6">
                   <div>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-normal text-foreground mb-2">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-2">
                       {product.name}
                     </h2>
-                    <p className="text-2xl sm:text-3xl font-light text-foreground">
-                      {product.price}
+                    <p className="text-2xl sm:text-3xl font-semibold text-foreground">
+                      ${product.price || '0.00'}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="text-sm sm:text-base text-gray-500">
-                      Reviews [{product.reviews}]
+                      Reviews [{product.reviews || 0}]
                     </span>
                     <div className="flex items-center gap-1">
                       {[1, 2, 3, 4, 5].map((i) => (
                         <Star
                           key={i}
                           className={`w-4 h-4 sm:w-5 sm:h-5 ${
-                            i <= product.rating!
+                            i <= (product.rating || 0)
                               ? 'fill-black'
                               : 'text-gray-400'
                           }`}
                         />
                       ))}
                       <span className="text-sm sm:text-base ml-1">
-                        {product.rating}
+                        {product.rating || 0}
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-4 sm:pt-8">
-                    <div className="flex items-center gap-3">
-                      <div className="text-red-600 font-bold text-lg sm:text-xl">
-                        {product.source}
-                      </div>
+                  <div>
+                    {/* Favicon and URL at bottom of modal */}
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-start gap-3 bg-white/90 backdrop-blur-sm rounded-lg p-3">
+                      {(() => {
+                        const faviconUrl =
+                          product.websiteIconUrl || getFaviconUrl(product.link);
+                        return faviconUrl ? (
+                          <img
+                            src={faviconUrl}
+                            alt="Website"
+                            className="w-12 h-12"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        ) : (
+                          <span className="text-sm font-medium text-gray-600">
+                            {(() => {
+                              try {
+                                const url = new URL(product.link);
+                                return url.hostname
+                                  .replace(/^www\./, '')
+                                  .split('.')[0];
+                              } catch {
+                                return (
+                                  product.source
+                                    ?.replace(/^https?:\/\//, '')
+                                    .split('.')[0] || 'Website'
+                                );
+                              }
+                            })()}
+                          </span>
+                        );
+                      })()}
                       <a
-                        href={product.websiteIconUrl}
+                        href={product.link}
                         target="_blank"
-                        className="text-sm sm:text-base text-gray-500 hover:text-black underline"
+                        rel="noopener noreferrer"
+                        className="text-xl text-gray-500 hover:text-black underline"
                       >
-                        {product.source.replace(/^https?:\/\//, '')}
+                        {(() => {
+                          try {
+                            const url = new URL(product.link);
+                            return url.hostname.replace(/^www\./, '');
+                          } catch {
+                            return (
+                              product.source?.replace(/^https?:\/\//, '') ||
+                              'Visit Store'
+                            );
+                          }
+                        })()}
                       </a>
                     </div>
                   </div>

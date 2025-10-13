@@ -1,30 +1,39 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { SearchHistoryService } from '@/services/searchHistoryService';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    // Get current user
     const user = await getCurrentUser();
 
     if (!user) {
-      return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const result = await SearchHistoryService.getSearchHistory(user.userId, 20);
+    // Get query parameters
+    const { searchParams } = new URL(request.url);
+    const limit = parseInt(searchParams.get('limit') || '20');
 
-    if (result.success) {
-      return NextResponse.json({
-        success: true,
-        history: result.history,
-      });
-    } else {
+    // Fetch search history
+    const result = await SearchHistoryService.getSearchHistory(
+      user.userId,
+      limit
+    );
+
+    if (!result.success) {
       return NextResponse.json(
-        { error: result.error || 'Failed to get search history' },
+        { error: result.error || 'Failed to fetch search history' },
         { status: 500 }
       );
     }
+
+    return NextResponse.json({
+      success: true,
+      history: result.history || [],
+    });
   } catch (error) {
-    console.error('Get search history error:', error);
+    console.error('Error fetching search history:', error);
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

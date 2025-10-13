@@ -183,7 +183,8 @@ export class ChatService {
       // Add new products to the search
       search.products.push(...savedProducts.map((p) => p._id));
       search.productCount += savedProducts.length;
-      search.currentPage += 1;
+      // Don't increment currentPage here - it represents displayed page, not fetched page
+      // currentPage will be incremented by the load-more API when products are actually displayed
 
       // Update hasMoreProducts based on whether we got a full page
       search.hasMoreProducts = savedProducts.length === 30; // Assuming 30 is the page size
@@ -376,6 +377,53 @@ export class ChatService {
       };
     } catch (error) {
       console.error('Error deleting chat:', error);
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Unknown error',
+      };
+    }
+  }
+
+  static async updateSearchPage(
+    chatId: string,
+    searchId: string,
+    userId: string,
+    newPage: number
+  ): Promise<{ success: boolean; error?: string }> {
+    try {
+      const chat = await Chat.findOne({
+        _id: chatId,
+        userId: userId,
+      });
+
+      if (!chat) {
+        return {
+          success: false,
+          error: 'Chat not found',
+        };
+      }
+
+      const search = chat.searches.find(
+        (s: any) => s._id.toString() === searchId
+      );
+
+      if (!search) {
+        return {
+          success: false,
+          error: 'Search not found',
+        };
+      }
+
+      search.currentPage = newPage;
+      chat.updatedAt = new Date();
+
+      await chat.save();
+
+      return {
+        success: true,
+      };
+    } catch (error) {
+      console.error('Error updating search page:', error);
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Unknown error',

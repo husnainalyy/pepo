@@ -213,7 +213,7 @@ const Hero = () => {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && query.trim()) {
                     router.push(
-                      `/spiral?q=${encodeURIComponent(query.trim())}`
+                      `/product-search?q=${encodeURIComponent(query.trim())}`
                     );
                   }
                 }}
@@ -243,7 +243,7 @@ const Hero = () => {
                   onClick={() => {
                     if (query.trim()) {
                       router.push(
-                        `/spiral?q=${encodeURIComponent(query.trim())}`
+                        `/product-search?q=${encodeURIComponent(query.trim())}`
                       );
                     }
                   }}

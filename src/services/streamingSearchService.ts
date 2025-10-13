@@ -169,7 +169,7 @@ export class StreamingSearchService {
 
       const realtimeResult = await this.realtimeSearch.searchProducts(
         params.query,
-        { limit: params.limit || 60 }
+        { limit: params.limit || 75 }
       );
 
       console.log(

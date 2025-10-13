@@ -94,7 +94,7 @@ export default function Home() {
     try {
       const searchBody = {
         query: query.trim(),
-        limit: 60, // Set to 60 products as requested
+        limit: 75, // Set to 75 products as requested
         ...(filters.minPrice && { minPrice: parseFloat(filters.minPrice) }),
         ...(filters.maxPrice && { maxPrice: parseFloat(filters.maxPrice) }),
         ...(filters.sortBy !== 'relevance' && { sortBy: filters.sortBy }),

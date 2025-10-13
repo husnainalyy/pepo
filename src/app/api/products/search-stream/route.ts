@@ -5,48 +5,9 @@ import { ChatService } from '@/services/chatService';
 import { SearchParams } from '@/types/product';
 import { getUserFromRequest } from '@/lib/auth';
 import { RealtimeSearchIntegration } from '@/services/integrations/realtimeSearch';
+import connectDB from '@/lib/mongodb';
 
-// Background function to fetch and save more products
-async function fetchAndSaveMoreProducts(
-  chatId: string,
-  userId: string,
-  query: string,
-  page: number
-): Promise<number> {
-  try {
-    const realtimeSearch = new RealtimeSearchIntegration();
-    const result = await realtimeSearch.searchProductsPaginated(query, {
-      limit: 30,
-      page,
-    });
-
-    if (result.success && result.data && result.data.length > 0) {
-      // Find the search in the chat to add more products
-      const chatResult = await ChatService.getChatWithProducts(chatId, userId);
-      if (chatResult.success && chatResult.chat) {
-        const latestSearch =
-          chatResult.chat.searches[chatResult.chat.searches.length - 1];
-        if (latestSearch) {
-          const addResult = await ChatService.loadMoreProductsForSearch(
-            chatId,
-            latestSearch._id.toString(),
-            userId,
-            result.data
-          );
-
-          if (addResult.success) {
-            return addResult.addedCount || 0;
-          }
-        }
-      }
-    }
-
-    return 0;
-  } catch (error) {
-    console.error('Background fetch error:', error);
-    return 0;
-  }
-}
+// Background fetching removed - only 75 products as requested
 
 export async function POST(request: NextRequest) {
   try {
@@ -57,6 +18,19 @@ export async function POST(request: NextRequest) {
         { error: 'Authentication required' },
         { status: 401 }
       );
+    }
+
+    // Test database connection first
+    let dbConnected = false;
+    try {
+      await connectDB();
+      dbConnected = true;
+    } catch (dbError) {
+      console.error('❌ Database connection failed:', dbError);
+      console.log(
+        '🔄 Continuing without database - products will not be saved'
+      );
+      // Continue without database - products won't be saved but search will work
     }
 
     const body = await request.json();
@@ -85,7 +59,7 @@ export async function POST(request: NextRequest) {
 
     const searchParams: SearchParams = {
       query: query.trim(),
-      limit: Math.min(limit || 60, 100), // Default to 60 products as requested
+      limit: Math.min(limit || 75, 100), // Default to 75 products as requested
       category,
       minPrice: minPrice ? Math.max(0, minPrice) : undefined,
       maxPrice: maxPrice ? Math.max(0, maxPrice) : undefined,
@@ -106,40 +80,51 @@ export async function POST(request: NextRequest) {
         try {
           // If no chatId provided or createNewChat is true, create a new chat
           if (!currentChatId || createNewChat) {
-            console.log(
-              `🆕 Creating new chat for user ${user.userId} with query: "${query.trim()}"`
-            );
-            const chatResult = await ChatService.createChat(
-              user.userId,
-              query.trim()
-            );
-            if (chatResult.success && chatResult.chatId) {
-              currentChatId = chatResult.chatId;
+            if (dbConnected) {
               console.log(
-                `✅ Chat created successfully with ID: ${currentChatId}`
+                `🆕 Creating new chat for user ${user.userId} with query: "${query.trim()}"`
               );
-              // Send chat creation info to frontend
-              controller.enqueue(
-                new TextEncoder().encode(
-                  `data: ${JSON.stringify({
-                    type: 'chat_created',
-                    chatId: currentChatId,
-                    title:
-                      query.trim().length > 50
-                        ? query.trim().substring(0, 47) + '...'
-                        : query.trim(),
-                  })}\n\n`
-                )
+              const chatResult = await ChatService.createChat(
+                user.userId,
+                query.trim()
               );
+              if (chatResult.success && chatResult.chatId) {
+                currentChatId = chatResult.chatId;
+                console.log(
+                  `✅ Chat created successfully with ID: ${currentChatId}`
+                );
+                // Send chat creation info to frontend
+                controller.enqueue(
+                  new TextEncoder().encode(
+                    `data: ${JSON.stringify({
+                      type: 'chat_created',
+                      chatId: currentChatId,
+                      title:
+                        query.trim().length > 50
+                          ? query.trim().substring(0, 47) + '...'
+                          : query.trim(),
+                    })}\n\n`
+                  )
+                );
+              } else {
+                console.error(`❌ Chat creation failed:`, chatResult.error);
+                // Generate a temporary chat ID for offline mode
+                currentChatId = `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                console.log(`🔄 Using temporary chat ID: ${currentChatId}`);
+              }
             } else {
-              console.error(`❌ Chat creation failed:`, chatResult.error);
+              // Generate a temporary chat ID for offline mode
+              currentChatId = `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+              console.log(
+                `🔄 Database offline - using temporary chat ID: ${currentChatId}`
+              );
             }
           } else {
             console.log(`📝 Using existing chat: ${currentChatId}`);
           }
 
-          // Use the optimized streaming search service
-          for await (const result of streamingSearchService.streamSearchOptimized(
+          // Use the regular streaming search service to get all 75 products
+          for await (const result of streamingSearchService.streamSearch(
             searchParams,
             deepSearch
           )) {
@@ -160,81 +145,90 @@ export async function POST(request: NextRequest) {
                 console.log(
                   `💾 Attempting to save ${allProducts.length} products to chat ${currentChatId}`
                 );
-                try {
-                  const searchTime = Date.now() - searchStartTime;
-                  const saveResult = await ChatService.addSearchToChat(
-                    currentChatId,
-                    user.userId,
-                    query.trim(),
-                    allProducts,
-                    searchTime,
-                    {
-                      totalAvailableProducts: 1000, // Estimated total
-                      currentPage: 1,
-                      hasMoreProducts: true,
-                      isBackgroundFetching: true,
-                    }
-                  );
 
-                  if (saveResult.success) {
-                    console.log(
-                      `📊 Search added to chat ${currentChatId}: ${allProducts.length} products in ${searchTime}ms`
-                    );
-
-                    // Get the search ID from the saved search
-                    const chatResult = await ChatService.getChatWithProducts(
-                      currentChatId,
-                      user.userId
-                    );
-                    let searchId = null;
-                    if (chatResult.success && chatResult.chat) {
-                      const latestSearch =
-                        chatResult.chat.searches[
-                          chatResult.chat.searches.length - 1
-                        ];
-                      if (latestSearch) {
-                        searchId = latestSearch._id.toString();
-                      }
-                    }
-
-                    // Send completion info to frontend
-                    controller.enqueue(
-                      new TextEncoder().encode(
-                        `data: ${JSON.stringify({
-                          type: 'search_complete',
-                          chatId: currentChatId,
-                          searchId: searchId,
-                          productCount: allProducts.length,
-                          searchTime,
-                          hasMoreProducts: true,
-                          backgroundFetching: true,
-                        })}\n\n`
-                      )
-                    );
-
-                    // Start background fetch for next 30 products
-                    fetchAndSaveMoreProducts(
+                if (dbConnected) {
+                  try {
+                    const searchTime = Date.now() - searchStartTime;
+                    const saveResult = await ChatService.addSearchToChat(
                       currentChatId,
                       user.userId,
                       query.trim(),
-                      2
-                    )
-                      .then((additionalCount) => {
-                        console.log(
-                          `🔄 Background fetch completed: ${additionalCount} additional products saved`
-                        );
-                      })
-                      .catch((error) => {
-                        console.error('Background fetch error:', error);
-                      });
-                  } else {
-                    console.error(
-                      '⚠️ Error saving search to chat:',
-                      saveResult.error
+                      allProducts,
+                      searchTime,
+                      {
+                        totalAvailableProducts: 1000, // Estimated total
+                        currentPage: 1,
+                        hasMoreProducts: true,
+                        isBackgroundFetching: true,
+                      }
                     );
+
+                    if (saveResult.success) {
+                      console.log(
+                        `📊 Search added to chat ${currentChatId}: ${allProducts.length} products in ${searchTime}ms`
+                      );
+
+                      // Get the search ID from the saved search
+                      const chatResult = await ChatService.getChatWithProducts(
+                        currentChatId,
+                        user.userId
+                      );
+                      let searchId = null;
+                      if (chatResult.success && chatResult.chat) {
+                        const latestSearch =
+                          chatResult.chat.searches[
+                            chatResult.chat.searches.length - 1
+                          ];
+                        if (latestSearch) {
+                          searchId = latestSearch._id.toString();
+                        }
+                      }
+
+                      // Send completion info to frontend
+                      controller.enqueue(
+                        new TextEncoder().encode(
+                          `data: ${JSON.stringify({
+                            type: 'search_complete',
+                            chatId: currentChatId,
+                            searchId: searchId,
+                            productCount: allProducts.length,
+                            searchTime,
+                            hasMoreProducts: false,
+                            backgroundFetching: false,
+                          })}\n\n`
+                        )
+                      );
+
+                      // No background fetching - only 75 products as requested
+                    } else {
+                      console.error(
+                        '⚠️ Error saving search to chat:',
+                        saveResult.error
+                      );
+                    }
+                  } catch (dbError) {
+                    console.error('⚠️ Error saving search to chat:', dbError);
                   }
-                } catch (dbError) {
-                  console.error('⚠️ Error saving search to chat:', dbError);
+                } else {
+                  console.log(
+                    `🔄 Database offline - skipping save for ${allProducts.length} products`
+                  );
+
+                  // Send completion info to frontend without database
+                  const searchTime = Date.now() - searchStartTime;
+                  controller.enqueue(
+                    new TextEncoder().encode(
+                      `data: ${JSON.stringify({
+                        type: 'search_complete',
+                        chatId: currentChatId,
+                        searchId: null,
+                        productCount: allProducts.length,
+                        searchTime,
+                        hasMoreProducts: false,
+                        backgroundFetching: false,
+                      })}\n\n`
+                    )
+                  );
                 }
               } else {
                 console.error(

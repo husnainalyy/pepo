@@ -16,7 +16,8 @@ const features = [
   },
   {
     title: 'Build galaxies',
-    description: 'Build your spiral of favourite items and save them for later',
+    description:
+      'Build your collection of favourite items and save them for later',
     image: feat3,
   },
 ];

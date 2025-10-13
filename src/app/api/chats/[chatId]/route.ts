@@ -16,7 +16,7 @@ export async function GET(
       );
     }
 
-    const { chatId } = params;
+    const { chatId } = await params;
 
     const result = await ChatService.getChatWithProducts(chatId, user.userId);
 
@@ -64,7 +64,7 @@ export async function DELETE(
       );
     }
 
-    const { chatId } = params;
+    const { chatId } = await params;
 
     const result = await ChatService.deleteChat(chatId, user.userId);
 

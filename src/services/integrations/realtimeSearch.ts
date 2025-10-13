@@ -109,7 +109,7 @@ export class RealtimeSearchIntegration extends BaseApiIntegration {
         country: params.country || 'us',
         language: params.language || 'en',
         page: params.page || 1,
-        limit: params.limit || 60, // Use the provided limit or default to 60
+        limit: params.limit || 75, // Use the provided limit or default to 75
         sort_by: params.sort_by || 'BEST_MATCH',
         product_condition: params.product_condition || 'NEW',
         return_filters: params.return_filters || false,
