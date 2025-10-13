@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Custom slider styles for filter panel */
+.slider-thumb::-webkit-slider-thumb {
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #000000;
+  cursor: pointer;
+  border: none;
+  box-shadow: none;
+}
+
+.slider-thumb::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #000000;
+  cursor: pointer;
+  border: none;
+  box-shadow: none;
+}
+
+/* Nyght Serif local font (place font files in public/fonts/)
+   Expected files (put these in /public/fonts):
+     - NyghtSerif-Regular.woff2  (recommended)
+     - NyghtSerif-Regular.woff   (optional fallback)
+     - NyghtSerif-Italic.woff2
+     - NyghtSerif-Italic.woff
+   If your files use different names or a different directory, update the URLs below accordingly.
+*/
+@font-face {
+  font-family: 'Nyght Serif';
+  src:
+    local('Nyght Serif Regular'),
+    local('NyghtSerif-Regular'),
+    url('/fonts/WEB/NyghtSerif-Regular.woff2') format('woff2'),
+    url('/fonts/WEB/NyghtSerif-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nyght Serif';
+  src:
+    local('Nyght Serif Italic'),
+    local('NyghtSerif-RegularItalic'),
+    url('/fonts/WEB/NyghtSerif-RegularItalic.woff2') format('woff2'),
+    url('/fonts/WEB/NyghtSerif-RegularItalic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-inter-tight: var(--font-inter-tight-var);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Nyght Serif font variable (add local font files or a webfont URL if available) */
+  --font-nyght-serif-var:
+    'Nyght Serif', ui-serif, Georgia, 'Times New Roman', serif;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Utility class to use Nyght Serif */
+  .font-nyght-serif {
+    font-family: var(--font-nyght-serif-var) !important;
+  }
+
+  /* Explicit italic variant that forces Nyght Serif italic face */
+  .font-nyght-serif-italic {
+    font-family: var(--font-nyght-serif-var) !important;
+    font-style: italic !important;
+  }
+
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+  }
+}
+
+@layer components {
+  .hero-gradient-left {
+    position: absolute;
+    width: 911.9392468463581px;
+    height: 701.3603947754757px;
+    top: 295px;
+    left: -490px;
+    transform: rotate(-9.63deg);
+    opacity: 1;
+    /* position/size updated per request (x start 27.1% y start 19.22% / x end 69.51% y end 101.87%) */
+    background: radial-gradient(
+      ellipse 69.51% 101.87% at 27.1% 19.22%,
+      #ff9800 0%,
+      rgba(255, 234, 0, 0.2) 100%
+    );
+    /* blur the element itself and the backdrop as requested */
+    filter: blur(100px);
+    backdrop-filter: blur(100px);
+    -webkit-backdrop-filter: blur(100px);
+    pointer-events: none;
+  }
+
+  .hero-gradient-right {
+    position: absolute;
+    width: 911.939286927426px;
+    height: 701.3604256012941px;
+    top: -166px;
+    left: 1082px;
+    transform: rotate(171.53deg);
+    opacity: 0.5;
+    /* position/size updated per request (x start 27.1% y start 19.22% / x end 69.51% y end 101.87%) */
+    background: radial-gradient(
+      ellipse 69.51% 101.87% at 27.1% 19.22%,
+      #0d00ff 0%,
+      rgba(0, 191, 255, 0.2) 100%
+    );
+    /* blur the element itself and the backdrop as requested */
+    filter: blur(100px);
+    backdrop-filter: blur(100px);
+    -webkit-backdrop-filter: blur(100px);
+    pointer-events: none;
+  }
+}
