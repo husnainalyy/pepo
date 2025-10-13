@@ -186,7 +186,7 @@ export default function LoginPage() {
 
             {/* Sign up link */}
             <div className="mt-10 sm:mt-12 lg:mt-16 text-base font-normal font-inter-tight text-[#191919]">
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
               <Link
                 href="/signup"
                 className="text-[#F8AF43] underline hover:text-[#e9a032] transition-colors"

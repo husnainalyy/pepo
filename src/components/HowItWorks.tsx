@@ -29,6 +29,8 @@ const HowItWorks = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return; // only run in client
+
     const handleScroll = () => {
       if (!containerRef.current) return;
 
@@ -125,11 +127,13 @@ const HowItWorks = () => {
                         className="w-[3px] sm:w-[4px] lg:w-[5px] mt-2 sm:mt-4 lg:mt-6"
                         style={{
                           height:
-                            window.innerWidth < 640
-                              ? 80
-                              : window.innerWidth < 1024
-                                ? 110
-                                : 142,
+                            typeof window !== 'undefined'
+                              ? window.innerWidth < 640
+                                ? 80
+                                : window.innerWidth < 1024
+                                  ? 110
+                                  : 142
+                              : 110,
                           background: lineColor,
                           transition: 'background-color 300ms ease-out',
                         }}
