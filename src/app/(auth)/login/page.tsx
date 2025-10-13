@@ -44,7 +44,7 @@ export default function LoginPage() {
 
       // Show success toast and navigate to home
       toast.success('Login successful!');
-      router.push('/home');
+      router.push('/');
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : 'An error occurred';

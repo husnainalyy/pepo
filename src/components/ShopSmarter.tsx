@@ -3,7 +3,7 @@ import Image from 'next/image';
 import photos from '@/assets/photos.png';
 const ShopSmarter = () => {
   return (
-    <section className="px-26 font-inter-tight">
+    <section className="px-26 pt-28 font-inter-tight">
       <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
         <div className="flex-1 text-center lg:text-left">
           <h2 className="text-3xl lg:text-4xl xl:text-5xl font-normal leading-tight">

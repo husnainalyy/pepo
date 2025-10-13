@@ -59,7 +59,7 @@ const HowItWorks = () => {
       className="relative"
       style={{ height: '400vh' }} // Extra height for scroll
     >
-      <div className="sticky top-0 h-screen flex items-center">
+      <div className="my-20 sticky top-0 h-screen flex items-center">
         <section className="w-full px-6 md:px-12 lg:px-[50px] flex flex-col lg:flex-row justify-between items-center font-inter-tight">
           {(() => {
             const activeIndex = Math.min(

@@ -4,7 +4,6 @@ import ShopSmarter from '@/components/ShopSmarter';
 import FeatureCards from '@/app/product-search/components/FeatureCards';
 import HowItWorks from '@/components/HowItWorks';
 import GalaxySection from '@/components/GalaxySection';
-import Footer from '@/components/Footer';
 
 const Index = () => {
   return (
@@ -15,7 +14,6 @@ const Index = () => {
       <FeatureCards />
       <HowItWorks />
       <GalaxySection />
-      <Footer />
     </div>
   );
 };

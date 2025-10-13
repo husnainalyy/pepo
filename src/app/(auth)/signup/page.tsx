@@ -64,7 +64,7 @@ export default function SignupPage() {
 
       // Show success toast and navigate to home
       toast.success('Account created successfully!');
-      router.push('/home');
+      router.push('/');
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : 'An error occurred';
