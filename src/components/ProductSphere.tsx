@@ -155,63 +155,68 @@ function FaviconImage({
   position: [number, number, number];
 }) {
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
-  const [scale, setScale] = useState(0.15); // default size
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const faviconUrl = getFaviconUrl(url);
-    if (!faviconUrl) return;
+    if (!faviconUrl) {
+      setFailed(true);
+      return;
+    }
 
     const loader = new THREE.TextureLoader();
     loader.load(
       faviconUrl,
       (tex) => {
-        // Determine scale based on image dimensions
-        const { width, height } = tex.image;
-        const maxDim = Math.max(width, height);
-
-        // Normalize: larger favicons shrink, tiny favicons stay
-        const newScale = THREE.MathUtils.clamp(0.15 * (32 / maxDim), 0.08, 0.15);
-        setScale(newScale);
-
         tex.minFilter = THREE.LinearFilter;
         tex.magFilter = THREE.LinearFilter;
         tex.colorSpace = THREE.SRGBColorSpace;
         setTexture(tex);
+        setFailed(false);
       },
       undefined,
       () => {
         console.warn("Failed to load favicon:", faviconUrl);
+        setFailed(true);
       }
     );
   }, [url]);
 
-  if (!texture) {
-    // fallback: show website name if favicon missing
-    return (
-      <Text
-        position={position}
-        fontSize={0.1}
-        color="#000000"
-        anchorX="left"
-        anchorY="middle"
-      >
-        {getWebsiteName(url)}
-      </Text>
-    );
-  }
+  // Layout sizing
+  const containerWidth = 0.6;
+  const containerHeight = 0.18;
+  const iconWidth = 0.18;
+  const websiteName = getWebsiteName(url);
 
   return (
-    <mesh position={position}>
-      <planeGeometry args={[scale, scale]} />
-      <meshBasicMaterial
-        map={texture}
-        transparent
-        toneMapped={false}
-        side={THREE.FrontSide}
-      />
-    </mesh>
+    <group position={position}>
+      {/* Fixed-size "favicon div" */}
+      {texture && !failed ? (
+        <mesh>
+          <planeGeometry args={[iconWidth, containerHeight]} />
+          <meshBasicMaterial
+            map={texture}
+            toneMapped={false}
+            transparent
+          />
+        </mesh>
+      ) : (
+        // Show website name only if favicon fails
+        <Text
+          position={[0.1, 0, 0.01]}
+          fontSize={0.1}
+          color="#000000"
+          anchorX="center"
+          anchorY="middle"
+        >
+          {websiteName}
+        </Text>
+      )}
+    </group>
   );
 }
+
+
 interface ProductSphereProps {
   active: boolean;
   onProductClick: (product: Product) => void;
@@ -504,7 +509,7 @@ function ProductImage({
               {/* Favicon */}
               <FaviconImage
                 url={product.link || ""}
-                position={[-imageWidth / 2 + 0.2, -0.55, 0.05]}
+                position={[-imageWidth / 2 + 0.3, -0.55, 0.05]}
               />
 
               {/* Website link */}
