@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef } from "react";
-import * as THREE from "three";
-import { a, useSpring } from "@react-spring/three";
+import { useEffect, useState, useRef } from 'react';
+import * as THREE from 'three';
+import { a, useSpring } from '@react-spring/three';
 
 interface AsyncImageProps {
   imageUrl: string;
@@ -9,7 +9,12 @@ interface AsyncImageProps {
   delay?: number;
 }
 
-export default function AsyncImage({ imageUrl, width, height, delay = 0 }: AsyncImageProps) {
+export default function AsyncImage({
+  imageUrl,
+  width,
+  height,
+  delay = 0,
+}: AsyncImageProps) {
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [opacity, setOpacity] = useState(0);
@@ -42,7 +47,7 @@ export default function AsyncImage({ imageUrl, width, height, delay = 0 }: Async
         undefined,
         () => {
           // fallback in case of error
-          loader.load("https://picsum.photos/300/400?blur", (fallbackTex) => {
+          loader.load('https://picsum.photos/300/400?blur', (fallbackTex) => {
             if (mounted) {
               setTexture(fallbackTex);
               setIsLoading(false);

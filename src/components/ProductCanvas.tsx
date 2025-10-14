@@ -66,8 +66,8 @@ function TrackpadControls() {
   return (
     <OrbitControls
       ref={controlsRef}
-      enableZoom={false}             
-      enablePan={false}              
+      enableZoom={false}
+      enablePan={false}
       enableRotate={false}
       enableDamping={true}
       dampingFactor={0.05}

@@ -363,7 +363,6 @@ export default function ProductSphere({
   );
 }
 
-
 interface ProductImageProps {
   product: Product;
   position: [number, number, number];
@@ -395,12 +394,12 @@ function ProductImage({
   // Load image texture
   useEffect(() => {
     const loader = new THREE.TextureLoader();
-    let imageUrl =
+    const imageUrl =
       product.image ||
       product.link ||
       `https://picsum.photos/300/400?random=${Math.random()}`;
 
-    const proxyUrl = imageUrl.startsWith("http")
+    const proxyUrl = imageUrl.startsWith('http')
       ? `/api/image-proxy?url=${encodeURIComponent(imageUrl)}`
       : imageUrl;
 
@@ -415,10 +414,13 @@ function ProductImage({
       },
       undefined,
       () => {
-        loader.load(`https://picsum.photos/300/400?random=${Math.random()}`, (tex) => {
-          setTexture(tex);
-          setLoading(false);
-        });
+        loader.load(
+          `https://picsum.photos/300/400?random=${Math.random()}`,
+          (tex) => {
+            setTexture(tex);
+            setLoading(false);
+          }
+        );
       }
     );
   }, [product.image, product.link]);
