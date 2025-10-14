@@ -5,27 +5,16 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   Search,
-  Clock,
   Package,
-  Trash2,
   ExternalLink,
   Star,
-  ShoppingCart,
-  LogOut,
   User,
-  Filter,
   MessageSquare,
   Plus,
   ChevronRight,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Product } from '@/types/product';
 
 interface UserData {

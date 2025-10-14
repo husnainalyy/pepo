@@ -2,6 +2,7 @@
 
 import type React from 'react';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -67,10 +68,12 @@ export default function LoginPage() {
       <div className="w-full lg:w-1/2">
         <div className="max-w-2xl">
           {/* Logo */}
-          <img
+          <Image
             className="w-24 sm:w-28 h-auto"
             src="/Pepo.png"
             alt="Pepo Logo"
+            width={96}
+            height={40}
           />
 
           {/* Form Content */}
@@ -88,11 +91,11 @@ export default function LoginPage() {
             <div className="mt-4 flex flex-col sm:flex-row gap-4">
               <Button className="bg-white text-black shadow-xl hover:bg-white hover:text-black">
                 {/* i have imng of google and apple */}
-                <img src="/google.png" alt="Google" />
+                <Image src="/google.png" alt="Google" width={40} height={40} />
                 Continue with Google
               </Button>
               <Button className="bg-black text-white shadow-2xl hover:bg-black hover:text-white">
-                <img src="/apple.png" alt="Apple" />
+                <Image src="/apple.png" alt="Apple" width={40} height={40} />
                 Continue with Apple
               </Button>
             </div>
@@ -183,7 +186,7 @@ export default function LoginPage() {
 
             {/* Sign up link */}
             <div className="mt-10 sm:mt-12 lg:mt-16 text-base font-normal font-inter-tight text-[#191919]">
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
               <Link
                 href="/signup"
                 className="text-[#F8AF43] underline hover:text-[#e9a032] transition-colors"
@@ -197,10 +200,12 @@ export default function LoginPage() {
 
       {/* Right Side - Image */}
       <div className="hidden lg:block lg:w-1/2 relative overflow-hidden ">
-        <img
+        <Image
           className="w-full h-full "
           src="/auth.png"
           alt="Decorative background"
+          width={1920}
+          height={1080}
         />
       </div>
     </div>

@@ -135,7 +135,7 @@ export default function Sidebar({
         onMouseLeave={() => setHovered(false)}
         className={`hidden md:flex fixed left-0 top-0 h-full bg-[#dfdeda] border-r border-[hsl(0,0%,80%)]
         rounded-tr-xl rounded-br-xl flex-col z-50 transition-transform duration-300 ease-out
-        ${hovered ? 'translate-x-0 w-64' : '-translate-x-full w-64'}`}
+        translate-x-0 w-64`}
       >
         {/* Logo */}
         <div className="p-6">
@@ -282,12 +282,12 @@ export default function Sidebar({
               )}
             </div>
 
-            <div className="p-4 flex items-center gap-0">
+            <div className="p-4 flex items-center gap-0 border-t-2">
               <button
                 onClick={handleLogout}
                 className="px-5 py-2 rounded-full border border-white/50 text-sm text-gray-800 transition"
               >
-                Logout
+                Logoutsads
               </button>
               <button
                 onClick={handleAvatarClick}

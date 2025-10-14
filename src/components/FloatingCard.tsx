@@ -42,27 +42,12 @@ const FloatingCard = ({
     return () => clearTimeout(timer);
   }, [delay]);
 
-  // Calculate orbital starting position (revolving around center point)
-  const getOrbitStartPosition = () => {
-    // Start angle in radians
-    const startAngle = randomValues.angle * (Math.PI / 180);
-    const radius = randomValues.orbitRadius;
-
-    // Calculate x, y position on the orbit circle
-    const x = Math.cos(startAngle) * radius;
-    const y = Math.sin(startAngle) * radius;
-
-    return { x, y };
-  };
-
-  const orbitStart = getOrbitStartPosition();
-
-  // subtle floating parameters (stable per-instance)
-  const amplitudeX = (Math.random() * 8 + 4) * randomValues.direction;
-  const amplitudeY = Math.random() * 6 + 3;
-  const rotateAmp = Math.random() * 4 - 2; // -2..2 deg
-  // shorter duration for a snappier floating effect (1.5..3.5s)
-  const floatDuration = Math.random() * 2 + 1.5; // 1.5..3.5s
+  // enhanced floating parameters with wider range but no rotation (stable per-instance)
+  const amplitudeX = (Math.random() * 30 + 18) * randomValues.direction; // even more horizontal movement
+  const amplitudeY = Math.random() * 24 + 12; // even more vertical movement
+  const rotateAmp = 0; // no rotation - keep cards straight
+  // slightly slower animation for a more fluid effect (0.9..2.1s)
+  const floatDuration = Math.random() * 1.2 + 0.9; // 0.9..2.1s - slightly slower animation
 
   return (
     <div
@@ -72,10 +57,6 @@ const FloatingCard = ({
         height,
         width,
         opacity: isVisible ? 1 : 0,
-        // Only translate position for entrance; inner element will perform continuous floating
-        transform: isVisible
-          ? 'translate(0, 0) scale(1)'
-          : `translate(calc(50vw - 50% + ${orbitStart.x}px), calc(50vh - 50% + ${orbitStart.y}px)) scale(0.2)`,
         transitionDelay: `${delay}s`,
         filter: isVisible ? 'blur(0px)' : 'blur(4px)',
         transitionProperty: 'all',
@@ -90,9 +71,9 @@ const FloatingCard = ({
             ? {
                 x: [0, amplitudeX, 0, -amplitudeX, 0],
                 y: [0, -amplitudeY, 0, amplitudeY, 0],
-                rotate: [0, rotateAmp, 0, -rotateAmp, 0],
+                // No rotation applied - cards stay straight
               }
-            : { x: 0, y: 0, rotate: 0 }
+            : { x: 0, y: 0 }
         }
         transition={{
           duration: floatDuration,

@@ -763,7 +763,7 @@ export default function ProductSearchDashboard() {
               initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] sm:w-[80%] md:w-3/5 pointer-events-auto z-30"
+              className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] sm:w-[80%] md:w-[40%] pointer-events-auto z-30"
             >
               {/* Recommendations row (outside, above the search bar) */}
               {visibleTerms.length > 0 && (
@@ -798,7 +798,7 @@ export default function ProductSearchDashboard() {
                     }
                   }}
                   placeholder="Blue sweaters"
-                  className="w-full bg-transparent outline-none text-gray-800 text-base sm:text-lg text-center mb-6 sm:mb-8"
+                  className="w-full bg-transparent outline-none text-gray-800 text-base sm:text-lg text-center mb-6 sm:mb-10"
                   disabled={loading}
                 />
 
