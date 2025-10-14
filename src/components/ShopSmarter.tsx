@@ -17,12 +17,12 @@ const ShopSmarter = () => {
             <span className="text-[#191919]">just results that matter.</span>
           </p>
           <div className="flex items-center justify-center lg:justify-start gap-3 sm:gap-4">
-            <button className="bg-[#F8AF43] w-full sm:w-auto px-6 sm:px-8 lg:w-[244px] h-[50px] sm:h-[55px] rounded-[30px] font-normal font-inter-tight text-base sm:text-lg lg:text-[21px] hover:bg-[#f7a730] transition-colors">
+            <button className="bg-[#F8AF43CC] text-nowrap text-center w-full sm:w-auto px-6 sm:px-8 lg:w-[244px] h-[50px] sm:h-[55px] rounded-[30px] font-normal font-inter-tight text-base sm:text-lg lg:text-[18px] hover:bg-[#f7a730] transition-colors">
               Create your own galaxy
             </button>
             <button
               type="button"
-              className="bg-[#F8AF43] w-[50px] h-[50px] sm:w-[55px] sm:h-[55px] rounded-[30px] font-normal font-inter-tight flex items-center justify-center hover:bg-[#f7a730] transition-colors flex-shrink-0"
+              className="bg-[#F8AF43CC] w-[50px] h-[50px] sm:w-[55px] sm:h-[55px] rounded-[30px] font-normal font-inter-tight flex items-center justify-center hover:bg-[#f7a730] transition-colors flex-shrink-0"
               aria-label="open"
             >
               <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />

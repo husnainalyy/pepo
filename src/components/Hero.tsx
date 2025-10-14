@@ -12,31 +12,22 @@ import prod3 from '@/assets/3.png';
 import prod4 from '@/assets/4.png';
 import prod5 from '@/assets/5.png';
 import prod6 from '@/assets/6.png';
+import right1 from '@/assets/right1.png';
+import right2 from '@/assets/right2.png';
+import right3 from '@/assets/right3.png';
+import right4 from '@/assets/right4.png';
+import right5 from '@/assets/right5.png';
+import right6 from '@/assets/right6.png';
 import prod7 from '@/assets/7.png';
 import product from '@/assets/product.png';
+import { ImagePlus, ToggleLeftIcon } from 'lucide-react';
 
 const Hero = () => {
-  const productImages = [
-    prod1,
-    prod2,
-    prod3,
-    prod4,
-    prod5,
-    prod6,
-    prod7,
-    product,
-  ];
+  const left = [prod1, product, prod2, prod3, prod4, prod5, prod6, prod7];
+
+  const right = [right1, right2, right3, right4, right5, right6];
   const [query, setQuery] = useState('');
   const router = useRouter();
-
-  const shuffleArray = (array: any[]) => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  };
 
   const leftCards = [
     {
@@ -94,37 +85,31 @@ const Hero = () => {
       height: '135px',
       width: '83px',
       delay: 0.1,
-      position: { top: '4%', right: '15%' },
+      position: { top: '0%', right: '15%' },
     },
     {
       height: '229px',
       width: '141px',
       delay: 0.3,
-      position: { top: '20%', right: '8%' },
-    },
-    {
-      height: '97px',
-      width: '60px',
-      delay: 0.5,
-      position: { top: '45%', right: '3%' },
+      position: { top: '20%', right: '3%' },
     },
     {
       height: '185px',
       width: '114px',
       delay: 0.7,
-      position: { top: '50%', right: '12%' },
+      position: { top: '38%', right: '15%' },
     },
     {
       height: '185px',
       width: '114px',
       delay: 0.9,
-      position: { top: '60%', right: '1%' },
+      position: { top: '55%', right: '1%' },
     },
     {
       height: '130px',
       width: '80px',
       delay: 1.1,
-      position: { top: '75%', right: '15%' },
+      position: { top: '72%', right: '15%' },
     },
     {
       height: '185px',
@@ -134,16 +119,10 @@ const Hero = () => {
     },
   ];
 
-  const { leftImages, rightImages } = useMemo(() => {
-    const allShuffled = shuffleArray([...productImages, ...productImages]);
-    return {
-      leftImages: allShuffled.slice(0, leftCards.length),
-      rightImages: allShuffled.slice(
-        leftCards.length,
-        leftCards.length + rightCards.length
-      ),
-    };
-  }, []);
+  // Use constant image assignment instead of shuffling
+  const leftImages = left.slice(0, leftCards.length);
+  // If we need more images than available, we'll use the initial ones again
+  const rightImages = right.slice(0, rightCards.length);
 
   return (
     <section className="relative font-inter-tight font-normal min-h-screen pt-20 sm:pt-24 md:pt-28 lg:pt-32 pb-12 sm:pb-16 overflow-hidden">
@@ -186,7 +165,7 @@ const Hero = () => {
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6 lg:space-y-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[#191919] tracking-tight leading-tight mt-8 sm:mt-12 md:mt-16 lg:mt-20">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl text-[#191919] tracking-tight leading-tight mt-8 sm:mt-12 md:mt-16 lg:mt-20">
             Enter the{' '}
             <span className="font-nyght-serif-italic text-[#19191980] font-normal">
               &#40;first ever&#41;
@@ -220,16 +199,10 @@ const Hero = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="rounded-full border-[#19191999] bg-transparent hover:bg-white/10 text-[#19191999] font-normal h-auto py-1.5 sm:py-2 px-3 sm:px-4 text-xs sm:text-sm"
+                  className="rounded-full border-[#19191999] bg-transparent hover:bg-white/10 text-[#19191999] font-normal h-auto py-1.5 sm:py-2 px-3 sm:px-5 text-xs sm:text-sm"
                 >
-                  Show premium brands only
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="rounded-full border-[#19191999] bg-transparent hover:bg-white/10 text-[#19191999] font-normal h-auto py-1.5 sm:py-2 px-3 sm:px-4 text-xs sm:text-sm"
-                >
-                  Show discounted prices
+                  <ImagePlus />
+                  Add Image
                 </Button>
                 <Button
                   variant="outline"
@@ -243,24 +216,45 @@ const Hero = () => {
                     }
                   }}
                 >
-                  Search more
+                  <ToggleLeftIcon />
+                  Give Deeper
                 </Button>
               </div>
             </div>
           </div>
 
           <div className="w-full flex flex-col items-center gap-3 sm:gap-[15px] justify-center pt-4">
-            <button className="text-left text-[#19191999] transition-colors text-xs sm:text-sm font-light">
+            <button
+              className="text-left text-[#19191999] transition-colors text-xs sm:text-sm font-light"
+              onClick={() => {
+                setQuery('Fall Outfit ideas 2025');
+              }}
+            >
               Fall Outfit ideas 2025
             </button>
-            <button className="text-left text-[#19191999] transition-colors text-xs sm:text-sm font-light">
+            <button
+              className="text-left text-[#19191999] transition-colors text-xs sm:text-sm font-light"
+              onClick={() => {
+                setQuery('Halloween costumes');
+              }}
+            >
               Halloween costumes
             </button>
-            <button className="text-left text-[#19191999] backdrop-blur-[2px] transition-colors text-xs sm:text-sm font-light">
-              Halloween costumes
+            <button
+              className="text-left text-[#19191999] backdrop-blur-[2px] transition-colors text-xs sm:text-sm font-light"
+              onClick={() => {
+                setQuery('Fall Jacket');
+              }}
+            >
+              Fall Jacket
             </button>
-            <button className="text-left text-[#19191999] transition-colors backdrop-blur-[8px] text-xs sm:text-sm font-light">
-              Halloween costumes
+            <button
+              className="text-left text-[#19191999] transition-colors backdrop-blur-[8px] text-xs sm:text-sm font-light"
+              onClick={() => {
+                setQuery('Winter Outfits');
+              }}
+            >
+              Winter Outfits
             </button>
           </div>
         </div>

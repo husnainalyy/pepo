@@ -53,7 +53,11 @@ const HowItWorks = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative" style={{ height: '400vh' }}>
+    <div
+      ref={containerRef}
+      className="relative p-24"
+      style={{ height: '400vh' }}
+    >
       <div className="my-12 mt-48 sm:my-16 md:my-20 sticky top-0 h-screen flex items-center">
         <section className="w-full px-4 sm:px-6 md:px-12 lg:px-[50px] flex flex-col lg:flex-row justify-between items-center font-inter-tight gap-8 lg:gap-12">
           {(() => {
@@ -76,12 +80,12 @@ const HowItWorks = () => {
             );
           })()}
 
-          <div className="mt-8 lg:mt-6 w-full lg:w-[40%]">
+          <div className="w-full lg:w-[40%] h-full flex flex-col">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-10 sm:mb-12 lg:mb-16"
+              className="mb-8 sm:mb-10 lg:mb-12"
             >
               <h2 className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl text-text-primary font-normal leading-tight">
                 How it{' '}
@@ -98,7 +102,7 @@ const HowItWorks = () => {
               </p>
             </motion.div>
 
-            <div className="space-y-8 sm:space-y-10 lg:space-y-[52px]">
+            <div className="flex-1 flex flex-col justify-between py-8 sm:py-10 lg:py-12">
               {steps.map((step, index) => {
                 const stepSize = 1 / steps.length;
                 const start = index * stepSize;
@@ -112,7 +116,7 @@ const HowItWorks = () => {
                 return (
                   <div
                     key={step.number}
-                    className="flex h-auto lg:h-[195px] items-start lg:items-center"
+                    className="flex h-auto items-start lg:items-center"
                   >
                     <div className="flex flex-col font-nyght-serif-italic text-xl sm:text-2xl lg:text-[31px] text-text-primary mr-3 sm:mr-4 lg:mr-8">
                       <div

@@ -24,22 +24,16 @@ const GalaxySection = () => {
           <Image
             src={leftImages}
             alt="left galaxy"
-            className="absolute top-8 sm:top-12 lg:top-16 left-0 w-[40%] sm:w-[35%] lg:w-1/3 max-w-[420px] z-50 pointer-events-none"
+            className="absolute left-0 top-0 sm:w-[35%] lg:w-1/3 max-w-[420px] z-50 pointer-events-none"
           />
-          <button className="absolute left-[5%] sm:left-[6%] lg:left-[8%] top-[25%] sm:top-[28%] lg:top-[32%] z-50 py-2 sm:py-3 lg:py-[15px] px-4 sm:px-5 lg:px-[30px] w-auto sm:w-[180px] lg:w-[224px] h-[48px] sm:h-[52px] lg:h-[56px] backdrop-blur-xl rounded-[30px] bg-[#FCD99B]/50 text-[#191919CC] shadow-lg text-sm sm:text-base lg:text-[16px] whitespace-nowrap">
-            Halloween costumes
-          </button>
         </div>
 
         <div className="hidden md:block">
           <Image
             src={rightImages}
             alt="right galaxy"
-            className="absolute bottom-4 sm:bottom-6 lg:bottom-8 right-4 sm:right-6 lg:right-8 w-[40%] sm:w-[35%] lg:w-1/3 max-w-[420px] z-10 pointer-events-none"
+            className="absolute bottom-0 right-0 w-[40%] sm:w-[35%] lg:w-1/3 max-w-[420px] z-10 pointer-events-none"
           />
-          <button className="absolute right-[4%] sm:right-[5%] lg:right-[6%] top-[55%] sm:top-[58%] lg:top-[60%] z-20 py-2 sm:py-3 lg:py-[15px] px-4 sm:px-5 lg:px-[30px] w-auto sm:w-[180px] lg:w-[224px] h-[48px] sm:h-[52px] lg:h-[56px] rounded-[30px] backdrop-blur-xl bg-[#FB9E9C]/50 text-[#191919CC] shadow-lg text-sm sm:text-base lg:text-[16px] whitespace-nowrap">
-            Fall outfit ideas
-          </button>
         </div>
 
         <div className="w-full flex items-center justify-center absolute top-1/2 -translate-y-1/2 z-30 px-4 sm:px-6">
