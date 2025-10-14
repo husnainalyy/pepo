@@ -1,8 +1,11 @@
+'use client';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, User } from 'lucide-react';
 import Link from 'next/link';
+import { useAuth } from '@/hooks/useAuth';
 
 const Header = () => {
+  const user = useAuth();
   return (
     <header className="fixed top-0 left-0 right-0 z-[1000]">
       <div className="p-4 sm:p-6 md:p-8 lg:p-[50px]">
@@ -17,20 +20,32 @@ const Header = () => {
             />
           </div>
           <div className="flex items-center gap-2">
-            <Link
-              href="/signup"
-              className="bg-[#F8AF43] px-4 sm:px-5 md:px-6 lg:px-8 h-[45px] rounded-[30px] font-normal font-inter-tight text-base sm:text-lg lg:text-[21px] flex items-center justify-center hover:bg-[#f7a730] transition-colors"
-            >
-              Sign up
-            </Link>
+            {!user ? (
+              <>
+                <Link
+                  href="/signup"
+                  className="bg-[#F8AF43] px-4 sm:px-5 md:px-6 lg:px-8 h-[45px] rounded-[30px] font-normal font-inter-tight text-base sm:text-lg lg:text-[21px] flex items-center justify-center hover:bg-[#f7a730] transition-colors"
+                >
+                  Sign up
+                </Link>
 
-            <Link
-              href="/signup"
-              className="bg-[#F8AF43] w-[45px] h-[45px] rounded-[30px] font-normal font-inter-tight flex items-center justify-center hover:bg-[#f7a730] transition-colors"
-              aria-label="Open"
-            >
-              <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />
-            </Link>
+                <Link
+                  href="/signup"
+                  className="bg-[#F8AF43] w-[45px] h-[45px] rounded-[30px] font-normal font-inter-tight flex items-center justify-center hover:bg-[#f7a730] transition-colors"
+                  aria-label="Open"
+                >
+                  <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                </Link>
+              </>
+            ) : (
+              <Link
+                href="/product-search"
+                className="bg-[#F8AF43] w-[45px] h-[45px] rounded-[30px] font-normal font-inter-tight flex items-center justify-center hover:bg-[#f7a730] transition-colors"
+                aria-label="Open"
+              >
+                <User className="w-5 h-5 sm:w-6 sm:h-6" />
+              </Link>
+            )}
           </div>
         </div>
       </div>
