@@ -1,6 +1,7 @@
 import { ProductService } from './productService';
 import { Product, SearchParams } from '@/types/product';
 import { RealtimeSearchIntegration } from './integrations/realtimeSearch';
+import { PromptOptimizationService } from './promptOptimizationService';
 
 export interface StreamingSearchResult {
   type: 'start' | 'api_progress' | 'products' | 'complete' | 'error';
@@ -14,10 +15,12 @@ export interface StreamingSearchResult {
 export class StreamingSearchService {
   private productService: ProductService;
   private realtimeSearch: RealtimeSearchIntegration;
+  private promptOptimizer: PromptOptimizationService;
 
   constructor() {
     this.productService = new ProductService();
     this.realtimeSearch = new RealtimeSearchIntegration();
+    this.promptOptimizer = new PromptOptimizationService();
   }
 
   /**
@@ -75,18 +78,43 @@ export class StreamingSearchService {
             console.error('Background fetch error:', error);
           });
 
-        // If deep search is enabled, also fetch from SerpAPI
+        // If deep search is enabled, also fetch from SerpAPI with optimization
         if (deepSearch) {
           yield {
             type: 'api_progress',
-            message: 'Searching Google Shopping...',
+            message: 'Optimizing search query with AI...',
+            source: 'prompt-optimization',
+          };
+
+          // Optimize the search query using OpenAI
+          const optimizationResult = await this.promptOptimizer.optimizeSearchQuery(params.query);
+          
+          let searchQuery = params.query;
+          if (optimizationResult.success && optimizationResult.data) {
+            searchQuery = optimizationResult.data.optimizedQuery;
+            
+            yield {
+              type: 'api_progress',
+              message: `Optimized query: "${optimizationResult.data.optimizedQuery}"`,
+              source: 'prompt-optimization',
+            };
+
+            console.log(`🔍 Query optimized: "${params.query}" → "${searchQuery}"`);
+          } else {
+            console.log(`⚠️ Query optimization failed, using original: ${optimizationResult.error}`);
+          }
+
+          yield {
+            type: 'api_progress',
+            message: 'Searching Google Shopping with optimized query...',
             source: 'serpapi',
           };
 
           const serpapiResult =
             await this.productService.serpapi.searchProducts(
-              params.query,
-              params.limit || 30
+              searchQuery,
+              params.limit || 30,
+              this.productService.openai
             );
 
           if (serpapiResult.success && serpapiResult.data) {
@@ -204,13 +232,44 @@ export class StreamingSearchService {
       if (deepSearch) {
         yield {
           type: 'api_progress',
-          message: 'Running deep search with Google Shopping...',
+          message: 'Optimizing search query with AI...',
+          source: 'prompt-optimization',
+        };
+
+        // Step 3a: Optimize the search query using OpenAI
+        const optimizationResult = await this.promptOptimizer.optimizeSearchQuery(params.query);
+        
+        let searchQuery = params.query;
+        let searchVariations: string[] = [params.query];
+
+        if (optimizationResult.success && optimizationResult.data) {
+          searchQuery = optimizationResult.data.optimizedQuery;
+          searchVariations = optimizationResult.data.keywords;
+          
+          yield {
+            type: 'api_progress',
+            message: `Optimized query: "${optimizationResult.data.optimizedQuery}"`,
+            source: 'prompt-optimization',
+          };
+
+          console.log(`🔍 Query optimized: "${params.query}" → "${searchQuery}"`);
+          console.log(`📝 Strategy: ${optimizationResult.data.searchStrategy}`);
+          console.log(`🏷️ Keywords: ${optimizationResult.data.keywords.join(', ')}`);
+        } else {
+          console.log(`⚠️ Query optimization failed, using original: ${optimizationResult.error}`);
+        }
+
+        yield {
+          type: 'api_progress',
+          message: 'Running deep search with optimized query...',
           source: 'serpapi',
         };
 
+        // Step 3b: Search with the optimized query
         const serpapiResult = await this.productService.serpapi.searchProducts(
-          params.query,
-          params.limit || 60
+          searchQuery,
+          params.limit || 60,
+          this.productService.openai
         );
 
         console.log(
@@ -235,6 +294,48 @@ export class StreamingSearchService {
           console.log(
             `❌ SerpAPI Deep Search failed: ${serpapiResult.error || 'Unknown error'}`
           );
+        }
+
+        // Step 3c: Try additional search variations for more comprehensive results
+        if (searchVariations.length > 1) {
+          yield {
+            type: 'api_progress',
+            message: 'Searching with additional keyword variations...',
+            source: 'serpapi-variations',
+          };
+
+          // Try the first 2 additional variations (to avoid too many API calls)
+          const additionalVariations = searchVariations.slice(1, 3);
+          
+          for (const variation of additionalVariations) {
+            try {
+              const variationResult = await this.productService.serpapi.searchProducts(
+                variation,
+                Math.floor((params.limit || 60) / 2), // Use half the limit for variations
+                this.productService.openai
+              );
+
+              if (variationResult.success && variationResult.data) {
+                const normalizedVariationProducts = this.productService.normalizeProducts(
+                  variationResult.data,
+                  'serpapi'
+                );
+                
+                console.log(
+                  `🛒 SerpAPI Variation "${variation}": ${normalizedVariationProducts.length} products`
+                );
+                
+                yield {
+                  type: 'products',
+                  source: 'serpapi-variations',
+                  products: normalizedVariationProducts,
+                  count: normalizedVariationProducts.length,
+                };
+              }
+            } catch (variationError) {
+              console.log(`⚠️ Variation search failed for "${variation}":`, variationError);
+            }
+          }
         }
       } else {
         console.log('🔍 Skipping SerpAPI - using realtime search only');

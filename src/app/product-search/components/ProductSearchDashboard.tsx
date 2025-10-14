@@ -49,6 +49,7 @@ export default function ProductSearchDashboard() {
   const [selectedSearchId, setSelectedSearchId] = useState<string | null>(null);
   const loadingMessages = [
     'Warming up the galaxy engines... ',
+    'Optimizing search with AI intelligence... ',
     'Scanning constellations for products... ',
     'Charting the shortest hyperspace route... ',
     'Assembling your universe of results... ',
@@ -208,7 +209,7 @@ export default function ProductSearchDashboard() {
     }
   };
 
-  const performSearch = async (searchQuery: string) => {
+  const performSearch = async (searchQuery: string, deep: boolean = false) => {
     setLoading(true);
     setHasSearched(true);
     setProducts([]);
@@ -274,7 +275,7 @@ export default function ProductSearchDashboard() {
           limit: 75,
           createNewChat: !chatId, // Only create new chat if no existing chatId
           chatId: chatId, // Use existing chatId if available
-          deepSearch: false,
+          deepSearch: deep,
         }),
         signal: controller.signal,
       });
@@ -713,10 +714,15 @@ export default function ProductSearchDashboard() {
 
                     <button
                       type="button"
+                      onClick={() => {
+                        if (query.trim()) {
+                          performSearch(query.trim(), true);
+                        }
+                      }}
                       className="flex items-center border border-gray-400 gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm transition-all"
                     >
                       <ToggleRight className="w-4 h-4" />
-                      Give deeper
+                      AI Deep search
                     </button>
                   </div>
 
@@ -807,10 +813,15 @@ export default function ProductSearchDashboard() {
 
                   <button
                     type="button"
+                    onClick={() => {
+                      if (query.trim()) {
+                        performSearch(query.trim(), true);
+                      }
+                    }}
                     className="flex items-center gap-2 px-4 sm:px-5 py-2 border border-black/50 rounded-full text-sm transition"
                   >
                     <ToggleRight className="w-4 h-4" />
-                    Dive deeper
+                    AI Deep search
                   </button>
                 </div>
               </form>
