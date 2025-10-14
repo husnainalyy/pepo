@@ -261,17 +261,16 @@ export default function ProductSphere({
       'realProducts.length:',
       realProducts.length
     );
+
     if (!active || realProducts.length === 0) {
       setProductItems([]);
       return;
     }
 
     const items: ProductItem[] = [];
-
-    // Use real products instead of mock data
     const productsToUse = realProducts.length > 0 ? realProducts : mockProducts;
 
-    // Add center product
+    // --- Center image ---
     if (productsToUse.length > 0) {
       items.push({
         data: productsToUse[0],
@@ -281,28 +280,37 @@ export default function ProductSphere({
       });
     }
 
+    // --- Circle layers setup ---
     const layers = [
-      { radius: 1.5, count: 4, scale: 1.0 },
-      { radius: 3, count: 8, scale: 0.95 },
-      { radius: 4, count: 12, scale: 0.9 },
-      { radius: 5, count: 20, scale: 0.85 },
-      { radius: 6, count: 22, scale: 0.8 },
-      { radius: 7, count: 24, scale: 0.75 },
-      { radius: 8, count: 28, scale: 0.7 },
-      { radius: 9, count: 32, scale: 0.65 },
+      { radius: 2, count: 6, scale: 1.0 },
+      { radius: 4, count: 10, scale: 0.95 },
+      { radius: 6, count: 14, scale: 0.9 },
+      { radius: 8, count: 18, scale: 0.85 },
+      { radius: 10, count: 22, scale: 0.8 },
+      { radius: 12, count: 26, scale: 0.75 },
+      { radius: 14, count: 30, scale: 0.7 },
     ];
 
-    let index = 1; // Start from 1 since we already added the first product
+    let index = 1;
     let delayCounter = 1;
 
+    // --- Circular positioning logic (updated) ---
     for (let layerIndex = 0; layerIndex < layers.length; layerIndex++) {
       const { radius, count, scale } = layers[layerIndex];
+      const angleOffset = (Math.PI / count) * (layerIndex % 2 === 0 ? 1 : 0.5); // offset to avoid alignment
+
       for (let i = 0; i < count; i++) {
         if (index >= productsToUse.length) break;
-        const angle = (i / count) * Math.PI * 2;
+
+        // Calculate angle around the circle
+        const angle = (i / count) * Math.PI * 2 + angleOffset;
+
+        // Create circular spacing with alternating vertical tilt (so not all lie flat)
+        const tilt = Math.sin(angle * 1.5) * 0.6; // small variation to avoid flat plane
+
         const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius;
-        const z = (Math.random() - 0.5) * 6;
+        const y = Math.sin(angle) * radius * 0.9; // slightly elliptical for balance
+        const z = Math.sin(angle + layerIndex) * radius * 0.15 + tilt; // depth effect
 
         items.push({
           data: productsToUse[index],
@@ -310,11 +318,12 @@ export default function ProductSphere({
           scale,
           delay: delayCounter++ * 0.25,
         });
+
         index++;
       }
     }
 
-    // Display all products immediately for better UX
+    // --- Keep your existing display logic ---
     console.log(
       'Setting productItems - total items:',
       items.length,
@@ -322,13 +331,9 @@ export default function ProductSphere({
     );
     setProductItems(items);
 
-    // If there are more than 30 products, show them gradually
     let timeout: NodeJS.Timeout | null = null;
     if (items.length > 30) {
-      // Start with first 30
       setProductItems(items.slice(0, 30));
-
-      // Gradually display remaining images with shorter delay for better UX
       timeout = setTimeout(() => {
         const remaining = items.slice(30);
         let newIndex = 0;
@@ -340,14 +345,12 @@ export default function ProductSphere({
             }
             return [...prev, remaining[newIndex++]];
           });
-        }, 100); // Faster animation for remaining products
-      }, 2000); // Start showing remaining products after 2 seconds
+        }, 100);
+      }, 2000);
     }
 
     return () => {
-      if (timeout) {
-        clearTimeout(timeout);
-      }
+      if (timeout) clearTimeout(timeout);
     };
   }, [active, realProducts]);
 
@@ -369,6 +372,7 @@ export default function ProductSphere({
     </group>
   );
 }
+
 
 interface ProductImageProps {
   product: Product;
