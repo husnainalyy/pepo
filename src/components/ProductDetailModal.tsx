@@ -46,13 +46,13 @@ export default function ProductDetailModal({
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           >
-            <div className="relative rounded-2xl w-full max-w-5xl bg-white rounded-2xl shadow-2xl  flex flex-col md:flex-row">
+            <div className="relative rounded-2xl w-full max-w-5xl bg-white shadow-2xl  flex flex-col md:flex-row">
               {/* Left: Image */}
               <div className="relative rounded-2xl md:w-1/2 w-full bg-gray-100 flex items-center justify-center">
                 <img
                   src={product.image || product.link}
                   alt={product.name}
-                  className="object-cover w-full rounded-2xl h-[250px] sm:h-[350px] md:h-[500px]"
+                  className="object-contain w-full rounded-2xl h-[250px] sm:h-[350px] md:h-[500px]"
                   onError={(e) => {
                     // Fallback to link if image fails to load
                     if (e.currentTarget.src !== product.link) {

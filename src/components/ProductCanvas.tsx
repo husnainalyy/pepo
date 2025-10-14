@@ -25,8 +25,6 @@ function TrackpadControls() {
     const handleWheel = (event: WheelEvent) => {
       // Check if it's a pinch zoom gesture (ctrlKey=true on most OS)
       const isPinch = event.ctrlKey;
-      console.log(isPinch)
-
       if (isPinch) {
         // Pinch zoom (faster, smoother)
         event.preventDefault();

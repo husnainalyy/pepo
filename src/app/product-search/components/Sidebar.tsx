@@ -282,12 +282,12 @@ export default function Sidebar({
               )}
             </div>
 
-            <div className="p-4 flex items-center gap-0">
+            <div className="p-4 flex items-center gap-0 border-t-2">
               <button
                 onClick={handleLogout}
                 className="px-5 py-2 rounded-full border border-white/50 text-sm text-gray-800 transition"
               >
-                Logout
+                Logoutsads
               </button>
               <button
                 onClick={handleAvatarClick}

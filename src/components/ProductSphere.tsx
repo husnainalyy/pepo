@@ -49,7 +49,7 @@ const getWebsiteName = (url: string): string => {
     // Capitalize first letter
     name = name.charAt(0).toUpperCase() + name.slice(1);
 
-    // ✅ Truncate if too long
+    //  Truncate if too long
     const maxLength = 10; // adjust as needed for your layout
     if (name.length > maxLength) {
       name = name.slice(0, maxLength - 3) + "...";
@@ -400,6 +400,7 @@ function ProductImage({
   const [visible, setVisible] = useState(false);
   const [opacity, setOpacity] = useState(0);
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
+  const [loading, setLoading] = useState(true);
 
   // Load image texture
   useEffect(() => {
@@ -408,10 +409,6 @@ function ProductImage({
       product.image ||
       product.link ||
       `https://picsum.photos/300/400?random=${Math.random()}`;
-
-    if (!imageUrl || typeof imageUrl !== "string") {
-      imageUrl = `https://picsum.photos/300/400?random=${Math.random()}`;
-    }
 
     const proxyUrl = imageUrl.startsWith("http")
       ? `/api/image-proxy?url=${encodeURIComponent(imageUrl)}`
@@ -424,37 +421,58 @@ function ProductImage({
         tex.wrapS = THREE.ClampToEdgeWrapping;
         tex.wrapT = THREE.ClampToEdgeWrapping;
         setTexture(tex);
+        setLoading(false);
       },
       undefined,
       () => {
-        loader.load(`https://picsum.photos/300/400?random=${Math.random()}`, setTexture);
+        loader.load(`https://picsum.photos/300/400?random=${Math.random()}`, (tex) => {
+          setTexture(tex);
+          setLoading(false);
+        });
       }
     );
   }, [product.image, product.link]);
 
-  //   Delayed appearance
+  // Delay appearance
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), delay * 1000);
     return () => clearTimeout(timer);
   }, [delay]);
 
-  //   Fade in image opacity smoothly
+  // Fade in smooth
   useFrame(() => {
     if (!meshRef.current || !visible) return;
     setOpacity((prev) => Math.min(prev + 0.05, 1));
     (meshRef.current.material as THREE.MeshBasicMaterial).opacity = opacity;
   });
 
-  //   Smooth hover animation
+  // Hover scale
   const spring = useSpring({
-    scaleAnim: isHovered ? 1.2 : 1, // larger hover scale
+    scaleAnim: isHovered ? 1.2 : 1,
     config: { tension: 180, friction: 20 },
   });
 
   const imageWidth = 1.2;
   const imageHeight = 1.3;
 
-  if (!visible || !texture) return null;
+  // 🌟 Shimmer Effect Mesh
+  const Shimmer = () => {
+    const shimmerRef = useRef<THREE.Mesh>(null);
+
+    useFrame(({ clock }) => {
+      if (!shimmerRef.current) return;
+      const material = shimmerRef.current.material as THREE.MeshBasicMaterial;
+      // Pulse between 0.5–0.9 opacity
+      material.opacity = 0.5 + Math.sin(clock.getElapsedTime() * 3) * 0.2;
+    });
+
+    return (
+      <mesh ref={shimmerRef}>
+        <planeGeometry args={[imageWidth, imageHeight]} />
+        <meshBasicMaterial color="#e0e0e0" transparent opacity={0.6} />
+      </mesh>
+    );
+  };
 
   return (
     <a.group
@@ -465,26 +483,30 @@ function ProductImage({
       onClick={onClick}
       scale={spring.scaleAnim.to((s) => [s * scale, s * scale, s * scale])}
     >
-      {/* Main Image */}
-      <mesh ref={meshRef}>
-        <planeGeometry args={[imageWidth, imageHeight]} />
-        <meshBasicMaterial
-          map={texture}
-          toneMapped={false}
-          transparent
-          opacity={opacity}
-        />
-      </mesh>
+      {/* Show shimmer while loading */}
+      {(!texture || loading) && <Shimmer />}
 
-      {/* Background highlight on hover */}
-      {isHovered && (
+      {/* Once loaded, show the real image */}
+      {texture && visible && (
+        <mesh ref={meshRef}>
+          <planeGeometry args={[imageWidth, imageHeight]} />
+          <meshBasicMaterial
+            map={texture}
+            toneMapped={false}
+            transparent
+            opacity={opacity}
+          />
+        </mesh>
+      )}
+
+      {/* Hover overlay (unchanged) */}
+      {isHovered && visible && (
         <>
           <a.mesh position={[0, -0.3, -0.01]}>
             <planeGeometry args={[imageWidth + 0.2, imageHeight + 0.7]} />
             <meshBasicMaterial color="#FFFFFF" toneMapped={false} />
           </a.mesh>
 
-          {/* Rounded border */}
           <a.mesh position={[0, -0.3, -0.005]}>
             <planeGeometry args={[imageWidth + 0.2, imageHeight + 0.5]} />
             <meshBasicMaterial
@@ -498,7 +520,6 @@ function ProductImage({
           {/* Product Details */}
           <Suspense fallback={null}>
             <group position={[-0.15, -0.5, 0.05]}>
-              {/* Price */}
               <Text
                 position={[-imageWidth / 2 + 0.2, -0.3, 0.05]}
                 fontSize={0.2}
@@ -510,13 +531,11 @@ function ProductImage({
                 ${product.price || "0.00"}
               </Text>
 
-              {/* Favicon */}
               <FaviconImage
                 url={product.link || ""}
                 position={[-imageWidth / 2 + 0.3, -0.55, 0.05]}
               />
 
-              {/* Website link */}
               <Text
                 position={[imageWidth / 2 + 0.1, -0.55, 0.05]}
                 fontSize={0.16}
@@ -531,7 +550,7 @@ function ProductImage({
         </>
       )}
 
-      {/*   Transparent hitbox to prevent flicker when moving mouse between elements */}
+      {/* Transparent hitbox */}
       {isHovered && (
         <mesh position={[0, -0.3, 0]} onPointerOver={onHover}>
           <planeGeometry args={[imageWidth + 0.4, imageHeight + 0.8]} />
