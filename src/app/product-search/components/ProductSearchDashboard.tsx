@@ -217,10 +217,14 @@ export default function ProductSearchDashboard() {
   const performSearch = async (searchQuery: string, deep?: boolean) => {
     // Use the switch state if deep parameter is not explicitly provided
     const useDeepSearch = deep !== undefined ? deep : deepSearchEnabled;
-    console.log(`🔄 performSearch called with query: "${searchQuery}", deepSearchEnabled: ${deepSearchEnabled}, current loading: ${loading}`);
+    console.log(
+      `🔄 performSearch called with query: "${searchQuery}", deepSearchEnabled: ${deepSearchEnabled}, current loading: ${loading}`
+    );
     setLoading(true);
     loadingRef.current = true;
-    console.log(`🔄 setLoading(true) called, loadingRef.current: ${loadingRef.current}`);
+    console.log(
+      `🔄 setLoading(true) called, loadingRef.current: ${loadingRef.current}`
+    );
     setHasSearched(true);
     setProducts([]);
     setSelectedProduct(null);
@@ -275,8 +279,12 @@ export default function ProductSearchDashboard() {
         })
         .catch(() => {});
 
-      console.log(`🚀 Starting search with deepSearchEnabled: ${deepSearchEnabled}`);
-      console.log(`🚀 Before fetch - loadingRef.current: ${loadingRef.current}`);
+      console.log(
+        `🚀 Starting search with deepSearchEnabled: ${deepSearchEnabled}`
+      );
+      console.log(
+        `🚀 Before fetch - loadingRef.current: ${loadingRef.current}`
+      );
       const response = await fetch('/api/products/search-stream', {
         method: 'POST',
         headers: {
@@ -312,7 +320,9 @@ export default function ProductSearchDashboard() {
       let currentSearchId: string | null = null;
       let buffer = '';
       console.log(`📡 Starting to read streaming response`);
-      console.log(`📡 Initial loading state: ${loading}, loadingRef: ${loadingRef.current}`);
+      console.log(
+        `📡 Initial loading state: ${loading}, loadingRef: ${loadingRef.current}`
+      );
 
       while (true) {
         const { done, value } = await reader.read();
@@ -338,37 +348,58 @@ export default function ProductSearchDashboard() {
               console.log(`📡 JSON string:`, jsonStr);
               if (jsonStr) {
                 const data = JSON.parse(jsonStr);
-                console.log(`📡 Received streaming data:`, data.type, data.source || 'unknown');
+                console.log(
+                  `📡 Received streaming data:`,
+                  data.type,
+                  data.source || 'unknown'
+                );
 
                 if (data.type === 'products' && data.products) {
                   // Accumulate products from different sources instead of replacing
-                  console.log(`📦 Received ${data.products.length} products from ${data.source || 'unknown'}`);
+                  console.log(
+                    `📦 Received ${data.products.length} products from ${data.source || 'unknown'}`
+                  );
                   console.log(`📦 First product sample:`, data.products[0]);
-                  
-                  setProducts(prevProducts => {
-                    const newProducts = data.products.filter((newProduct: any) => 
-                      !prevProducts.some((existingProduct: any) => 
-                        existingProduct.link === newProduct.link || 
-                        existingProduct.name === newProduct.name
-                      )
+
+                  setProducts((prevProducts) => {
+                    const newProducts = data.products.filter(
+                      (newProduct: any) =>
+                        !prevProducts.some(
+                          (existingProduct: any) =>
+                            existingProduct.link === newProduct.link ||
+                            existingProduct.name === newProduct.name
+                        )
                     );
-                    
+
                     const allProducts = [...prevProducts, ...newProducts];
-                    console.log(`📦 Added ${newProducts.length} new products from ${data.source || 'unknown'}. Total: ${allProducts.length}`);
-                    console.log(`📦 Setting products state to:`, allProducts.length, 'products');
-                    console.log(`📦 First few products:`, allProducts.slice(0, 3));
+                    console.log(
+                      `📦 Added ${newProducts.length} new products from ${data.source || 'unknown'}. Total: ${allProducts.length}`
+                    );
+                    console.log(
+                      `📦 Setting products state to:`,
+                      allProducts.length,
+                      'products'
+                    );
+                    console.log(
+                      `📦 First few products:`,
+                      allProducts.slice(0, 3)
+                    );
                     return allProducts;
                   });
-                  
+
                   // Stop loading as soon as we get the first batch of products
-                  console.log(`🔍 Checking loading state: data.products.length=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`);
+                  console.log(
+                    `🔍 Checking loading state: data.products.length=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`
+                  );
                   if (data.products.length > 0 && loadingRef.current) {
                     console.log(`🛑 Stopping loading - products received!`);
                     setLoading(false);
-      loadingRef.current = false;
+                    loadingRef.current = false;
                     loadingRef.current = false;
                   } else {
-                    console.log(`⏸️ Not stopping loading: products=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`);
+                    console.log(
+                      `⏸️ Not stopping loading: products=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`
+                    );
                   }
                 }
 
@@ -447,37 +478,58 @@ export default function ProductSearchDashboard() {
               const jsonStr = line.slice(6).trim();
               if (jsonStr) {
                 const data = JSON.parse(jsonStr);
-                console.log(`📡 Received final streaming data:`, data.type, data.source || 'unknown');
+                console.log(
+                  `📡 Received final streaming data:`,
+                  data.type,
+                  data.source || 'unknown'
+                );
 
                 if (data.type === 'products' && data.products) {
                   // Accumulate products from different sources instead of replacing
-                  console.log(`📦 Received ${data.products.length} products from ${data.source || 'unknown'}`);
+                  console.log(
+                    `📦 Received ${data.products.length} products from ${data.source || 'unknown'}`
+                  );
                   console.log(`📦 First product sample:`, data.products[0]);
-                  
-                  setProducts(prevProducts => {
-                    const newProducts = data.products.filter((newProduct: any) => 
-                      !prevProducts.some((existingProduct: any) => 
-                        existingProduct.link === newProduct.link || 
-                        existingProduct.name === newProduct.name
-                      )
+
+                  setProducts((prevProducts) => {
+                    const newProducts = data.products.filter(
+                      (newProduct: any) =>
+                        !prevProducts.some(
+                          (existingProduct: any) =>
+                            existingProduct.link === newProduct.link ||
+                            existingProduct.name === newProduct.name
+                        )
                     );
-                    
+
                     const allProducts = [...prevProducts, ...newProducts];
-                    console.log(`📦 Added ${newProducts.length} new products from ${data.source || 'unknown'}. Total: ${allProducts.length}`);
-                    console.log(`📦 Setting products state to:`, allProducts.length, 'products');
-                    console.log(`📦 First few products:`, allProducts.slice(0, 3));
+                    console.log(
+                      `📦 Added ${newProducts.length} new products from ${data.source || 'unknown'}. Total: ${allProducts.length}`
+                    );
+                    console.log(
+                      `📦 Setting products state to:`,
+                      allProducts.length,
+                      'products'
+                    );
+                    console.log(
+                      `📦 First few products:`,
+                      allProducts.slice(0, 3)
+                    );
                     return allProducts;
                   });
-                  
+
                   // Stop loading as soon as we get the first batch of products
-                  console.log(`🔍 Checking loading state: data.products.length=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`);
+                  console.log(
+                    `🔍 Checking loading state: data.products.length=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`
+                  );
                   if (data.products.length > 0 && loadingRef.current) {
                     console.log(`🛑 Stopping loading - products received!`);
                     setLoading(false);
-      loadingRef.current = false;
+                    loadingRef.current = false;
                     loadingRef.current = false;
                   } else {
-                    console.log(`⏸️ Not stopping loading: products=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`);
+                    console.log(
+                      `⏸️ Not stopping loading: products=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`
+                    );
                   }
                 }
 

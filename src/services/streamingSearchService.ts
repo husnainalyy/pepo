@@ -221,7 +221,9 @@ export class StreamingSearchService {
         console.log(
           `🔍 Real-Time Search Normalized: ${normalizedProducts.length} products`
         );
-        console.log(`🚀 YIELDING real-time products to frontend: ${normalizedProducts.length} products`);
+        console.log(
+          `🚀 YIELDING real-time products to frontend: ${normalizedProducts.length} products`
+        );
         yield {
           type: 'products',
           source: 'realtime-search',
@@ -245,7 +247,7 @@ export class StreamingSearchService {
 
         // Step 3a: Try to optimize the search query using OpenAI (with timeout)
         let searchQuery = params.query;
-        
+
         try {
           yield {
             type: 'api_progress',
@@ -253,9 +255,11 @@ export class StreamingSearchService {
             source: 'prompt-optimization',
           };
 
-          console.log(`🤖 Starting AI optimization for query: "${params.query}"`);
+          console.log(
+            `🤖 Starting AI optimization for query: "${params.query}"`
+          );
           const optimizationStartTime = Date.now();
-          
+
           const optimizationResult =
             await this.promptOptimizer.optimizeSearchQuery(params.query);
 
@@ -274,7 +278,9 @@ export class StreamingSearchService {
             console.log(
               `🔍 Query optimized: "${params.query}" → "${searchQuery}"`
             );
-            console.log(`📝 Strategy: ${optimizationResult.data.searchStrategy}`);
+            console.log(
+              `📝 Strategy: ${optimizationResult.data.searchStrategy}`
+            );
             console.log(
               `🏷️ Keywords: ${optimizationResult.data.keywords.join(', ')}`
             );
@@ -284,7 +290,9 @@ export class StreamingSearchService {
             );
           }
         } catch (optimizationError) {
-          console.log(`⚠️ AI optimization timed out or failed, using original query: ${optimizationError}`);
+          console.log(
+            `⚠️ AI optimization timed out or failed, using original query: ${optimizationError}`
+          );
           yield {
             type: 'api_progress',
             message: 'Using original query (AI optimization skipped)...',
@@ -301,7 +309,7 @@ export class StreamingSearchService {
         // Step 3b: Search with the optimized query
         console.log(`🛒 Starting SerpAPI search with query: "${searchQuery}"`);
         const serpapiStartTime = Date.now();
-        
+
         const serpapiResult = await this.productService.serpapi.searchProducts(
           searchQuery,
           100, // Maximum results for single search
@@ -315,9 +323,11 @@ export class StreamingSearchService {
         );
 
         if (serpapiResult.success && serpapiResult.data) {
-          console.log(`🛒 SerpAPI raw data length: ${serpapiResult.data.length}`);
+          console.log(
+            `🛒 SerpAPI raw data length: ${serpapiResult.data.length}`
+          );
           console.log(`🛒 First product sample:`, serpapiResult.data[0]);
-          
+
           const normalizedProducts = this.productService.normalizeProducts(
             serpapiResult.data,
             'serpapi'
@@ -326,8 +336,10 @@ export class StreamingSearchService {
             `🛒 SerpAPI Deep Search Normalized: ${normalizedProducts.length} products`
           );
           console.log(`🛒 First normalized product:`, normalizedProducts[0]);
-          console.log(`🚀 YIELDING SerpAPI products to frontend: ${normalizedProducts.length} products`);
-          
+          console.log(
+            `🚀 YIELDING SerpAPI products to frontend: ${normalizedProducts.length} products`
+          );
+
           yield {
             type: 'products',
             source: 'serpapi',
@@ -341,7 +353,6 @@ export class StreamingSearchService {
           );
           console.log(`❌ SerpAPI result object:`, serpapiResult);
         }
-
       } else {
         console.log('🔍 Skipping SerpAPI - using realtime search only');
       }

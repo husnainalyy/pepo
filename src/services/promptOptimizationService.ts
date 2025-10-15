@@ -25,18 +25,22 @@ export class PromptOptimizationService {
     try {
       console.log(`🤖 OpenAI optimization starting for: "${query}"`);
       const startTime = Date.now();
-      
+
       // Add timeout to prevent hanging
       const timeoutPromise = new Promise((_, reject) => {
-        setTimeout(() => reject(new Error('OpenAI optimization timeout')), 10000); // 10 second timeout
+        setTimeout(
+          () => reject(new Error('OpenAI optimization timeout')),
+          10000
+        ); // 10 second timeout
       });
-      
-      const optimizationPromise = this.openai['openai'].chat.completions.create({
-        model: 'gpt-4o',
-        messages: [
-          {
-            role: 'system',
-            content: `You are a product search optimization expert. Transform user queries into effective search terms for maximum product discovery.
+
+      const optimizationPromise = this.openai['openai'].chat.completions.create(
+        {
+          model: 'gpt-4o',
+          messages: [
+            {
+              role: 'system',
+              content: `You are a product search optimization expert. Transform user queries into effective search terms for maximum product discovery.
 
 OUTPUT FORMAT (JSON only):
 {
@@ -48,17 +52,21 @@ OUTPUT FORMAT (JSON only):
 }
 
 Return ONLY the JSON object.`,
-          },
-          {
-            role: 'user',
-            content: `Optimize this search query to find the maximum number of relevant products: "${query}"`,
-          },
-        ],
-        temperature: 0.3,
-        max_tokens: 500,
-      });
-      
-      const response = await Promise.race([optimizationPromise, timeoutPromise]) as any;
+            },
+            {
+              role: 'user',
+              content: `Optimize this search query to find the maximum number of relevant products: "${query}"`,
+            },
+          ],
+          temperature: 0.3,
+          max_tokens: 500,
+        }
+      );
+
+      const response = (await Promise.race([
+        optimizationPromise,
+        timeoutPromise,
+      ])) as any;
 
       const content = response.choices[0]?.message?.content;
       if (!content) {
@@ -96,7 +104,9 @@ Return ONLY the JSON object.`,
         };
 
         const endTime = Date.now();
-        console.log(`⏱️ OpenAI optimization completed in ${endTime - startTime}ms`);
+        console.log(
+          `⏱️ OpenAI optimization completed in ${endTime - startTime}ms`
+        );
         console.log(
           `🔍 Query optimized: "${query}" → "${optimizedQuery.optimizedQuery}"`
         );
