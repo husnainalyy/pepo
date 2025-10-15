@@ -12,12 +12,12 @@ const GalaxySection = () => {
         <Image
           src={topGradient}
           alt="pink gradient"
-          className="absolute top-0 right-0 pointer-events-none w-full sm:w-auto"
+          className="absolute z-0 top-0 right-0 pointer-events-none w-full sm:w-auto"
         />
         <Image
           src={bottomGradient}
           alt="blue gradient"
-          className="absolute bottom-[-100px] sm:bottom-[-150px] lg:bottom-[-200px] left-0 pointer-events-none z-40 w-full sm:w-auto"
+          className="absolute bottom-[-100px] sm:bottom-[-150px] lg:bottom-[-200px] left-0 pointer-events-none z-0 w-full sm:w-auto"
         />
 
         <div className="hidden md:block">
@@ -28,15 +28,15 @@ const GalaxySection = () => {
           />
         </div>
 
-        <div className="hidden md:block">
+        <div className="block">
           <Image
             src={rightImages}
             alt="right galaxy"
-            className="absolute bottom-0 right-0 w-[40%] sm:w-[35%] lg:w-1/3 max-w-[420px] z-10 pointer-events-none"
+            className="absolute bottom-0 right-0 max-w-[420px] z-10 pointer-events-none"
           />
         </div>
 
-        <div className="w-full flex items-center justify-center absolute top-1/2 -translate-y-1/2 z-30 px-4 sm:px-6">
+        <div className="w-full flex items-center top-1/3 md:justify-center absolute md:top-1/2 -translate-y-1/2 z-30 px-4 sm:px-6">
           <div className="text-center max-w-[1000px]">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[70px] xl:text-[90px] leading-[0.9] text-[#000] px-4">
               Create a galaxy for
