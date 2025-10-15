@@ -61,13 +61,13 @@ const HowItWorks = () => {
   return (
     <div
       ref={containerRef}
-      className="relative p-4 sm:p-8 lg:p-24"
+      className="relative p-0 sm:p-8 lg:p-24 -mt-8 sm:mt-0"
       style={{ height: '400vh' }}
     >
-      <div className="my-8 mt-24 sm:my-12 sm:mt-48 lg:my-16 lg:mt-48 sticky top-0 h-screen flex items-center">
-        <section className="w-full px-2 sm:px-4 md:px-8 lg:px-[50px] font-inter-tight">
+      <div className="lg:my-16 lg:mt-48 sticky top-0 h-screen flex items-center">
+        <section className="w-full px-4 sm:px-4 md:px-8 lg:px-[50px] font-inter-tight">
           {/* Mobile Layout - One step at a time */}
-          <div className="lg:hidden flex flex-col gap-6">
+          <div className="lg:hidden flex flex-col gap-2">
             {/* Header for mobile */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -80,7 +80,7 @@ const HowItWorks = () => {
                   works
                 </span>
               </h2>
-              <p className="text-text-muted font-normal mt-2 text-sm sm:text-base">
+              <p className="text-text-muted font-normal mt-1 text-sm sm:text-base">
                 No more endless scrolling
                 <span className="text-text-primary">
                   {' '}
@@ -90,7 +90,7 @@ const HowItWorks = () => {
             </motion.div>
 
             {/* Active Step */}
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-3">
               {/* Left: Number and Line */}
               <div className="flex flex-col items-center">
                 <motion.div
@@ -103,7 +103,7 @@ const HowItWorks = () => {
                   {activeStep.number}
                 </motion.div>
                 <div
-                  className="w-[3px] mt-3"
+                  className="w-[3px] mt-2"
                   style={{
                     height: 200,
                     background: 'rgba(0,0,0,0.8)',
@@ -112,7 +112,7 @@ const HowItWorks = () => {
               </div>
 
               {/* Right: Image and Description */}
-              <div className="flex-1 flex flex-col gap-4">
+              <div className="flex-1 flex flex-col gap-2">
                 <motion.img
                   key={activeStep.image.src}
                   initial={{ opacity: 0, y: 20 }}
