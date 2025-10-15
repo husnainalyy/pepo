@@ -129,6 +129,7 @@ export async function POST(request: NextRequest) {
             deepSearch
           )) {
             // Send result to frontend
+            console.log(`📤 Sending to frontend:`, result.type, result.source || 'unknown', result.products?.length || 0, 'products');
             controller.enqueue(
               new TextEncoder().encode(`data: ${JSON.stringify(result)}\n\n`)
             );

@@ -10,6 +10,7 @@ import {
   MapPin,
   X,
 } from 'lucide-react';
+import { Switch } from '../../../components/ui/switch';
 import ProductCanvas from '../../../components/ProductCanvas';
 import Sidebar from './Sidebar';
 import ProductDetailModal from '../../../components/ProductDetailModal';
@@ -37,6 +38,7 @@ export default function ProductSearchDashboard() {
   const [query, setQuery] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
   const [loading, setLoading] = useState(false);
+  const loadingRef = useRef(false);
   const [relatedTerms, setRelatedTerms] = useState<string[]>([]);
   const [visibleTerms, setVisibleTerms] = useState<string[]>([]);
   const rotatePosRef = useRef(0);
@@ -47,6 +49,7 @@ export default function ProductSearchDashboard() {
   const [searchId, setSearchId] = useState<string | null>(null);
   const [currentChatSearches, setCurrentChatSearches] = useState<any[]>([]);
   const [selectedSearchId, setSelectedSearchId] = useState<string | null>(null);
+  const [deepSearchEnabled, setDeepSearchEnabled] = useState(false);
   const loadingMessages = [
     'Warming up the galaxy engines... ',
     'Optimizing search with AI intelligence... ',
@@ -176,6 +179,7 @@ export default function ProductSearchDashboard() {
 
     try {
       setLoading(true);
+      loadingRef.current = true;
       console.log('Fetching products for searchId:', searchId);
 
       const response = await fetch(`/api/chats/${chatId}/searches/${searchId}`);
@@ -199,6 +203,7 @@ export default function ProductSearchDashboard() {
       console.error('Error fetching search products:', error);
     } finally {
       setLoading(false);
+      loadingRef.current = false;
     }
   };
 
@@ -209,8 +214,13 @@ export default function ProductSearchDashboard() {
     }
   };
 
-  const performSearch = async (searchQuery: string, deep: boolean = false) => {
+  const performSearch = async (searchQuery: string, deep?: boolean) => {
+    // Use the switch state if deep parameter is not explicitly provided
+    const useDeepSearch = deep !== undefined ? deep : deepSearchEnabled;
+    console.log(`🔄 performSearch called with query: "${searchQuery}", deepSearchEnabled: ${deepSearchEnabled}, current loading: ${loading}`);
     setLoading(true);
+    loadingRef.current = true;
+    console.log(`🔄 setLoading(true) called, loadingRef.current: ${loadingRef.current}`);
     setHasSearched(true);
     setProducts([]);
     setSelectedProduct(null);
@@ -265,6 +275,8 @@ export default function ProductSearchDashboard() {
         })
         .catch(() => {});
 
+      console.log(`🚀 Starting search with deepSearchEnabled: ${deepSearchEnabled}`);
+      console.log(`🚀 Before fetch - loadingRef.current: ${loadingRef.current}`);
       const response = await fetch('/api/products/search-stream', {
         method: 'POST',
         headers: {
@@ -275,10 +287,12 @@ export default function ProductSearchDashboard() {
           limit: 75,
           createNewChat: !chatId, // Only create new chat if no existing chatId
           chatId: chatId, // Use existing chatId if available
-          deepSearch: deep,
+          deepSearch: deepSearchEnabled,
         }),
         signal: controller.signal,
       });
+      console.log(`📡 Response status: ${response.status}`);
+      console.log(`📡 After fetch - loadingRef.current: ${loadingRef.current}`);
 
       clearTimeout(timeoutId);
 
@@ -287,6 +301,7 @@ export default function ProductSearchDashboard() {
       }
 
       // Handle streaming response
+      console.log(`📡 Setting up streaming response reader`);
       const reader = response.body?.getReader();
       if (!reader) {
         throw new Error('No response body');
@@ -295,14 +310,19 @@ export default function ProductSearchDashboard() {
       const decoder = new TextDecoder();
       let currentChatId: string | null = null;
       let currentSearchId: string | null = null;
-      let currentProducts: any[] = [];
       let buffer = '';
+      console.log(`📡 Starting to read streaming response`);
+      console.log(`📡 Initial loading state: ${loading}, loadingRef: ${loadingRef.current}`);
 
       while (true) {
         const { done, value } = await reader.read();
-        if (done) break;
+        if (done) {
+          console.log(`📡 Streaming response completed`);
+          break;
+        }
 
         const chunk = decoder.decode(value, { stream: true });
+        console.log(`📡 Received chunk: ${chunk.length} characters`);
         buffer += chunk;
 
         // Process complete lines
@@ -311,16 +331,45 @@ export default function ProductSearchDashboard() {
         buffer = lines.pop() || '';
 
         for (const line of lines) {
+          console.log(`📡 Processing line:`, line);
           if (line.startsWith('data: ')) {
             try {
               const jsonStr = line.slice(6).trim();
+              console.log(`📡 JSON string:`, jsonStr);
               if (jsonStr) {
                 const data = JSON.parse(jsonStr);
+                console.log(`📡 Received streaming data:`, data.type, data.source || 'unknown');
 
                 if (data.type === 'products' && data.products) {
-                  // For each new search, replace products instead of accumulating
-                  currentProducts = data.products;
-                  setProducts(data.products);
+                  // Accumulate products from different sources instead of replacing
+                  console.log(`📦 Received ${data.products.length} products from ${data.source || 'unknown'}`);
+                  console.log(`📦 First product sample:`, data.products[0]);
+                  
+                  setProducts(prevProducts => {
+                    const newProducts = data.products.filter((newProduct: any) => 
+                      !prevProducts.some((existingProduct: any) => 
+                        existingProduct.link === newProduct.link || 
+                        existingProduct.name === newProduct.name
+                      )
+                    );
+                    
+                    const allProducts = [...prevProducts, ...newProducts];
+                    console.log(`📦 Added ${newProducts.length} new products from ${data.source || 'unknown'}. Total: ${allProducts.length}`);
+                    console.log(`📦 Setting products state to:`, allProducts.length, 'products');
+                    console.log(`📦 First few products:`, allProducts.slice(0, 3));
+                    return allProducts;
+                  });
+                  
+                  // Stop loading as soon as we get the first batch of products
+                  console.log(`🔍 Checking loading state: data.products.length=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`);
+                  if (data.products.length > 0 && loadingRef.current) {
+                    console.log(`🛑 Stopping loading - products received!`);
+                    setLoading(false);
+      loadingRef.current = false;
+                    loadingRef.current = false;
+                  } else {
+                    console.log(`⏸️ Not stopping loading: products=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`);
+                  }
                 }
 
                 if (data.type === 'chat_created' && data.chatId) {
@@ -364,7 +413,7 @@ export default function ProductSearchDashboard() {
                         ? {
                             ...search,
                             _id: data.searchId,
-                            productCount: currentProducts.length,
+                            productCount: products.length,
                             searchTime: Date.now() - searchStartTime,
                           }
                         : search
@@ -398,11 +447,38 @@ export default function ProductSearchDashboard() {
               const jsonStr = line.slice(6).trim();
               if (jsonStr) {
                 const data = JSON.parse(jsonStr);
+                console.log(`📡 Received final streaming data:`, data.type, data.source || 'unknown');
 
                 if (data.type === 'products' && data.products) {
-                  // For each new search, replace products instead of accumulating
-                  currentProducts = data.products;
-                  setProducts(data.products);
+                  // Accumulate products from different sources instead of replacing
+                  console.log(`📦 Received ${data.products.length} products from ${data.source || 'unknown'}`);
+                  console.log(`📦 First product sample:`, data.products[0]);
+                  
+                  setProducts(prevProducts => {
+                    const newProducts = data.products.filter((newProduct: any) => 
+                      !prevProducts.some((existingProduct: any) => 
+                        existingProduct.link === newProduct.link || 
+                        existingProduct.name === newProduct.name
+                      )
+                    );
+                    
+                    const allProducts = [...prevProducts, ...newProducts];
+                    console.log(`📦 Added ${newProducts.length} new products from ${data.source || 'unknown'}. Total: ${allProducts.length}`);
+                    console.log(`📦 Setting products state to:`, allProducts.length, 'products');
+                    console.log(`📦 First few products:`, allProducts.slice(0, 3));
+                    return allProducts;
+                  });
+                  
+                  // Stop loading as soon as we get the first batch of products
+                  console.log(`🔍 Checking loading state: data.products.length=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`);
+                  if (data.products.length > 0 && loadingRef.current) {
+                    console.log(`🛑 Stopping loading - products received!`);
+                    setLoading(false);
+      loadingRef.current = false;
+                    loadingRef.current = false;
+                  } else {
+                    console.log(`⏸️ Not stopping loading: products=${data.products.length}, loading=${loading}, loadingRef=${loadingRef.current}`);
+                  }
                 }
 
                 if (data.type === 'chat_created' && data.chatId) {
@@ -446,7 +522,7 @@ export default function ProductSearchDashboard() {
                         ? {
                             ...search,
                             _id: data.searchId,
-                            productCount: currentProducts.length,
+                            productCount: products.length,
                             searchTime: Date.now() - searchStartTime,
                           }
                         : search
@@ -486,6 +562,7 @@ export default function ProductSearchDashboard() {
       }
     } finally {
       setLoading(false);
+      loadingRef.current = false;
     }
   };
 
@@ -508,6 +585,11 @@ export default function ProductSearchDashboard() {
     }
   }, [products]);
 
+  // Debug: Log loading state changes
+  useEffect(() => {
+    console.log('🔄 Loading state changed to:', loading);
+  }, [loading]);
+
   const handleCreateNew = () => {
     setHasSearched(false);
     setQuery('');
@@ -517,6 +599,7 @@ export default function ProductSearchDashboard() {
     setSearchId(null);
     setSelectedSearchId(null);
     setCurrentChatSearches([]);
+    setDeepSearchEnabled(false);
 
     // Focus the input field
     setTimeout(() => {
@@ -712,18 +795,15 @@ export default function ProductSearchDashboard() {
                       Add image
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (query.trim()) {
-                          performSearch(query.trim(), true);
-                        }
-                      }}
-                      className="flex items-center border border-gray-400 gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm transition-all"
-                    >
+                    <div className="flex items-center gap-2 px-4 sm:px-5 py-2.5 border border-gray-400 rounded-full text-sm">
                       <ToggleRight className="w-4 h-4" />
-                      AI Deep search
-                    </button>
+                      <span>AI Deep search</span>
+                      <Switch
+                        checked={deepSearchEnabled}
+                        onCheckedChange={setDeepSearchEnabled}
+                        className="ml-2"
+                      />
+                    </div>
                   </div>
 
                   {/* Loading Spinner */}
@@ -811,18 +891,15 @@ export default function ProductSearchDashboard() {
                     Add image
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (query.trim()) {
-                        performSearch(query.trim(), true);
-                      }
-                    }}
-                    className="flex items-center gap-2 px-4 sm:px-5 py-2 border border-black/50 rounded-full text-sm transition"
-                  >
+                  <div className="flex items-center gap-2 px-4 sm:px-5 py-2 border border-black/50 rounded-full text-sm">
                     <ToggleRight className="w-4 h-4" />
-                    AI Deep search
-                  </button>
+                    <span>AI Deep search</span>
+                    <Switch
+                      checked={deepSearchEnabled}
+                      onCheckedChange={setDeepSearchEnabled}
+                      className="ml-2"
+                    />
+                  </div>
                 </div>
               </form>
 

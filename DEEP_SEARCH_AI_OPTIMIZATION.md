@@ -7,12 +7,15 @@ The deep search functionality has been enhanced with AI-powered query optimizati
 ## How It Works
 
 ### 1. Query Optimization
+
 - **Input**: User's original search query (e.g., "blue jacket")
 - **Process**: OpenAI analyzes the query and generates an optimized version
 - **Output**: Enhanced query with synonyms, variations, and search-friendly terms
 
 ### 2. Search Strategy
+
 The AI optimization includes:
+
 - **Synonym expansion**: "jacket" → "jacket coat outerwear blazer"
 - **Material variations**: "leather" → "leather genuine leather faux leather"
 - **Style variations**: "casual" → "casual everyday relaxed"
@@ -20,7 +23,9 @@ The AI optimization includes:
 - **Price range targeting**: Covers budget, mid-range, and luxury segments
 
 ### 3. Multi-Variation Search
+
 After optimization, the system:
+
 1. Searches with the optimized query
 2. Performs additional searches with keyword variations
 3. Combines results from multiple search approaches
@@ -29,14 +34,17 @@ After optimization, the system:
 ## Implementation Details
 
 ### New Files
+
 - `src/services/promptOptimizationService.ts` - Core optimization service
 - `test-prompt-optimization.js` - Test script for verification
 
 ### Modified Files
+
 - `src/services/streamingSearchService.ts` - Integrated optimization into deep search flow
 - `src/app/product-search/components/ProductSearchDashboard.tsx` - Updated UI labels
 
 ### API Flow
+
 ```
 User Query → OpenAI Optimization → Optimized Query → SerpAPI Search → Additional Variations → Combined Results
 ```
@@ -58,6 +66,7 @@ User Query → OpenAI Optimization → Optimized Query → SerpAPI Search → Ad
 ## Usage
 
 Users simply click the "AI Deep search" button instead of the regular search. The system automatically:
+
 - Optimizes the query using AI
 - Shows optimization progress in the loading messages
 - Performs comprehensive searches
@@ -74,6 +83,7 @@ Users simply click the "AI Deep search" button instead of the regular search. Th
 ## Testing
 
 Run the test script to verify functionality:
+
 ```bash
 node test-prompt-optimization.js
 ```

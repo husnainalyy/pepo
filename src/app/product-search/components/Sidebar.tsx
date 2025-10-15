@@ -287,7 +287,7 @@ export default function Sidebar({
                 onClick={handleLogout}
                 className="px-5 py-2 rounded-full border border-white/50 text-sm text-gray-800 transition"
               >
-                Logoutsads
+                Logout
               </button>
               <button
                 onClick={handleAvatarClick}

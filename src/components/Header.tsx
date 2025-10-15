@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 
 const Header = () => {
-  const user = useAuth();
+  const { user, loading } = useAuth();
   return (
     <header className="fixed top-0 left-0 right-0 z-[1000]">
       <div className="p-4 sm:p-6 md:p-8 lg:p-[50px]">
@@ -20,7 +20,10 @@ const Header = () => {
             />
           </div>
           <div className="flex items-center gap-2">
-            {!user ? (
+            {loading ? (
+              // Show loading state - you can customize this
+              <div className="w-[45px] h-[45px] rounded-[30px] bg-gray-200 animate-pulse"></div>
+            ) : !user ? (
               <>
                 <Link
                   href="/signup"

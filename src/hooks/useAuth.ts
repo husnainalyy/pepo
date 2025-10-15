@@ -31,12 +31,14 @@ export function useAuth() {
   useEffect(() => {
     const fetchUser = async () => {
       try {
+        console.log('🔄 Fetching user profile...');
         setAuthState((prev) => ({ ...prev, loading: true, error: null }));
 
         const response = await fetch('/api/user/profile');
 
         if (response.ok) {
           const data = await response.json();
+          console.log('✅ User authenticated:', data.user?.email);
           setAuthState({
             user: data.user,
             loading: false,
@@ -44,6 +46,7 @@ export function useAuth() {
           });
         } else if (response.status === 401) {
           // User is not authenticated
+          console.log('❌ User not authenticated (401)');
           setAuthState({
             user: null,
             loading: false,
@@ -68,11 +71,13 @@ export function useAuth() {
 
   const logout = async () => {
     try {
+      console.log('🔄 Logging out...');
       const response = await fetch('/api/auth/logout', {
         method: 'POST',
       });
 
       if (response.ok) {
+        console.log('✅ Logout successful, clearing user state');
         setAuthState({
           user: null,
           loading: false,

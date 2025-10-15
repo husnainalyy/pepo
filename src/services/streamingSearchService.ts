@@ -37,16 +37,16 @@ export class StreamingSearchService {
         message: 'Starting optimized product search...',
       };
 
-      // STEP 2: GET FIRST 30 PRODUCTS IMMEDIATELY
+      // STEP 2: GET FIRST 60 PRODUCTS IMMEDIATELY
       yield {
         type: 'api_progress',
-        message: 'Fetching first 30 products...',
+        message: 'Fetching first 60 products...',
         source: 'realtime-search',
       };
 
       const firstPageResult = await this.realtimeSearch.searchProductsPaginated(
         params.query,
-        { limit: 30, page: 1 }
+        { limit: 60, page: 1 }
       );
 
       if (firstPageResult.success && firstPageResult.data) {
@@ -57,7 +57,7 @@ export class StreamingSearchService {
           count: firstPageResult.data.length,
         };
 
-        // STEP 3: START BACKGROUND FETCH FOR NEXT 30 PRODUCTS
+        // STEP 3: START BACKGROUND FETCH FOR MORE PRODUCTS
         yield {
           type: 'api_progress',
           message: 'Fetching more products in background...',
@@ -87,21 +87,26 @@ export class StreamingSearchService {
           };
 
           // Optimize the search query using OpenAI
-          const optimizationResult = await this.promptOptimizer.optimizeSearchQuery(params.query);
-          
+          const optimizationResult =
+            await this.promptOptimizer.optimizeSearchQuery(params.query);
+
           let searchQuery = params.query;
           if (optimizationResult.success && optimizationResult.data) {
             searchQuery = optimizationResult.data.optimizedQuery;
-            
+
             yield {
               type: 'api_progress',
               message: `Optimized query: "${optimizationResult.data.optimizedQuery}"`,
               source: 'prompt-optimization',
             };
 
-            console.log(`🔍 Query optimized: "${params.query}" → "${searchQuery}"`);
+            console.log(
+              `🔍 Query optimized: "${params.query}" → "${searchQuery}"`
+            );
           } else {
-            console.log(`⚠️ Query optimization failed, using original: ${optimizationResult.error}`);
+            console.log(
+              `⚠️ Query optimization failed, using original: ${optimizationResult.error}`
+            );
           }
 
           yield {
@@ -113,7 +118,7 @@ export class StreamingSearchService {
           const serpapiResult =
             await this.productService.serpapi.searchProducts(
               searchQuery,
-              params.limit || 30,
+              100, // Maximum results for single search
               this.productService.openai
             );
 
@@ -156,7 +161,7 @@ export class StreamingSearchService {
   ): Promise<any[]> {
     try {
       const result = await this.realtimeSearch.searchProductsPaginated(query, {
-        limit: 30,
+        limit: 40, // Fetch more products in background
         page,
       });
 
@@ -197,7 +202,7 @@ export class StreamingSearchService {
 
       const realtimeResult = await this.realtimeSearch.searchProducts(
         params.query,
-        { limit: params.limit || 75 }
+        { limit: 60 } // Show 60 products immediately
       );
 
       console.log(
@@ -216,12 +221,14 @@ export class StreamingSearchService {
         console.log(
           `🔍 Real-Time Search Normalized: ${normalizedProducts.length} products`
         );
+        console.log(`🚀 YIELDING real-time products to frontend: ${normalizedProducts.length} products`);
         yield {
           type: 'products',
           source: 'realtime-search',
           products: normalizedProducts,
           count: normalizedProducts.length,
         };
+        console.log(`✅ Real-time products yielded successfully`);
       } else {
         console.log(
           `❌ Real-Time Search failed: ${realtimeResult.error || 'Unknown error'}`
@@ -232,31 +239,57 @@ export class StreamingSearchService {
       if (deepSearch) {
         yield {
           type: 'api_progress',
-          message: 'Optimizing search query with AI...',
-          source: 'prompt-optimization',
+          message: 'Starting deep search...',
+          source: 'serpapi',
         };
 
-        // Step 3a: Optimize the search query using OpenAI
-        const optimizationResult = await this.promptOptimizer.optimizeSearchQuery(params.query);
-        
+        // Step 3a: Try to optimize the search query using OpenAI (with timeout)
         let searchQuery = params.query;
-        let searchVariations: string[] = [params.query];
-
-        if (optimizationResult.success && optimizationResult.data) {
-          searchQuery = optimizationResult.data.optimizedQuery;
-          searchVariations = optimizationResult.data.keywords;
-          
+        
+        try {
           yield {
             type: 'api_progress',
-            message: `Optimized query: "${optimizationResult.data.optimizedQuery}"`,
+            message: 'Optimizing search query with AI...',
             source: 'prompt-optimization',
           };
 
-          console.log(`🔍 Query optimized: "${params.query}" → "${searchQuery}"`);
-          console.log(`📝 Strategy: ${optimizationResult.data.searchStrategy}`);
-          console.log(`🏷️ Keywords: ${optimizationResult.data.keywords.join(', ')}`);
-        } else {
-          console.log(`⚠️ Query optimization failed, using original: ${optimizationResult.error}`);
+          console.log(`🤖 Starting AI optimization for query: "${params.query}"`);
+          const optimizationStartTime = Date.now();
+          
+          const optimizationResult =
+            await this.promptOptimizer.optimizeSearchQuery(params.query);
+
+          const optimizationTime = Date.now() - optimizationStartTime;
+          console.log(`⏱️ AI optimization took ${optimizationTime}ms`);
+
+          if (optimizationResult.success && optimizationResult.data) {
+            searchQuery = optimizationResult.data.optimizedQuery;
+
+            yield {
+              type: 'api_progress',
+              message: `Optimized query: "${optimizationResult.data.optimizedQuery}"`,
+              source: 'prompt-optimization',
+            };
+
+            console.log(
+              `🔍 Query optimized: "${params.query}" → "${searchQuery}"`
+            );
+            console.log(`📝 Strategy: ${optimizationResult.data.searchStrategy}`);
+            console.log(
+              `🏷️ Keywords: ${optimizationResult.data.keywords.join(', ')}`
+            );
+          } else {
+            console.log(
+              `⚠️ Query optimization failed, using original: ${optimizationResult.error}`
+            );
+          }
+        } catch (optimizationError) {
+          console.log(`⚠️ AI optimization timed out or failed, using original query: ${optimizationError}`);
+          yield {
+            type: 'api_progress',
+            message: 'Using original query (AI optimization skipped)...',
+            source: 'prompt-optimization',
+          };
         }
 
         yield {
@@ -266,17 +299,25 @@ export class StreamingSearchService {
         };
 
         // Step 3b: Search with the optimized query
+        console.log(`🛒 Starting SerpAPI search with query: "${searchQuery}"`);
+        const serpapiStartTime = Date.now();
+        
         const serpapiResult = await this.productService.serpapi.searchProducts(
           searchQuery,
-          params.limit || 60,
+          100, // Maximum results for single search
           this.productService.openai
         );
 
+        const serpapiTime = Date.now() - serpapiStartTime;
+        console.log(`⏱️ SerpAPI search took ${serpapiTime}ms`);
         console.log(
           `🛒 SerpAPI Deep Search Result: success=${serpapiResult.success}, dataLength=${serpapiResult.data?.length || 0}`
         );
 
         if (serpapiResult.success && serpapiResult.data) {
+          console.log(`🛒 SerpAPI raw data length: ${serpapiResult.data.length}`);
+          console.log(`🛒 First product sample:`, serpapiResult.data[0]);
+          
           const normalizedProducts = this.productService.normalizeProducts(
             serpapiResult.data,
             'serpapi'
@@ -284,59 +325,23 @@ export class StreamingSearchService {
           console.log(
             `🛒 SerpAPI Deep Search Normalized: ${normalizedProducts.length} products`
           );
+          console.log(`🛒 First normalized product:`, normalizedProducts[0]);
+          console.log(`🚀 YIELDING SerpAPI products to frontend: ${normalizedProducts.length} products`);
+          
           yield {
             type: 'products',
             source: 'serpapi',
             products: normalizedProducts,
             count: normalizedProducts.length,
           };
+          console.log(`✅ SerpAPI products yielded successfully`);
         } else {
           console.log(
             `❌ SerpAPI Deep Search failed: ${serpapiResult.error || 'Unknown error'}`
           );
+          console.log(`❌ SerpAPI result object:`, serpapiResult);
         }
 
-        // Step 3c: Try additional search variations for more comprehensive results
-        if (searchVariations.length > 1) {
-          yield {
-            type: 'api_progress',
-            message: 'Searching with additional keyword variations...',
-            source: 'serpapi-variations',
-          };
-
-          // Try the first 2 additional variations (to avoid too many API calls)
-          const additionalVariations = searchVariations.slice(1, 3);
-          
-          for (const variation of additionalVariations) {
-            try {
-              const variationResult = await this.productService.serpapi.searchProducts(
-                variation,
-                Math.floor((params.limit || 60) / 2), // Use half the limit for variations
-                this.productService.openai
-              );
-
-              if (variationResult.success && variationResult.data) {
-                const normalizedVariationProducts = this.productService.normalizeProducts(
-                  variationResult.data,
-                  'serpapi'
-                );
-                
-                console.log(
-                  `🛒 SerpAPI Variation "${variation}": ${normalizedVariationProducts.length} products`
-                );
-                
-                yield {
-                  type: 'products',
-                  source: 'serpapi-variations',
-                  products: normalizedVariationProducts,
-                  count: normalizedVariationProducts.length,
-                };
-              }
-            } catch (variationError) {
-              console.log(`⚠️ Variation search failed for "${variation}":`, variationError);
-            }
-          }
-        }
       } else {
         console.log('🔍 Skipping SerpAPI - using realtime search only');
       }

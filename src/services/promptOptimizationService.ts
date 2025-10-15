@@ -19,50 +19,46 @@ export class PromptOptimizationService {
   /**
    * Optimize a search query using OpenAI to maximize product discovery
    */
-  async optimizeSearchQuery(query: string): Promise<ApiResponse<OptimizedSearchQuery>> {
+  async optimizeSearchQuery(
+    query: string
+  ): Promise<ApiResponse<OptimizedSearchQuery>> {
     try {
-      const response = await this.openai['openai'].chat.completions.create({
+      console.log(`🤖 OpenAI optimization starting for: "${query}"`);
+      const startTime = Date.now();
+      
+      // Add timeout to prevent hanging
+      const timeoutPromise = new Promise((_, reject) => {
+        setTimeout(() => reject(new Error('OpenAI optimization timeout')), 10000); // 10 second timeout
+      });
+      
+      const optimizationPromise = this.openai['openai'].chat.completions.create({
         model: 'gpt-4o',
         messages: [
           {
             role: 'system',
-            content: `You are a product search optimization expert. Your job is to transform user queries into highly effective search terms that will discover the maximum number of relevant products across different retailers and platforms.
-
-CRITICAL OBJECTIVES:
-1. Maximize product discovery - find as many relevant products as possible
-2. Use diverse terminology that different retailers use
-3. Include synonyms, alternative names, and related terms
-4. Consider different price ranges and quality levels
-5. Include brand variations and generic terms
-6. Use terms that work well with Google Shopping and other search engines
-
-OPTIMIZATION STRATEGIES:
-- Expand generic terms with specific alternatives
-- Include both formal and casual terminology
-- Add material, color, and style variations
-- Include both brand names and generic descriptions
-- Consider seasonal and trending terms
-- Add size, gender, and demographic variations
+            content: `You are a product search optimization expert. Transform user queries into effective search terms for maximum product discovery.
 
 OUTPUT FORMAT (JSON only):
 {
   "originalQuery": "user's original query",
-  "optimizedQuery": "the best single search term for maximum results",
-  "searchStrategy": "brief explanation of the optimization approach",
+  "optimizedQuery": "enhanced search term with synonyms and variations",
+  "searchStrategy": "brief optimization approach",
   "keywords": ["keyword1", "keyword2", "keyword3", "keyword4", "keyword5"],
-  "reasoning": "detailed explanation of why this optimization will find more products"
+  "reasoning": "why this will find more products"
 }
 
-Return ONLY the JSON object, no markdown formatting.`,
+Return ONLY the JSON object.`,
           },
           {
             role: 'user',
             content: `Optimize this search query to find the maximum number of relevant products: "${query}"`,
           },
         ],
-        temperature: 0.7,
-        max_tokens: 1000,
+        temperature: 0.3,
+        max_tokens: 500,
       });
+      
+      const response = await Promise.race([optimizationPromise, timeoutPromise]) as any;
 
       const content = response.choices[0]?.message?.content;
       if (!content) {
@@ -82,7 +78,11 @@ Return ONLY the JSON object, no markdown formatting.`,
         const parsed = JSON.parse(cleanContent);
 
         // Validate the response structure
-        if (!parsed.optimizedQuery || !parsed.keywords || !Array.isArray(parsed.keywords)) {
+        if (
+          !parsed.optimizedQuery ||
+          !parsed.keywords ||
+          !Array.isArray(parsed.keywords)
+        ) {
           throw new Error('Invalid response structure from OpenAI');
         }
 
@@ -91,10 +91,15 @@ Return ONLY the JSON object, no markdown formatting.`,
           optimizedQuery: parsed.optimizedQuery,
           searchStrategy: parsed.searchStrategy || 'General optimization',
           keywords: parsed.keywords.slice(0, 5), // Limit to 5 keywords
-          reasoning: parsed.reasoning || 'Query optimized for maximum product discovery',
+          reasoning:
+            parsed.reasoning || 'Query optimized for maximum product discovery',
         };
 
-        console.log(`🔍 Query optimized: "${query}" → "${optimizedQuery.optimizedQuery}"`);
+        const endTime = Date.now();
+        console.log(`⏱️ OpenAI optimization completed in ${endTime - startTime}ms`);
+        console.log(
+          `🔍 Query optimized: "${query}" → "${optimizedQuery.optimizedQuery}"`
+        );
         console.log(`📝 Strategy: ${optimizedQuery.searchStrategy}`);
         console.log(`🏷️ Keywords: ${optimizedQuery.keywords.join(', ')}`);
 
@@ -105,7 +110,7 @@ Return ONLY the JSON object, no markdown formatting.`,
         };
       } catch (parseError) {
         console.error('Failed to parse OpenAI response:', parseError);
-        
+
         // Fallback optimization
         const fallbackOptimized = this.createFallbackOptimization(query);
         return {
@@ -116,7 +121,7 @@ Return ONLY the JSON object, no markdown formatting.`,
       }
     } catch (error) {
       console.error('Prompt optimization error:', error);
-      
+
       // Fallback optimization
       const fallbackOptimized = this.createFallbackOptimization(query);
       return {
@@ -132,11 +137,11 @@ Return ONLY the JSON object, no markdown formatting.`,
    */
   private createFallbackOptimization(query: string): OptimizedSearchQuery {
     const lowerQuery = query.toLowerCase();
-    
+
     // Basic optimization strategies
     let optimizedQuery = query;
     const keywords: string[] = [query];
-    
+
     // Add common variations
     if (lowerQuery.includes('jacket')) {
       optimizedQuery = `${query} coat outerwear`;
@@ -164,14 +169,17 @@ Return ONLY the JSON object, no markdown formatting.`,
       optimizedQuery,
       searchStrategy: 'Basic keyword expansion and synonym addition',
       keywords: keywords.slice(0, 5),
-      reasoning: 'Applied basic optimization strategies to expand search coverage',
+      reasoning:
+        'Applied basic optimization strategies to expand search coverage',
     };
   }
 
   /**
    * Generate multiple search variations for comprehensive product discovery
    */
-  async generateSearchVariations(query: string): Promise<ApiResponse<string[]>> {
+  async generateSearchVariations(
+    query: string
+  ): Promise<ApiResponse<string[]>> {
     try {
       const response = await this.openai['openai'].chat.completions.create({
         model: 'gpt-4o',
@@ -214,7 +222,7 @@ Return ONLY a JSON array of 8 search strings, no explanations.`,
           .replace(/```\s*/g, '');
 
         const variations = JSON.parse(cleanContent);
-        
+
         if (!Array.isArray(variations)) {
           throw new Error('Response is not an array');
         }
@@ -228,7 +236,9 @@ Return ONLY a JSON array of 8 search strings, no explanations.`,
           throw new Error('No valid variations found');
         }
 
-        console.log(`🔄 Generated ${validVariations.length} search variations for: "${query}"`);
+        console.log(
+          `🔄 Generated ${validVariations.length} search variations for: "${query}"`
+        );
 
         return {
           success: true,
@@ -237,7 +247,7 @@ Return ONLY a JSON array of 8 search strings, no explanations.`,
         };
       } catch (parseError) {
         console.error('Failed to parse search variations:', parseError);
-        
+
         // Fallback variations
         const fallbackVariations = this.createFallbackVariations(query);
         return {
@@ -248,7 +258,7 @@ Return ONLY a JSON array of 8 search strings, no explanations.`,
       }
     } catch (error) {
       console.error('Search variations error:', error);
-      
+
       // Fallback variations
       const fallbackVariations = this.createFallbackVariations(query);
       return {
