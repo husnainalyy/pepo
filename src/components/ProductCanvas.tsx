@@ -21,6 +21,9 @@ function TrackpadControls() {
   const lastMousePosition = useRef({ x: 0, y: 0 });
   const lastTouchDistance = useRef(0);
   const lastTouchCenter = useRef({ x: 0, y: 0 });
+  const touchStartTime = useRef(0);
+  const touchStartPosition = useRef({ x: 0, y: 0 });
+  const hasMoved = useRef(false);
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -118,11 +121,20 @@ function TrackpadControls() {
 
     // Touch event handlers for mobile (separate from mouse)
     const handleTouchStart = (event: TouchEvent) => {
-      event.preventDefault();
+      // Only prevent default for multi-touch gestures, not single touch
+      if (event.touches.length > 1) {
+        event.preventDefault();
+      }
 
       if (event.touches.length === 1) {
-        // Single touch - start panning
-        isDragging.current = true;
+        // Single touch - record initial position and time for tap detection
+        touchStartTime.current = Date.now();
+        touchStartPosition.current = {
+          x: event.touches[0].clientX,
+          y: event.touches[0].clientY,
+        };
+        hasMoved.current = false;
+        isDragging.current = false; // Don't start dragging immediately
         lastTouchCenter.current = {
           x: event.touches[0].clientX,
           y: event.touches[0].clientY,
@@ -149,7 +161,23 @@ function TrackpadControls() {
     };
 
     const handleTouchMove = (event: TouchEvent) => {
-      event.preventDefault();
+      if (event.touches.length === 1) {
+        const touch = event.touches[0];
+        const deltaX = touch.clientX - touchStartPosition.current.x;
+        const deltaY = touch.clientY - touchStartPosition.current.y;
+        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+        // If moved more than 10 pixels, consider it a drag
+        if (distance > 10) {
+          hasMoved.current = true;
+          isDragging.current = true;
+        }
+      }
+
+      // Only prevent default if we're actually dragging or doing multi-touch
+      if (isDragging.current || event.touches.length > 1) {
+        event.preventDefault();
+      }
 
       if (event.touches.length === 1 && isDragging.current) {
         // Single touch - panning
@@ -214,12 +242,26 @@ function TrackpadControls() {
     };
 
     const handleTouchEnd = (event: TouchEvent) => {
-      event.preventDefault();
+      // Check if this was a tap (short duration, no movement)
+      const touchDuration = Date.now() - touchStartTime.current;
+      const wasTap = !hasMoved.current && touchDuration < 300; // 300ms max for tap
+
+      // Only prevent default if we were actually dragging
+      if (isDragging.current) {
+        event.preventDefault();
+      }
 
       if (event.touches.length === 0) {
         // All touches ended
         isDragging.current = false;
         lastTouchDistance.current = 0;
+        hasMoved.current = false;
+
+        // If it was a tap, allow the click event to propagate
+        if (wasTap) {
+          // Don't prevent default, let the click event fire
+          return;
+        }
       } else if (event.touches.length === 1) {
         // One touch ended, switch to single touch mode
         isDragging.current = true;
@@ -301,7 +343,7 @@ export default function ProductCanvas({
             powerPreference: 'high-performance',
           }}
           style={{
-            background: '#F0F0F0',
+            background: '#FFFF',
             position: 'absolute',
             top: 0,
             left: 0,

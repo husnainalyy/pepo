@@ -64,7 +64,7 @@ const HowItWorks = () => {
       className="relative p-0 sm:p-8 lg:p-24 -mt-8 sm:mt-0"
       style={{ height: '400vh' }}
     >
-      <div className="lg:my-16 lg:mt-48 sticky top-0 h-screen flex items-center">
+      <div className="m-2 lg:my-16 lg:mt-48 sticky top-0 h-screen flex items-center">
         <section className="w-full px-4 sm:px-4 md:px-8 lg:px-[50px] font-inter-tight">
           {/* Mobile Layout - One step at a time */}
           <div className="lg:hidden flex flex-col gap-2">

@@ -139,9 +139,12 @@ export default function Sidebar({
       >
         {/* Logo */}
         <div className="p-6">
-          <h1 className="text-4xl font-medium tracking-tighter text-foreground">
+          <button
+            onClick={() => router.push('/')}
+            className="text-3xl font-semibold tracking-tighter text-foreground hover:opacity-80 transition-opacity cursor-pointer"
+          >
             Pepo
-          </h1>
+          </button>
         </div>
 
         {/* Create New Galaxy */}
@@ -226,7 +229,15 @@ export default function Sidebar({
               rounded-tr-3xl rounded-br-3xl flex flex-col z-50 transition-transform duration-300 ease-out"
           >
             <div className="flex items-center justify-between p-4 border-b border-white/30">
-              <h1 className="text-lg font-light tracking-tight">Pepo</h1>
+              <button
+                onClick={() => {
+                  router.push('/');
+                  setMobileOpen(false);
+                }}
+                className="text-lg font-light tracking-tight hover:opacity-80 transition-opacity cursor-pointer"
+              >
+                Pepo
+              </button>
               <button
                 onClick={() => setMobileOpen(false)}
                 className="p-2 rounded-md border border-black/20 text-gray-700"

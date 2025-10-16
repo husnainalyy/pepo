@@ -777,7 +777,7 @@ export default function ProductSearchDashboard() {
           style={{
             background: 'url(/bg.png) no-repeat center center',
             backgroundSize: 'cover',
-            backgroundColor: '#f0f0f0', // Subtle fallback color
+            backgroundColor: '#ffffff', // Pure white background
             zIndex: 0, // keep it behind content but within stacking context
             minHeight: '100vh',
             minWidth: '100vw',
@@ -835,7 +835,7 @@ export default function ProductSearchDashboard() {
               className="space-y-6"
             >
               {/* Heading */}
-              <motion.h1 className="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-light leading-tight tracking-tighter">
+              <motion.h1 className="text-4xl sm:text-6xl md:text-8xl lg:text-8xl font-light leading-tight tracking-tighter">
                 Launch a new galaxy
               </motion.h1>
 
