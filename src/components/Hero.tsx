@@ -196,7 +196,7 @@ const Hero = () => {
               &#40;first ever&#41;
             </span>
             <br />
-            AI shopping mall
+            <span className="font-inter">AI shopping mall</span>
           </h1>
 
           <p className="text-[#191919] font-normal text-base sm:text-lg md:text-xl lg:text-lg px-4">
