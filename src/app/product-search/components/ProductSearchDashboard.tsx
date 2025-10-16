@@ -821,9 +821,11 @@ export default function ProductSearchDashboard() {
               active={hasSearched}
               onProductClick={setSelectedProduct}
               products={filteredProducts}
+              modalopen={!!selectedProduct}
             />
           </>
         )}
+        
 
         {/* Main Centered Section */}
         {!hasSearched && (
@@ -974,7 +976,7 @@ export default function ProductSearchDashboard() {
                   </button>
 
                   <div className="flex items-center gap-2 px-4 sm:px-5 py-2 border border-black/50 rounded-full text-sm">
-                    <ToggleRight className="w-4 h-4" />
+                    
                     <span>AI Deep search</span>
                     <Switch
                       checked={deepSearchEnabled}
@@ -1207,16 +1209,17 @@ export default function ProductSearchDashboard() {
                 </div>
               </div>
             </motion.div>
+            {/* Product Detail Modal */}
+            
           </>
         )}
 
-        {/* Product Detail Modal */}
-        <ProductDetailModal
+      </div>
+      <ProductDetailModal
           isOpen={!!selectedProduct}
           onClose={() => setSelectedProduct(null)}
           product={selectedProduct}
         />
-      </div>
     </>
   );
 }

@@ -416,7 +416,7 @@ function ProductImage({
       loader.load(
         imageUrl,
         (tex) => {
-          console.log('✅ Image loaded successfully:', imageUrl);
+          console.log('  Image loaded successfully:', imageUrl);
           tex.minFilter = THREE.LinearFilter;
           tex.wrapS = THREE.ClampToEdgeWrapping;
           tex.wrapT = THREE.ClampToEdgeWrapping;
@@ -425,7 +425,7 @@ function ProductImage({
         },
         undefined,
         () => {
-          console.log('❌ Direct image load failed, trying proxy:', imageUrl);
+          console.log('  Direct image load failed, trying proxy:', imageUrl);
           tryProxyLoad();
         }
       );
@@ -437,7 +437,7 @@ function ProductImage({
         loader.load(
           proxyUrl,
           (tex) => {
-            console.log('✅ Image loaded via proxy:', proxyUrl);
+            console.log('  Image loaded via proxy:', proxyUrl);
             tex.minFilter = THREE.LinearFilter;
             tex.wrapS = THREE.ClampToEdgeWrapping;
             tex.wrapT = THREE.ClampToEdgeWrapping;
@@ -446,7 +446,7 @@ function ProductImage({
           },
           undefined,
           () => {
-            console.log('❌ Proxy load failed, using fallback');
+            console.log('  Proxy load failed, using fallback');
             tryFallbackLoad();
           }
         );
@@ -460,7 +460,7 @@ function ProductImage({
       loader.load(
         fallbackUrl,
         (tex) => {
-          console.log('✅ Fallback image loaded:', fallbackUrl);
+          console.log('  Fallback image loaded:', fallbackUrl);
           tex.minFilter = THREE.LinearFilter;
           tex.wrapS = THREE.ClampToEdgeWrapping;
           tex.wrapT = THREE.ClampToEdgeWrapping;
@@ -469,7 +469,7 @@ function ProductImage({
         },
         undefined,
         () => {
-          console.log('❌ All image loading attempts failed');
+          console.log('  All image loading attempts failed');
           setLoading(false);
         }
       );

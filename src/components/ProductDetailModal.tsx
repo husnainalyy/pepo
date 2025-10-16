@@ -29,13 +29,14 @@ export default function ProductDetailModal({
     <AnimatePresence>
       {isOpen && product && (
         <>
+
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.6 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-40 "
+            className="fixed inset-0 z-[9999] "
           />
 
           {/* Modal */}
@@ -44,7 +45,7 @@ export default function ProductDetailModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-[10000] flex items-center justify-center p-4 sm:p-6"
           >
             <div className="relative rounded-2xl w-full max-w-5xl bg-white shadow-2xl  flex flex-col md:flex-row">
               {/* Left: Image */}
