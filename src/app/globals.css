@@ -188,6 +188,29 @@
     font-style: italic !important;
   }
 
+  /* Custom Inter Tight styling for product cards */
+  .font-inter-tight-custom {
+    font-family: var(--font-inter-tight-var) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-size: 21px !important;
+    line-height: 100% !important;
+    letter-spacing: -0.03em !important; /* -3% */
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+
+  /* Base Inter Tight styling without fixed size for flexibility */
+  .font-inter-tight-base {
+    font-family: var(--font-inter-tight-var) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 100% !important;
+    letter-spacing: -0.03em !important; /* -3% */
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+
   /* Hide scrollbar but keep scroll functionality */
   .scrollbar-hide {
     -ms-overflow-style: none; /* Internet Explorer 10+ */

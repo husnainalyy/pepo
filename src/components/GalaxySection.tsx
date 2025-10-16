@@ -24,7 +24,7 @@ const GalaxySection = () => {
           <Image
             src={leftImages}
             alt="left galaxy"
-            className="absolute left-0 top-0 sm:w-[35%] lg:w-1/3 max-w-[420px] z-50 pointer-events-none"
+            className="absolute left-0 top-0 sm:w-[35%] lg:w-2/9 max-w-[420px] z-50 pointer-events-none"
           />
         </div>
 
@@ -32,7 +32,7 @@ const GalaxySection = () => {
           <Image
             src={rightImages}
             alt="right galaxy"
-            className="absolute bottom-0 right-0 max-w-[350px] lg:max-w-[420px] z-10 pointer-events-none"
+            className="absolute bottom-0 right-0 max-w-[350px] lg:w-2/8 lg:max-w-[420px] z-10 pointer-events-none"
           />
         </div>
 

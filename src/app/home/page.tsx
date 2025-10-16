@@ -27,6 +27,12 @@ import { Product } from '@/types/product';
 interface UserData {
   id: string;
   email: string;
+  fullName?: string;
+  phoneNumber?: string;
+  gender?: 'male' | 'female' | 'other';
+  age?: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export default function Home() {
@@ -92,8 +98,21 @@ export default function Home() {
     setImageErrors(new Set()); // Reset image errors for new search
 
     try {
+      // Enhance query with user's gender
+      let enhancedQuery = query.trim();
+      if (user?.gender && ['male', 'female', 'other'].includes(user.gender)) {
+        const genderText =
+          user.gender === 'male'
+            ? 'for men'
+            : user.gender === 'female'
+              ? 'for women'
+              : 'for all genders';
+        enhancedQuery = `${query.trim()} ${genderText}`;
+        console.log(`🔍 Enhanced query with gender: "${enhancedQuery}"`);
+      }
+
       const searchBody = {
-        query: query.trim(),
+        query: enhancedQuery,
         limit: 75, // Set to 75 products as requested
         ...(filters.minPrice && { minPrice: parseFloat(filters.minPrice) }),
         ...(filters.maxPrice && { maxPrice: parseFloat(filters.maxPrice) }),
@@ -598,7 +617,7 @@ export default function Home() {
                     </div>
                   </CardHeader>
                   <CardContent className="p-4">
-                    <CardTitle className="text-sm font-medium line-clamp-2 mb-2 group-hover:text-blue-600 transition-colors">
+                    <CardTitle className="font-inter-tight-custom line-clamp-2 mb-2 group-hover:text-blue-600 transition-colors">
                       {product.name}
                     </CardTitle>
                     <div className="space-y-2">

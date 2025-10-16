@@ -405,7 +405,7 @@ export default function HistoryPage() {
                               </div>
                             </CardHeader>
                             <CardContent className="p-4">
-                              <h3 className="font-medium text-gray-900 line-clamp-2 mb-2">
+                              <h3 className="font-inter-tight-custom text-gray-900 line-clamp-2 mb-2">
                                 {product.name}
                               </h3>
                               <div className="flex items-center gap-2 mb-2">

@@ -50,6 +50,7 @@ export default function ProductSearchDashboard() {
   const [currentChatSearches, setCurrentChatSearches] = useState<any[]>([]);
   const [selectedSearchId, setSelectedSearchId] = useState<string | null>(null);
   const [deepSearchEnabled, setDeepSearchEnabled] = useState(false);
+  const [user, setUser] = useState<any>(null);
   const loadingMessages = [
     'Warming up the galaxy engines... ',
     'Optimizing search with AI intelligence... ',
@@ -59,6 +60,22 @@ export default function ProductSearchDashboard() {
     'Polishing stardust on the finds... ',
   ];
   const [loadingMessageIndex, setLoadingMessageIndex] = useState(0);
+
+  // Fetch user data on mount
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const response = await fetch('/api/auth/me');
+        if (response.ok) {
+          const data = await response.json();
+          setUser(data.user);
+        }
+      } catch (error) {
+        console.error('Error fetching user:', error);
+      }
+    };
+    fetchUser();
+  }, []);
 
   // Cycle loading messages while loading
   useEffect(() => {
@@ -249,8 +266,21 @@ export default function ProductSearchDashboard() {
       setCurrentChatSearches((prev) => [...prev, newSearch]);
     }
 
+    // Enhance query with user's gender
+    let enhancedQuery = searchQuery;
+    if (user?.gender && ['male', 'female', 'other'].includes(user.gender)) {
+      const genderText =
+        user.gender === 'male'
+          ? 'for men'
+          : user.gender === 'female'
+            ? 'for women'
+            : 'for all genders';
+      enhancedQuery = `${searchQuery} ${genderText}`;
+      console.log(`🔍 Enhanced query with gender: "${enhancedQuery}"`);
+    }
+
     // Store the search query for later use in the streaming logic
-    const currentSearchQuery = searchQuery;
+    const currentSearchQuery = enhancedQuery;
     const searchStartTime = Date.now();
 
     try {
@@ -291,7 +321,7 @@ export default function ProductSearchDashboard() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          query: searchQuery,
+          query: enhancedQuery,
           limit: 75,
           createNewChat: !chatId, // Only create new chat if no existing chatId
           chatId: chatId, // Use existing chatId if available
@@ -822,7 +852,7 @@ export default function ProductSearchDashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
               >
-                <div className="relative rounded-3xl px-6 py-4 sm:px-8 sm:py-5 bg-[#dfdeda]/90 backdrop-blur-md flex flex-col items-center">
+                <div className="relative rounded-3xl px-6 py-4 sm:px-8 sm:py-5 bg-[#dfdeda]/40 backdrop-blur-sm flex flex-col items-center">
                   <input
                     type="text"
                     value={query}
@@ -906,7 +936,7 @@ export default function ProductSearchDashboard() {
                         key={`rec-out-${i}-${term}`}
                         type="button"
                         onClick={() => setQuery(term)}
-                        className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm bg-blue-200/40 text-blue-900 border border-blue-300/50 hover:bg-blue-200/60 transition"
+                        className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm bg-blue-200/40 text-blue-900 border border-blue-300/50 hover:bg-blue-200/60 transition font-nyght-serif"
                       >
                         {term}
                       </button>
@@ -917,7 +947,7 @@ export default function ProductSearchDashboard() {
 
               <form
                 onSubmit={handleSearch}
-                className="relative rounded-3xl px-6 sm:px-8 py-4 bg-[#dfdeda]/70 backdrop-blur-md border border-white/30"
+                className="relative rounded-3xl px-6 sm:px-8 py-4 bg-[#dfdeda]/20 backdrop-blur-sm border border-white/20"
               >
                 <input
                   type="text"
@@ -994,12 +1024,12 @@ export default function ProductSearchDashboard() {
               transition={{ delay: 0.8, duration: 0.6 }}
               className="absolute right-4 sm:right-8 top-6 flex flex-col items-end pointer-events-auto z-30 space-y-3 sm:space-y-5"
             >
-              <button className="px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-[#3ecfff] text-sm text-gray-900 font-medium shadow-md">
+              <button className="px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-[#3ecfff] text-sm text-gray-900 font-medium font-nyght shadow-md">
                 See what's trending
               </button>
 
               <div className="flex flex-col items-end gap-2">
-                <button className="px-4 sm:px-6 py-2 rounded-full bg-[#f9b54c] text-sm text-gray-900 font-medium">
+                <button className="px-4 sm:px-6 py-2 rounded-full bg-[#f9b54c] text-sm text-gray-900 font-medium font-nyght">
                   Customise your galaxy
                 </button>
 
@@ -1020,7 +1050,7 @@ export default function ProductSearchDashboard() {
                       exit={{ opacity: 0, height: 0, scale: 0.95 }}
                       transition={{ duration: 0.3, ease: 'easeOut' }}
                     >
-                      <div className="w-[332px] h-[153px] rounded-[30px] pt-[15px] pr-[20px] pb-[15px] pl-[20px] bg-[#FFFEF899] border border-[#19191999] backdrop-blur-[2px] flex flex-col gap-[10px] shadow-xl mb-2">
+                      <div className="w-[332px] h-[153px] rounded-[30px] pt-[15px] pr-[20px] pb-[15px] pl-[20px] bg-[#FFFEF850] border border-[#19191950] backdrop-blur-[1px] flex flex-col gap-[10px] shadow-xl mb-2">
                         {/* Price Range Filter */}
                         <div>
                           <div className="flex items-center gap-4 mb-2">

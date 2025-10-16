@@ -13,10 +13,12 @@ interface ProductCanvasProps {
   products?: any[];
 }
 
-/* 🧭 Custom controls that support 2-finger pan and pinch-to-zoom */
+/* 🧭 Custom controls that support 2-finger pan, pinch-to-zoom, and mouse drag */
 function TrackpadControls() {
   const controlsRef = useRef<any>(null);
   const { camera, gl } = useThree();
+  const isDragging = useRef(false);
+  const lastMousePosition = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -44,23 +46,91 @@ function TrackpadControls() {
         );
         controls.update();
       } else {
-        // Handle two-finger scroll → pan
+        // Handle mouse wheel scroll → pan (like touch gestures)
         event.preventDefault();
 
-        const deltaX = event.deltaX * 0.005;
-        const deltaY = event.deltaY * 0.005;
+        // Increased sensitivity for mouse wheel to match touch gesture feel
+        const deltaX = event.deltaX * 0.05; // Increased for smoother movement
+        const deltaY = event.deltaY * 0.05; // Increased for smoother movement
 
-        controls.target.x += deltaX;
-        controls.target.y -= deltaY;
-        camera.position.x += deltaX;
-        camera.position.y -= deltaY;
+        // Smooth movement with lerp for better feel
+        const targetX = controls.target.x + deltaX;
+        const targetY = controls.target.y - deltaY;
+        const cameraX = camera.position.x + deltaX;
+        const cameraY = camera.position.y - deltaY;
+
+        // Apply smooth interpolation
+        controls.target.lerp(
+          new THREE.Vector3(targetX, targetY, controls.target.z),
+          0.9
+        );
+        camera.position.lerp(
+          new THREE.Vector3(cameraX, cameraY, camera.position.z),
+          0.9
+        );
 
         controls.update();
       }
     };
 
+    // Mouse drag handlers for panning
+    const handleMouseDown = (event: MouseEvent) => {
+      isDragging.current = true;
+      lastMousePosition.current = { x: event.clientX, y: event.clientY };
+      gl.domElement.style.cursor = 'grabbing';
+    };
+
+    const handleMouseMove = (event: MouseEvent) => {
+      if (!isDragging.current) return;
+
+      event.preventDefault();
+
+      // Calculate delta with higher sensitivity for smooth fast movement
+      const deltaX = (event.clientX - lastMousePosition.current.x) * 0.05;
+      const deltaY = (event.clientY - lastMousePosition.current.y) * 0.05;
+
+      // Smooth movement with lerp for fluid motion (invert both directions)
+      const targetX = controls.target.x - deltaX;
+      const targetY = controls.target.y + deltaY;
+      const cameraX = camera.position.x - deltaX;
+      const cameraY = camera.position.y + deltaY;
+
+      // Apply smooth interpolation for fluid movement
+      controls.target.lerp(
+        new THREE.Vector3(targetX, targetY, controls.target.z),
+        0.9
+      );
+      camera.position.lerp(
+        new THREE.Vector3(cameraX, cameraY, camera.position.z),
+        0.9
+      );
+
+      lastMousePosition.current = { x: event.clientX, y: event.clientY };
+      controls.update();
+    };
+
+    const handleMouseUp = () => {
+      isDragging.current = false;
+      gl.domElement.style.cursor = 'grab';
+    };
+
+    // Add event listeners
     gl.domElement.addEventListener('wheel', handleWheel, { passive: false });
-    return () => gl.domElement.removeEventListener('wheel', handleWheel);
+    gl.domElement.addEventListener('mousedown', handleMouseDown);
+    gl.domElement.addEventListener('mousemove', handleMouseMove);
+    gl.domElement.addEventListener('mouseup', handleMouseUp);
+    gl.domElement.addEventListener('mouseleave', handleMouseUp);
+
+    // Set initial cursor
+    gl.domElement.style.cursor = 'grab';
+
+    return () => {
+      gl.domElement.removeEventListener('wheel', handleWheel);
+      gl.domElement.removeEventListener('mousedown', handleMouseDown);
+      gl.domElement.removeEventListener('mousemove', handleMouseMove);
+      gl.domElement.removeEventListener('mouseup', handleMouseUp);
+      gl.domElement.removeEventListener('mouseleave', handleMouseUp);
+    };
   }, [camera, gl]);
 
   return (

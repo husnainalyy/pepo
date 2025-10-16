@@ -7,13 +7,13 @@ import * as THREE from 'three';
 import { Product } from '../app/product';
 import { useSpring, a } from '@react-spring/three';
 
-// Function to get favicon URL from any website URL (same as modal)
+// Function to get favicon URL using Google's reliable favicon service
 const getFaviconUrl = (url: string): string | null => {
   if (!url) return null;
   try {
     const domain = new URL(url).hostname;
-    // Use DuckDuckGo service for better reliability
-    return `https://icons.duckduckgo.com/ip3/${domain}.ico`;
+    // Use Google's favicon service - most reliable and CORS-friendly
+    return `https://www.google.com/s2/favicons?domain=${domain}&sz=32`;
   } catch {
     return null;
   }
@@ -141,7 +141,7 @@ const formatUrl = (url: string): string => {
   }
 };
 
-// Favicon component for displaying website icons using HTML overlay
+// Favicon component for displaying website icons using Google's service
 function FaviconImage({
   url,
   position,
@@ -153,6 +153,11 @@ function FaviconImage({
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    if (!url) {
+      setFailed(true);
+      return;
+    }
+
     const faviconUrl = getFaviconUrl(url);
     if (!faviconUrl) {
       setFailed(true);
@@ -171,7 +176,7 @@ function FaviconImage({
       },
       undefined,
       () => {
-        console.warn('Failed to load favicon:', faviconUrl);
+        // If Google's service fails, just show website name
         setFailed(true);
       }
     );
@@ -391,38 +396,86 @@ function ProductImage({
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Load image texture
+  // Load image texture with proper fallback strategy
   useEffect(() => {
     const loader = new THREE.TextureLoader();
+
+    // Try to get the actual image URL from the product data
+    // The product might have image or we need to use a fallback
     const imageUrl =
-      product.image ||
-      product.link ||
-      `https://picsum.photos/300/400?random=${Math.random()}`;
+      product.image || `https://picsum.photos/300/400?random=${Math.random()}`;
 
-    const proxyUrl = imageUrl.startsWith('http')
-      ? `/api/image-proxy?url=${encodeURIComponent(imageUrl)}`
-      : imageUrl;
+    console.log('Loading product image:', {
+      name: product.name,
+      image: product.image,
+      link: product.link,
+      finalImageUrl: imageUrl,
+    });
 
-    loader.load(
-      proxyUrl,
-      (tex) => {
-        tex.minFilter = THREE.LinearFilter;
-        tex.wrapS = THREE.ClampToEdgeWrapping;
-        tex.wrapT = THREE.ClampToEdgeWrapping;
-        setTexture(tex);
-        setLoading(false);
-      },
-      undefined,
-      () => {
+    const tryDirectLoad = () => {
+      loader.load(
+        imageUrl,
+        (tex) => {
+          console.log('✅ Image loaded successfully:', imageUrl);
+          tex.minFilter = THREE.LinearFilter;
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          setTexture(tex);
+          setLoading(false);
+        },
+        undefined,
+        () => {
+          console.log('❌ Direct image load failed, trying proxy:', imageUrl);
+          tryProxyLoad();
+        }
+      );
+    };
+
+    const tryProxyLoad = () => {
+      if (imageUrl.startsWith('http')) {
+        const proxyUrl = `/api/image-proxy?url=${encodeURIComponent(imageUrl)}`;
         loader.load(
-          `https://picsum.photos/300/400?random=${Math.random()}`,
+          proxyUrl,
           (tex) => {
+            console.log('✅ Image loaded via proxy:', proxyUrl);
+            tex.minFilter = THREE.LinearFilter;
+            tex.wrapS = THREE.ClampToEdgeWrapping;
+            tex.wrapT = THREE.ClampToEdgeWrapping;
             setTexture(tex);
             setLoading(false);
+          },
+          undefined,
+          () => {
+            console.log('❌ Proxy load failed, using fallback');
+            tryFallbackLoad();
           }
         );
+      } else {
+        tryFallbackLoad();
       }
-    );
+    };
+
+    const tryFallbackLoad = () => {
+      const fallbackUrl = `https://picsum.photos/300/400?random=${Math.random()}`;
+      loader.load(
+        fallbackUrl,
+        (tex) => {
+          console.log('✅ Fallback image loaded:', fallbackUrl);
+          tex.minFilter = THREE.LinearFilter;
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          setTexture(tex);
+          setLoading(false);
+        },
+        undefined,
+        () => {
+          console.log('❌ All image loading attempts failed');
+          setLoading(false);
+        }
+      );
+    };
+
+    tryDirectLoad();
   }, [product.image, product.link]);
 
   // Delay appearance

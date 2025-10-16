@@ -66,21 +66,21 @@ const FloatingCard = ({
       <motion.div
         className="relative w-full h-full overflow-hidden transition-all duration-300"
         initial={{ scale: 0.98 }}
-        animate={
-          isVisible
-            ? {
-                x: [0, amplitudeX, 0, -amplitudeX, 0],
-                y: [0, -amplitudeY, 0, amplitudeY, 0],
-                // No rotation applied - cards stay straight
-              }
-            : { x: 0, y: 0 }
-        }
-        transition={{
-          duration: floatDuration,
-          repeat: Infinity,
-          repeatType: 'loop',
-          ease: 'easeInOut',
-        }}
+        // animate={
+        //   isVisible
+        //     ? {
+        //         x: [0, amplitudeX, 0, -amplitudeX, 0],
+        //         y: [0, -amplitudeY, 0, amplitudeY, 0],
+        //         // No rotation applied - cards stay straight
+        //       }
+        //     : { x: 0, y: 0 }
+        // }
+        // transition={{
+        //   duration: floatDuration,
+        //   repeat: Infinity,
+        //   repeatType: 'loop',
+        //   ease: 'easeInOut',
+        // }}
         whileHover={{ scale: 1.03 }}
       >
         <Image

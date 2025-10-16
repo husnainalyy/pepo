@@ -7,7 +7,7 @@ import GalaxySection from '@/components/GalaxySection';
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background flex flex-col sp">
+    <div className="min-h-screen bg-white flex flex-col sp">
       <Header />
       <Hero />
       <ShopSmarter />

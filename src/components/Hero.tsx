@@ -131,17 +131,17 @@ const Hero = () => {
       <motion.div
         className="absolute inset-0 z-10 lg:hidden"
         initial={{ scale: 0.98 }}
-        animate={{
-          x: [0, 15, -15, 20, -10, 5, -5, 0],
-          y: [0, -10, 15, -5, 20, -15, 5, 0],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          repeatType: 'loop',
-          ease: 'linear',
-          times: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 1],
-        }}
+        // animate={{
+        //   x: [0, 15, -15, 20, -10, 5, -5, 0],
+        //   y: [0, -10, 15, -5, 20, -15, 5, 0],
+        // }}
+        // transition={{
+        //   duration: 20,
+        //   repeat: Infinity,
+        //   repeatType: 'loop',
+        //   ease: 'linear',
+        //   times: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 1],
+        // }}
       >
         <Image
           src={cardsMobile}
@@ -154,12 +154,12 @@ const Hero = () => {
       <Image
         src={blue}
         alt="blue"
-        className="top-0 -right-18 z-0 absolute w-full sm:w-auto"
+        className="top-0 -right-18 z-0 lg:right-0 absolute w-full sm:w-auto"
       />
       <Image
         src={yellow}
         alt="yellow"
-        className="-bottom-26 -left-10 z-0 absolute w-full sm:w-auto"
+        className="-bottom-26 -left-10 z-0 lg:left-0 lg:bottom-0 absolute w-full sm:w-auto"
       />
 
       <div className="hidden lg:block">
@@ -190,7 +190,7 @@ const Hero = () => {
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10 flex-1 flex items-center justify-center">
         <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6 lg:space-y-8 relative">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl text-[#191919] lg:text-[#191919] tracking-tight leading-tight lg:mt-20">
+          <h1 className="text-3xl sm:text-4xl md:text-7xl text-[#191919] lg:text-[#191919] tracking-tight leading-tight lg:mt-20">
             Enter the{' '}
             <span className="font-nyght-serif-italic text-[#19191980] font-normal">
               &#40;first ever&#41;
@@ -199,7 +199,7 @@ const Hero = () => {
             AI shopping mall
           </h1>
 
-          <p className="text-[#191919] font-normal text-base sm:text-lg md:text-xl lg:text-[21px] px-4">
+          <p className="text-[#191919] font-normal text-base sm:text-lg md:text-xl lg:text-lg px-4">
             Search anything. Find everything. Save it in your own universe.
           </p>
 

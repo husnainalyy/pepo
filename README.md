@@ -1,6 +1,6 @@
 # Pepo Product Research Tool
 
-A comprehensive product research tool that searches across multiple e-commerce platforms and APIs to find the best products and prices. Built with Next.js, TypeScript, MongoDB, and a service-based architecture.-  
+A comprehensive product research tool that searches across multiple e-commerce platforms and APIs to find the best products and prices. Built with Next.js, TypeScript, MongoDB, and a service-based architecture.-
 
 ## 🏗️ Architecture
 

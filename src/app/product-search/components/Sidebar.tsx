@@ -133,13 +133,13 @@ export default function Sidebar({
       <aside
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className={`hidden md:flex fixed left-0 top-0 h-full bg-[#dfdeda] border-r border-[hsl(0,0%,80%)]
+        className={`hidden md:flex fixed left-0 top-0 h-full bg-[#dfdeda]/70 backdrop-blur-sm border-r border-[hsla(0, 0.00%, 80.00%, 0.30)]
         rounded-tr-xl rounded-br-xl flex-col z-50 transition-transform duration-300 ease-out
         translate-x-0 w-64`}
       >
         {/* Logo */}
         <div className="p-6">
-          <h1 className="text-2xl font-light tracking-tighter text-foreground">
+          <h1 className="text-4xl font-medium tracking-tighter text-foreground">
             Pepo
           </h1>
         </div>
@@ -207,7 +207,7 @@ export default function Sidebar({
       <div className="flex md:hidden items-center p-4 fixed top-0 left-0 right-0  z-50 justify-between">
         <button
           onClick={() => setMobileOpen(true)}
-          className="p-2 rounded-md border border-black/20 bg-white/60"
+          className="p-2 rounded-md border border-black/10 bg-white/40 backdrop-blur-sm"
           aria-label="Open sidebar"
         >
           <Menu className="w-5 h-5" />
@@ -222,7 +222,7 @@ export default function Sidebar({
             onClick={() => setMobileOpen(false)}
           />
           <aside
-            className="fixed left-0 top-0 h-full w-64 bg-[#dfdeda] border-r border-[hsl(0,0%,80%)]
+            className="fixed left-0 top-0 h-full w-64 bg-[#dfdeda]/70 backdrop-blur-sm border-r border-[hsl(0,0%,80%,0.30)]
               rounded-tr-3xl rounded-br-3xl flex flex-col z-50 transition-transform duration-300 ease-out"
           >
             <div className="flex items-center justify-between p-4 border-b border-white/30">

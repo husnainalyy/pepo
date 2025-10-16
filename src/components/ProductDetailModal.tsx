@@ -85,7 +85,7 @@ export default function ProductDetailModal({
 
                 <div className="space-y-6 mt-8 sm:mt-10 md:mt-6">
                   <div>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-2">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-inte text-foreground mb-2">
                       {product.name}
                     </h2>
                     <p className="text-2xl sm:text-3xl font-semibold text-foreground">
@@ -93,8 +93,8 @@ export default function ProductDetailModal({
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm sm:text-base text-gray-500">
+                  <div className="flex flex-wrap justify-between items-center gap-3">
+                    <span className="text-xl  font-inter text-foreground ">
                       Reviews [{product.reviews || 0}]
                     </span>
                     <div className="flex items-center gap-1">
@@ -124,7 +124,7 @@ export default function ProductDetailModal({
                           <img
                             src={faviconUrl}
                             alt="Website"
-                            className="w-12 h-12"
+                            className="w-10 h-10"
                             onError={(e) => {
                               e.currentTarget.style.display = 'none';
                             }}
@@ -152,7 +152,7 @@ export default function ProductDetailModal({
                         href={product.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xl text-gray-500 hover:text-black underline"
+                        className="text-2xl font-inter text-black underline"
                       >
                         {(() => {
                           try {
