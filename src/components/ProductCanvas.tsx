@@ -19,6 +19,8 @@ function TrackpadControls() {
   const { camera, gl } = useThree();
   const isDragging = useRef(false);
   const lastMousePosition = useRef({ x: 0, y: 0 });
+  const lastTouchDistance = useRef(0);
+  const lastTouchCenter = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -114,12 +116,138 @@ function TrackpadControls() {
       gl.domElement.style.cursor = 'grab';
     };
 
+    // Touch event handlers for mobile (separate from mouse)
+    const handleTouchStart = (event: TouchEvent) => {
+      event.preventDefault();
+
+      if (event.touches.length === 1) {
+        // Single touch - start panning
+        isDragging.current = true;
+        lastTouchCenter.current = {
+          x: event.touches[0].clientX,
+          y: event.touches[0].clientY,
+        };
+      } else if (event.touches.length === 2) {
+        // Two touches - start pinch zoom
+        isDragging.current = false;
+        const touch1 = event.touches[0];
+        const touch2 = event.touches[1];
+
+        // Calculate distance between touches
+        const distance = Math.sqrt(
+          Math.pow(touch2.clientX - touch1.clientX, 2) +
+            Math.pow(touch2.clientY - touch1.clientY, 2)
+        );
+        lastTouchDistance.current = distance;
+
+        // Calculate center point
+        lastTouchCenter.current = {
+          x: (touch1.clientX + touch2.clientX) / 2,
+          y: (touch1.clientY + touch2.clientY) / 2,
+        };
+      }
+    };
+
+    const handleTouchMove = (event: TouchEvent) => {
+      event.preventDefault();
+
+      if (event.touches.length === 1 && isDragging.current) {
+        // Single touch - panning
+        const touch = event.touches[0];
+        const deltaX = (touch.clientX - lastTouchCenter.current.x) * 0.05;
+        const deltaY = (touch.clientY - lastTouchCenter.current.y) * 0.05;
+
+        // Smooth movement with lerp for fluid motion
+        const targetX = controls.target.x - deltaX;
+        const targetY = controls.target.y + deltaY;
+        const cameraX = camera.position.x - deltaX;
+        const cameraY = camera.position.y + deltaY;
+
+        // Apply smooth interpolation for fluid movement
+        controls.target.lerp(
+          new THREE.Vector3(targetX, targetY, controls.target.z),
+          0.9
+        );
+        camera.position.lerp(
+          new THREE.Vector3(cameraX, cameraY, camera.position.z),
+          0.9
+        );
+
+        lastTouchCenter.current = { x: touch.clientX, y: touch.clientY };
+        controls.update();
+      } else if (event.touches.length === 2) {
+        // Two touches - pinch zoom
+        const touch1 = event.touches[0];
+        const touch2 = event.touches[1];
+
+        // Calculate distance between touches
+        const distance = Math.sqrt(
+          Math.pow(touch2.clientX - touch1.clientX, 2) +
+            Math.pow(touch2.clientY - touch1.clientY, 2)
+        );
+
+        if (lastTouchDistance.current > 0) {
+          // Calculate zoom factor
+          const zoomFactor = distance / lastTouchDistance.current;
+          const newZ = THREE.MathUtils.clamp(
+            camera.position.z / zoomFactor,
+            1,
+            30
+          );
+
+          // Apply zoom
+          camera.position.lerp(
+            new THREE.Vector3(camera.position.x, camera.position.y, newZ),
+            0.35
+          );
+          controls.update();
+        }
+
+        lastTouchDistance.current = distance;
+
+        // Calculate center point for potential panning
+        lastTouchCenter.current = {
+          x: (touch1.clientX + touch2.clientX) / 2,
+          y: (touch1.clientY + touch2.clientY) / 2,
+        };
+      }
+    };
+
+    const handleTouchEnd = (event: TouchEvent) => {
+      event.preventDefault();
+
+      if (event.touches.length === 0) {
+        // All touches ended
+        isDragging.current = false;
+        lastTouchDistance.current = 0;
+      } else if (event.touches.length === 1) {
+        // One touch ended, switch to single touch mode
+        isDragging.current = true;
+        lastTouchDistance.current = 0;
+        lastTouchCenter.current = {
+          x: event.touches[0].clientX,
+          y: event.touches[0].clientY,
+        };
+      }
+    };
+
     // Add event listeners
     gl.domElement.addEventListener('wheel', handleWheel, { passive: false });
     gl.domElement.addEventListener('mousedown', handleMouseDown);
     gl.domElement.addEventListener('mousemove', handleMouseMove);
     gl.domElement.addEventListener('mouseup', handleMouseUp);
     gl.domElement.addEventListener('mouseleave', handleMouseUp);
+
+    // Touch event listeners for mobile
+    gl.domElement.addEventListener('touchstart', handleTouchStart, {
+      passive: false,
+    });
+    gl.domElement.addEventListener('touchmove', handleTouchMove, {
+      passive: false,
+    });
+    gl.domElement.addEventListener('touchend', handleTouchEnd, {
+      passive: false,
+    });
 
     // Set initial cursor
     gl.domElement.style.cursor = 'grab';
@@ -130,6 +258,11 @@ function TrackpadControls() {
       gl.domElement.removeEventListener('mousemove', handleMouseMove);
       gl.domElement.removeEventListener('mouseup', handleMouseUp);
       gl.domElement.removeEventListener('mouseleave', handleMouseUp);
+
+      // Remove touch event listeners
+      gl.domElement.removeEventListener('touchstart', handleTouchStart);
+      gl.domElement.removeEventListener('touchmove', handleTouchMove);
+      gl.domElement.removeEventListener('touchend', handleTouchEnd);
     };
   }, [camera, gl]);
 
