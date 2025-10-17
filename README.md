@@ -1,6 +1,6 @@
 # Pepo - AI Product Search Platform
 
-A 3D interactive product search platform powered by AI that provides real-time product discovery with an immersive 3D visualization experience.
+A 3D interactive product search platform powered by AI that provides real-time product discovery with an immersive 3D visualization experience. 
 
 ## Table of Contents
 
