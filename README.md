@@ -1,316 +1,587 @@
-# Pepo Product Research Tool
+# Pepo - AI Product Search Platform
 
-A comprehensive product research tool that searches across multiple e-commerce platforms and APIs to find the best products and prices. Built with Next.js, TypeScript, MongoDB, and a service-based architecture.-
+A 3D interactive product search platform powered by AI that provides real-time product discovery with an immersive 3D visualization experience.
 
-## 🏗️ Architecture
+## Table of Contents
+
+1. [API Documentation](#api-documentation)
+2. [Data Models](#data-models)
+3. [Product Search Flow](#product-search-flow)
+4. [Frontend Architecture](#frontend-architecture)
+
+---
+
+## API Documentation
+
+### Authentication APIs
+
+#### `POST /api/auth/signup`
+
+Register a new user account.
+
+```json
+// Request
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "fullName": "John Doe",
+  "gender": "male"
+}
+
+// Response
+{
+  "success": true,
+  "user": {
+    "userId": "user_id",
+    "email": "user@example.com",
+    "fullName": "John Doe",
+    "gender": "male"
+  }
+}
+```
+
+#### `POST /api/auth/login`
+
+Authenticate user and get access token.
+
+```json
+// Request
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+// Response
+{
+  "success": true,
+  "user": { /* user object */ },
+  "token": "jwt_token_here"
+}
+```
+
+#### `GET /api/auth/me`
+
+Get current user information.
+
+```json
+// Response
+{
+  "success": true,
+  "user": {
+    "userId": "user_id",
+    "email": "user@example.com",
+    "fullName": "John Doe",
+    "gender": "male"
+  }
+}
+```
+
+#### `POST /api/auth/logout`
+
+Logout current user.
+
+```json
+// Response
+{
+  "success": true
+}
+```
+
+#### `PUT /api/auth/update-profile`
+
+Update user profile information.
+
+```json
+// Request
+{
+  "fullName": "John Smith",
+  "gender": "male",
+  "preferences": {}
+}
+
+// Response
+{
+  "success": true,
+  "user": { /* updated user object */ }
+}
+```
+
+### Product Search APIs
+
+#### `POST /api/products/search-stream`
+
+Main product search with real-time streaming results.
+
+```json
+// Request
+{
+  "query": "blue sweaters",
+  "limit": 75,
+  "category": "fashion",
+  "minPrice": 10,
+  "maxPrice": 200,
+  "sortBy": "relevance",
+  "chatId": "chat_id_optional",
+  "createNewChat": false,
+  "deepSearch": true
+}
+
+// Response (Server-Sent Events)
+data: {"type": "chat_created", "chatId": "chat_123"}
+data: {"type": "api_progress", "message": "Searching products...", "source": "realtime-search"}
+data: {"type": "products", "source": "realtime-search", "products": [...], "count": 25}
+data: {"type": "search_complete", "chatId": "chat_123", "searchId": "search_456", "productCount": 75}
+```
+
+#### `POST /api/products/related-terms`
+
+Generate AI-powered related search terms.
+
+```json
+// Request
+{
+  "query": "winter jackets"
+}
+
+// Response
+{
+  "success": true,
+  "terms": [
+    "winter coats",
+    "puffer jackets",
+    "down jackets",
+    "best winter jackets",
+    "cheap winter jackets"
+  ]
+}
+```
+
+### Chat Management APIs
+
+#### `GET /api/chats`
+
+Get user's chat history and search sessions.
+
+```json
+// Response
+{
+  "success": true,
+  "chats": [
+    {
+      "_id": "chat_123",
+      "title": "Blue sweaters",
+      "totalProducts": 45,
+      "searches": [...],
+      "createdAt": "2024-01-15T10:30:00Z",
+      "updatedAt": "2024-01-15T10:35:00Z"
+    }
+  ],
+  "totalChats": 5,
+  "totalSearches": 12,
+  "totalProducts": 450
+}
+```
+
+#### `GET /api/chats/[chatId]`
+
+Get specific chat with all products.
+
+```json
+// Response
+{
+  "success": true,
+  "chat": {
+    "_id": "chat_123",
+    "title": "Blue sweaters",
+    "totalProducts": 45,
+    "searches": [...]
+  },
+  "products": [
+    {
+      "name": "Blue Cotton Sweater",
+      "price": 29.99,
+      "image": "https://example.com/image.jpg",
+      "link": "https://store.com/product",
+      "rating": 4.5,
+      "reviewCount": 120,
+      "source": "realtime-search"
+    }
+  ]
+}
+```
+
+#### `GET /api/chats/[chatId]/searches/[searchId]`
+
+Get products from a specific search within a chat.
+
+```json
+// Response
+{
+  "success": true,
+  "search": {
+    "_id": "search_456",
+    "query": "blue sweaters",
+    "productCount": 25,
+    "searchTime": 1500,
+    "products": ["product_id_1", "product_id_2"],
+    "createdAt": "2024-01-15T10:30:00Z"
+  },
+  "products": [
+    /* product objects */
+  ]
+}
+```
+
+### Utility APIs
+
+#### `GET /api/db-health`
+
+Check database connection status.
+
+```json
+// Response
+{
+  "connected": true,
+  "error": null
+}
+```
+
+#### `GET /api/image-proxy?url=<encoded_url>`
+
+Proxy images to avoid CORS issues.
+
+- **Purpose**: Serve product images without CORS restrictions
+- **Usage**: `GET /api/image-proxy?url=https%3A//example.com/image.jpg`
+
+---
+
+## Data Models
+
+### User
+
+```typescript
+interface User {
+  userId: string;
+  email: string;
+  fullName: string;
+  gender: 'male' | 'female' | 'other';
+  preferences: Record<string, any>;
+  createdAt: string;
+  updatedAt: string;
+}
+```
+
+### Product
+
+```typescript
+interface Product {
+  _id?: string;
+  name: string;
+  price: number;
+  image: string;
+  link: string;
+  rating?: number;
+  reviewCount?: number;
+  discount?: number;
+  source: string;
+  websiteIconUrl?: string;
+  productUrl: string;
+  createdAt: string;
+  updatedAt: string;
+}
+```
+
+### Chat
+
+```typescript
+interface Chat {
+  _id: string;
+  userId: string;
+  title: string;
+  totalProducts: number;
+  searches: Search[];
+  createdAt: string;
+  updatedAt: string;
+}
+```
+
+### Search
+
+```typescript
+interface Search {
+  _id: string;
+  query: string;
+  productCount: number;
+  searchTime: number;
+  products: string[]; // Array of product IDs
+  createdAt: string;
+}
+```
+
+### SearchParams
+
+```typescript
+interface SearchParams {
+  query: string;
+  limit: number;
+  category?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  sortBy: 'relevance' | 'price_low' | 'price_high' | 'rating';
+}
+```
+
+---
+
+## Product Search Flow
+
+### 1. Search Initiation
 
 ```
-Frontend (Next.js) ──> Actions (API Routes) ──> Services ──> MongoDB
-                                                      │
-                                                      └─> External APIs (Amazon, eBay, AliExpress, SerpApi, etc.)
+User types query → Frontend validates input → POST /api/products/search-stream
 ```
 
-- **Actions**: Thin API routes that only forward requests to services
-- **Services**: Contain business logic (fetch from multiple APIs, normalize data, store in DB)
-- **API Integrations**: Separate service files per external API
-- **MongoDB**: Used for persistence & caching
-- **Normalization Layer**: Ensures consistent product format across all sources
+### 2. Authentication & Chat Management
 
-## 🚀 Features
+```
+Verify JWT token → Create/retrieve chat → Generate search session ID
+```
 
-- **User Authentication**: Secure JWT-based authentication with email and password
-- **User Search History**: All searches are automatically saved and linked to users
-- **Multi-Platform Search**: Search across Google Shopping, Amazon, eBay, Poshmark, and Farfetch simultaneously
-- **Streaming Results**: Real-time product streaming from multiple sources
-- **Direct Retailer Links**: All products link directly to retailer websites (no Google redirects)
-- **Smart Normalization**: Standardizes product data from different APIs
-- **Beautiful UI**: Modern interface with source badges (Google Shopping, Amazon, eBay, Poshmark, Farfetch)
-- **Filtering**: Price range, category, rating, and sorting options
-- **Real-time Search**: Fast, responsive search with streaming updates
-- **Session Management**: Secure HTTP-only cookies with 7-day sessions
+### 3. Real-time Search Process
 
-## 🛠️ Tech Stack
+#### Phase 1: Primary Search (RealtimeSearch)
 
-- **Frontend**: Next.js 15 (App Router), TypeScript, React 19
-- **Backend**: Next.js API Routes, MongoDB with Mongoose
-- **Authentication**: JWT with jose, bcryptjs for password hashing
-- **UI**: shadcn/ui, Tailwind CSS, Lucide React icons
-- **APIs**: OpenAI, Perplexity, SerpApi, Rainforest, Etsy, eBay, Poshmark
-- **Database**: MongoDB Atlas
-- **Development**: ESLint, Prettier, Husky
+- **API**: RapidAPI Real-time Product Search
+- **Products**: 60 products immediately
+- **Priority**: Highest (instant results)
+- **Features**: Real-time data from multiple retailers
 
-## 📦 Installation
+#### Phase 2: Deep Search (Optional)
 
-1. **Clone the repository**
+- **Trigger**: `deepSearch: true` parameter
+- **Process**:
+  1. **AI Query Optimization**: OpenAI GPT-4 enhances search query
+  2. **SerpAPI Search**: Google Shopping with optimized query
+  3. **Products**: Up to 100 additional products
+  4. **Categorization**: AI-powered product classification
 
-   ```bash
-   git clone <your-repo-url>
-   cd pepo
-   ```
+### 4. AI Integration
 
-2. **Install dependencies**
+#### Query Optimization
 
-   ```bash
-   npm install
-   ```
+- **Service**: PromptOptimizationService
+- **Model**: GPT-4
+- **Input**: User's raw search query
+- **Output**: Optimized query, keywords, search strategy
 
-3. **Set up environment variables**
-   Create a `.env.local` file in the root directory:
+#### Search Categorization
 
-   ```env
-   # ========================================
-   # REQUIRED
-   # ========================================
+- **Service**: SearchCategorizationService
+- **Model**: GPT-4
+- **Purpose**: Determine best APIs and search strategy
+- **Categories**: Fashion, Electronics, Home Goods, Beauty, etc.
 
-   # MongoDB - For user data and search history
-   MONGODB_URI=your_mongodb_connection_string_here
+### 5. Product Processing
 
-   # JWT Secret - Change this to a random string in production!
-   JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+```
+Raw API Data → Product Normalization → Deduplication → Quality Filtering → 3D Visualization
+```
 
-   # SerpAPI - For Google Shopping product searches
-   # Get your free API key at: https://serpapi.com/
-   SERPAPI_API_KEY=your_serpapi_key_here
+### 6. Real-time Streaming
 
-   # ========================================
-   # OPTIONAL API KEYS
-   # ========================================
+- **Format**: Server-Sent Events (SSE)
+- **Events**:
+  - `chat_created`: New chat session
+  - `api_progress`: Search progress updates
+  - `products`: Product batches from different sources
+  - `search_complete`: Final results with metadata
+- **Frontend**: Updates 3D canvas in real-time
 
-   # Rainforest API - For Amazon product searches
-   # Get your free API key at: https://www.rainforestapi.com/
-   RAINFOREST_API_KEY=your_rainforest_key_here
+### 7. Data Persistence
 
-   # eBay Finding API - For eBay product searches
-   # Get your App ID at: https://developer.ebay.com/
-   EBAY_APP_ID=your_ebay_app_id_here
+```
+Search Results → MongoDB Storage → Chat History → User Analytics
+```
 
-   # Poshmark API via RapidAPI - For fashion/apparel searches
-   # Get your API key at: https://rapidapi.com/apidojo/api/poshmark
-   POSHMARK_RAPIDAPI_KEY=your_poshmark_rapidapi_key_here
+---
 
-   # Farfetch API via RapidAPI - For luxury fashion searches
-   # Get your API key at: https://rapidapi.com/datascraper/api/farfetch-data
-   FARFETCH_RAPIDAPI_KEY=your_farfetch_rapidapi_key_here
+## Frontend Architecture
 
-   # OpenAI - For AI-powered features
-   OPENAI_API_KEY=your_openai_api_key_here
-   ```
+### Core Technologies
 
-4. **Run the development server**
+- **Framework**: Next.js 14 with App Router
+- **3D Engine**: React Three Fiber (Three.js)
+- **Styling**: Tailwind CSS
+- **State Management**: React Hooks + Context
+- **Animation**: Framer Motion
 
-   ```bash
-   npm run dev
-   ```
+### Component Structure
 
-5. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
-
-## 🔧 API Endpoints
-
-### Authentication
-
-- **POST** `/api/auth/signup` - Create new user account
-  - Body: `{ name, email, password }`
-- **POST** `/api/auth/login` - Login existing user
-  - Body: `{ email, password }`
-- **POST** `/api/auth/logout` - Logout current user
-- **GET** `/api/auth/me` - Get current authenticated user
-
-### Search Products (Protected)
-
-- **POST** `/api/products/search-stream` - Stream product search results
-- **Body Parameters:**
-  - `query` (required): Search query
-  - `limit`: Number of results (default: 50, max: 100)
-  - `minPrice`: Minimum price filter
-  - `maxPrice`: Maximum price filter
-  - `sortBy`: Sort order (relevance, price, rating, newest)
-
-### User Data (Protected)
-
-- **GET** `/api/user/search-history` - Get user's search history
-- Returns the last 20 searches with metadata
-
-## 🏛️ Project Structure
+#### Main Components
 
 ```
 src/
 ├── app/
-│   ├── api/
-│   │   ├── auth/
-│   │   │   ├── signup/route.ts      # User registration
-│   │   │   ├── login/route.ts       # User login
-│   │   │   ├── logout/route.ts      # User logout
-│   │   │   └── me/route.ts          # Get current user
-│   │   ├── products/
-│   │   │   ├── search-stream/       # Product search endpoint (streaming)
-│   │   │   ├── insights/            # AI insights endpoint
-│   │   │   └── history/             # Search history endpoint
-│   │   └── user/
-│   │       └── search-history/      # User's search history
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx                     # Main frontend interface
+│   ├── product-search/
+│   │   ├── page.tsx                    # Main search page
+│   │   └── components/
+│   │       ├── ProductSearchDashboard.tsx  # Main dashboard
+│   │       └── Sidebar.tsx             # Chat history sidebar
+│   └── api/                            # API routes
 ├── components/
-│   ├── ui/                          # shadcn/ui components
-│   └── AuthForm.tsx                 # Login/Signup component
-├── lib/
-│   ├── mongodb.ts                   # Database connection
-│   ├── auth.ts                      # JWT utilities
-│   └── utils.ts
-├── models/
-│   ├── User.ts                      # User MongoDB schema
-│   ├── Product.ts                   # Product MongoDB schema
-│   └── SearchHistory.ts             # Search history schema
-├── services/
-│   ├── integrations/                # External API integrations
-│   │   ├── base.ts                  # Base integration class
-│   │   ├── openai.ts               # OpenAI integration
-│   │   ├── serpapi.ts              # SerpApi integration
-│   │   ├── rainforest.ts           # Rainforest (Amazon) integration
-│   │   ├── ebay.ts                 # eBay integration
-│   │   └── poshmark.ts             # Poshmark integration
-│   ├── normalization.ts            # Product data normalization
-│   └── productService.ts           # Main product service
-└── types/
-    └── product.ts                   # TypeScript interfaces
+│   ├── ProductCanvas.tsx               # 3D product visualization
+│   ├── ProductSphere.tsx              # 3D product sphere
+│   ├── ProductDetailModal.tsx         # Product detail modal
+│   ├── Hero.tsx                       # Landing page hero
+│   └── HowItWorks.tsx                 # How it works section
+├── services/                          # API integration services
+└── types/                            # TypeScript type definitions
 ```
 
-## 🔍 How It Works
+### 3D Visualization System
 
-1. **User Authentication**: User signs up or logs in with email and password
-2. **Session Creation**: JWT token is created and stored in HTTP-only cookie
-3. **User Input**: Authenticated user enters a product search query
-4. **Parallel Search**: All APIs (SerpAPI, Rainforest, eBay, Poshmark, Farfetch) are queried simultaneously
-5. **Data Normalization**: Products are standardized to a common format
-6. **Streaming Results**: Products appear in real-time as they're found
-7. **Database Storage**: Products and search history are saved to MongoDB
-8. **User Tracking**: Each search is linked to the authenticated user
-9. **Display**: Results are shown in a beautiful grid interface
+#### ProductCanvas Component
 
-## 🔐 Authentication System
+- **Purpose**: Main 3D rendering container
+- **Features**:
+  - Interactive 3D product sphere
+  - Touch/mouse controls for navigation
+  - Real-time product updates
+  - Mobile-optimized touch gestures
 
-The application includes a complete authentication system:
+#### ProductSphere Component
+
+- **Purpose**: 3D product arrangement and interaction
+- **Layout**: Circular layers with products positioned in 3D space
+- **Interaction**: Click/tap to open product details
+- **Animation**: Smooth transitions and hover effects
+
+### State Management
+
+#### Search State
+
+```typescript
+const [query, setQuery] = useState('');
+const [products, setProducts] = useState<Product[]>([]);
+const [loading, setLoading] = useState(false);
+const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+```
+
+#### Chat State
+
+```typescript
+const [chatId, setChatId] = useState<string | null>(null);
+const [currentChatSearches, setCurrentChatSearches] = useState<Search[]>([]);
+const [selectedSearchId, setSelectedSearchId] = useState<string | null>(null);
+```
+
+#### UI State
+
+```typescript
+const [hasSearched, setHasSearched] = useState(false);
+const [showFilter, setShowFilter] = useState(false);
+const [deepSearchEnabled, setDeepSearchEnabled] = useState(false);
+```
+
+### Real-time Updates
+
+#### Server-Sent Events (SSE)
+
+```typescript
+const response = await fetch('/api/products/search-stream', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ query, deepSearch: deepSearchEnabled }),
+});
+
+const reader = response.body?.getReader();
+// Process streaming data and update UI in real-time
+```
+
+#### Product Updates
+
+- **Immediate**: Show first batch of products instantly
+- **Progressive**: Add more products as they arrive
+- **Visual**: Update 3D canvas with new products
+- **Smooth**: Animated transitions for new products
+
+### Mobile Optimization
+
+#### Touch Controls
+
+- **Single Tap**: Select product (open modal)
+- **Drag**: Pan around 3D scene
+- **Pinch**: Zoom in/out
+- **Two-finger**: Rotate view
+
+#### Responsive Design
+
+- **Breakpoints**: Mobile, tablet, desktop
+- **Layout**: Adaptive sidebar and main content
+- **Performance**: Optimized rendering for mobile devices
+
+### Performance Optimizations
+
+#### 3D Rendering
+
+- **LOD (Level of Detail)**: Reduce complexity for distant objects
+- **Frustum Culling**: Only render visible products
+- **Texture Optimization**: Compress and cache product images
+- **Animation**: Smooth 60fps animations
+
+#### Data Management
+
+- **Pagination**: Load products in batches
+- **Caching**: Cache search results and user data
+- **Debouncing**: Prevent excessive API calls
+- **Memory Management**: Clean up unused 3D objects
+
+### Error Handling
+
+#### API Errors
+
+- **Graceful Degradation**: Continue with available data
+- **Retry Logic**: Automatic retry for failed requests
+- **User Feedback**: Clear error messages and loading states
+
+#### 3D Rendering Errors
+
+- **Fallback**: Show product list if 3D fails
+- **Error Boundaries**: Catch and handle rendering errors
+- **Performance Monitoring**: Track frame rates and memory usage
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- MongoDB
+- API Keys (OpenAI, SerpAPI, RapidAPI)
+
+### Environment Variables
+
+```env
+MONGODB_URI=mongodb://localhost:27017/pepo
+JWT_SECRET=your-jwt-secret
+OPENAI_API_KEY=your-openai-key
+SERPAPI_API_KEY=your-serpapi-key
+REAL_SEARCH_RAPID_API=your-rapidapi-key
+```
+
+### Installation
+
+```bash
+npm install
+npm run dev
+```
 
 ### Features
 
-- **User Registration**: Create account with name, email, and password
-- **Secure Login**: JWT-based authentication with HTTP-only cookies
-- **Session Management**: 7-day sessions with automatic renewal
-- **Password Security**: Bcrypt hashing with 10 salt rounds
-- **Protected Routes**: All search functionality requires authentication
-- **User-Specific Data**: Search history is linked to each user
-
-### Security Measures
-
-- HTTP-only cookies (prevents XSS attacks)
-- Secure cookies in production
-- Password minimum length (6 characters)
-- Email format validation
-- JWT token expiration (7 days)
-
-For detailed documentation, see [AUTHENTICATION.md](./AUTHENTICATION.md)
-
-## 🎯 Active APIs
-
-### Currently Implemented
-
-- **SerpAPI (Google Shopping)**: Direct links to retailers like Nike, Dick's Sporting Goods, Lids, official brand stores, etc.
-- **Rainforest API (Amazon)**: Real-time Amazon product data with direct Amazon links
-- **eBay Finding API**: Real-time eBay listings with direct eBay links (FREE API)
-- **Poshmark**: Fashion and apparel listings
-- **Farfetch**: Luxury fashion from designers like Gucci, Prada, Balenciaga, etc.
-
-### How It Works
-
-1. **User Authentication**: Users must be logged in to search
-2. **Parallel Search**: All APIs are called simultaneously
-3. **Stream Results**: Products appear in real-time as they're found
-4. **Direct Links**: All products link directly to retailer websites (no redirects)
-5. **Source Badges**: UI shows whether products are from Google Shopping (🛒), Amazon (📦), eBay (🏪), Poshmark (👗), or Farfetch (✨)
-6. **History Tracking**: Each search is saved to the user's search history
-
-## 🚀 Usage Examples
-
-### Basic Search
-
-```bash
-curl "http://localhost:3000/api/products/search?q=wireless%20headphones&limit=20"
-```
-
-### Search with Filters
-
-```bash
-curl "http://localhost:3000/api/products/search?q=leather%20jacket&minPrice=50&maxPrice=200&sortBy=price"
-```
-
-### Get Product Insights
-
-```bash
-curl "http://localhost:3000/api/products/insights?q=smartphone%20trends"
-```
-
-## 🛡️ Error Handling
-
-The application includes comprehensive error handling:
-
-- API rate limiting and timeout handling
-- Graceful degradation when APIs are unavailable
-- Input validation and sanitization
-- User-friendly error messages
-
-## 📊 Performance Features
-
-- **Parallel API Calls**: All searches run simultaneously
-- **MongoDB Caching**: 24-hour cache for repeated searches
-- **Smart Deduplication**: Removes duplicate products
-- **Relevance Scoring**: Ranks results by relevance to query
-- **Pagination**: Efficient handling of large result sets
-
-## 🔧 Development
-
-### Available Scripts
-
-- `npm run dev`: Start development server
-- `npm run build`: Build for production
-- `npm run start`: Start production server
-- `npm run lint`: Run ESLint
-- `npm run lint:fix`: Fix ESLint errors
-- `npm run format`: Format code with Prettier
-
-### Code Quality
-
-- ESLint for code linting
-- Prettier for code formatting
-- Husky for git hooks
-- TypeScript for type safety
-
-## 🚀 Deployment
-
-1. **Build the application**
-
-   ```bash
-   npm run build
-   ```
-
-2. **Deploy to Vercel, Netlify, or your preferred platform**
-
-3. **Set environment variables** in your deployment platform
-
-4. **Ensure MongoDB connection** is properly configured
-
-## 📝 License
-
-This project is licensed under the MIT License.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## 📞 Support
-
-For support or questions, please open an issue in the repository.
+- 🔍 **AI-Powered Search**: Intelligent query optimization and categorization
+- 🎨 **3D Visualization**: Interactive 3D product sphere
+- 📱 **Mobile Optimized**: Touch-friendly interface
+- ⚡ **Real-time Results**: Streaming product updates
+- 💾 **Search History**: Persistent chat and search sessions
+- 🎯 **Deep Search**: Advanced search with multiple APIs
